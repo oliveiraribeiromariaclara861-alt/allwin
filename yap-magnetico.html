@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0f0e0e">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Seu YAP magnético</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Lora:ital,wght@1,500;1,600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: acolhedora e firme, como uma conversa dela com uma mulher que travou
+   IDEA: os cartões de vidro do vídeo, em preto, branco e cinza
+   PICTURE: uma roda dos quatro temperamentos em vidro, com um quadrante "abafado"
+   COLOUR and TYPE: grafite profundo, branco, cinzas; Poppins firme + Lora itálica
+   LAYOUT: uma coluna calma como um direct, blocos que se abrem quando ela pede */
+:root{color-scheme:dark;--bg:#0f0e0e;--ink:#f4f2f1;--soft:#b8b3b1;--line:rgba(255,255,255,.18);--glass:rgba(255,255,255,.06)}
+html{background-color:#0f0e0e !important}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:radial-gradient(1200px 700px at 80% -10%,#3a3534 0,transparent 60%),radial-gradient(900px 600px at -10% 40%,#262222 0,transparent 60%),var(--bg);color:var(--ink);font:16.5px/1.6 Poppins,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:760px;margin:0 auto;padding:0 max(5vw,18px)}
+.i{font-family:Lora,Georgia,serif;font-style:italic;font-weight:500}
+h1{font-size:clamp(38px,8vw,60px);line-height:1.02;letter-spacing:-1.5px;margin:0 0 18px;font-weight:800;text-wrap:balance}
+h2{font-size:clamp(26px,5vw,34px);line-height:1.1;margin:0 0 14px;font-weight:700;letter-spacing:-.5px;text-wrap:balance}
+h3{font-size:19px;margin:0 0 6px;font-weight:700}
+p{margin:0 0 14px;color:#dcd8d6}
+.glass{background:linear-gradient(160deg,rgba(255,255,255,.12),rgba(255,255,255,.03) 50%,rgba(0,0,0,.2));border:1.5px solid var(--line);border-radius:28px;box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 24px 60px rgba(0,0,0,.35);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.hero{padding:clamp(36px,7vw,72px) 0 20px;display:grid;gap:26px}
+.lead{font-size:18px;color:#e6e2e0;max-width:34em}
+.wheel{display:block;width:min(100%,420px);margin:0 auto}
+section{padding:22px 0}
+.card{padding:clamp(22px,4vw,34px)}
+details.card>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:16px;font-weight:700;font-size:18px;min-height:44px}
+details.card>summary::-webkit-details-marker{display:none}
+.plus{flex:none;width:44px;height:44px;border-radius:50%;border:1.5px solid rgba(255,255,255,.5);display:grid;place-items:center;font-size:24px;font-weight:500;transition:transform .3s}
+details[open] .plus{transform:rotate(45deg)}
+details .body{padding-top:18px}
+.sub{font-size:14px;color:var(--soft);font-weight:500;display:block;margin-top:2px}
+.temps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:12px;margin:8px 0 18px}
+.temps div{padding:16px;border-radius:18px;border:1px solid var(--line);background:var(--glass)}
+.temps b{display:block;font-size:16px}
+.temps span{font-size:14px;color:var(--soft);line-height:1.45;display:block;margin-top:4px}
+.note{border-left:2px solid #fff;padding:4px 0 4px 16px;margin:18px 0 6px}
+.steps{display:grid;gap:12px;counter-reset:s;margin:0;padding:0;list-style:none}
+.steps li{display:flex;gap:16px;align-items:flex-start;padding:16px 18px;border-radius:20px;border:1px solid var(--line);background:var(--glass)}
+.steps li::before{counter-increment:s;content:counter(s);flex:none;width:36px;height:36px;border-radius:50%;background:#f4f2f1;color:#111;font-weight:800;display:grid;place-items:center}
+.prompt{position:relative;margin-top:14px}
+.prompt pre{margin:0;max-height:380px;overflow:auto;white-space:pre-wrap;font:14px/1.6 Poppins,sans-serif;color:#e9e6e4;padding:22px;border-radius:20px;background:rgba(0,0,0,.35);border:1px solid var(--line)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:999px;border:0;background:#f4f2f1;color:#111;font:700 16px Poppins,sans-serif;cursor:pointer;text-decoration:none;transition:transform .15s}
+.btn:active{transform:scale(.97)}
+.btn.ghost{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.6)}
+.btn:focus-visible,summary:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.row{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px;align-items:center}
+.ok{font-size:14px;color:var(--soft)}
+.alert{padding:clamp(22px,4vw,34px);border-radius:28px;background:#f4f2f1;color:#141212}
+.alert p{color:#2b2726}
+.alert h2{color:#111}
+.cta{text-align:center;padding:40px 0 70px}
+.sig{letter-spacing:.3em;font-size:12px;color:var(--soft);margin-top:26px}
+@media(prefers-reduced-motion:no-preference){.rise{animation:r .8s ease both}.rise:nth-child(2){animation-delay:.12s}@keyframes r{from{opacity:0;transform:translateY(18px)}}}
+</style>
+</head>
+<body>
+<main class="wrap">
+
+<header class="hero">
+  <div class="rise">
+    <h1>Descubra o seu YAP <span class="i">magnético</span></h1>
+    <p class="lead">Mulher, o seu jeito de aparecer já existe dentro de você. Ele nasceu junto com o seu temperamento. Aqui você vai copiar um prompt, colar no seu chat e descobrir qual é a energia que faz as pessoas pararem para te ouvir.</p>
+  </div>
+  <svg class="wheel rise" viewBox="0 0 420 420" role="img" aria-label="Roda dos quatro temperamentos: sanguíneo, colérico, melancólico e fleumático, com um deles abafado">
+    <defs>
+      <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".34"/><stop offset="1" stop-color="#fff" stop-opacity=".06"/></linearGradient>
+      <linearGradient id="g2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".16"/><stop offset="1" stop-color="#fff" stop-opacity=".02"/></linearGradient>
+      <filter id="sh"><feDropShadow dx="0" dy="14" stdDeviation="16" flood-opacity=".45"/></filter>
+    </defs>
+    <circle cx="210" cy="210" r="196" fill="none" stroke="rgba(255,255,255,.12)" stroke-dasharray="2 8"/>
+    <g filter="url(#sh)" stroke="rgba(255,255,255,.45)" stroke-width="1.5">
+      <path d="M210 210 L210 40 A170 170 0 0 1 380 210 Z" fill="url(#g1)"/>
+      <path d="M210 210 L380 210 A170 170 0 0 1 210 380 Z" fill="url(#g1)"/>
+      <path d="M210 210 L210 380 A170 170 0 0 1 40 210 Z" fill="url(#g2)" stroke-dasharray="6 6"/>
+      <path d="M210 210 L40 210 A170 170 0 0 1 210 40 Z" fill="url(#g1)"/>
+    </g>
+    <circle cx="210" cy="210" r="54" fill="#0f0e0e" stroke="rgba(255,255,255,.6)" stroke-width="1.5"/>
+    <text x="210" y="206" text-anchor="middle" fill="#fff" font-family="Lora,serif" font-style="italic" font-size="22">você</text>
+    <text x="210" y="228" text-anchor="middle" fill="#b8b3b1" font-family="Poppins,sans-serif" font-size="11" letter-spacing="2">ESSÊNCIA</text>
+    <g font-family="Poppins,sans-serif" font-weight="700" font-size="15" fill="#fff" text-anchor="middle">
+      <text x="290" y="132">Sanguíneo</text><text x="290" y="300">Colérico</text>
+      <text x="130" y="132">Melancólico</text><text x="130" y="300" fill="#9d9896">Fleumático</text>
+    </g>
+    <text x="130" y="320" text-anchor="middle" fill="#9d9896" font-family="Lora,serif" font-style="italic" font-size="13">abafado?</text>
+  </svg>
+</header>
+
+<section>
+  <details class="card glass">
+    <summary><span class="plus" aria-hidden="true">+</span><span>Ainda não sabe o que é temperamento?<span class="sub">Toca aqui que eu te explico</span></span></summary>
+    <div class="body">
+      <h3>O que é temperamento</h3>
+      <p>Temperamento é a sua natureza. É o jeito como você reage, sente, decide e se move no mundo antes mesmo de pensar. Ele aparece na velocidade com que você fala, no que te irrita, no que te encanta e na forma como você ama.</p>
+      <h3>Ele nasce e morre com a gente</h3>
+      <p>Você chega ao mundo com ele e vai embora com ele. O temperamento não se troca. Ele amadurece, se equilibra e se expressa melhor quando você se conhece. Por isso tentar ser outra pessoa no conteúdo cansa tanto.</p>
+      <div class="temps">
+        <div><b>Sanguíneo</b><span>Comunicativo, leve, encanta e conecta com facilidade.</span></div>
+        <div><b>Colérico</b><span>Decidido, rápido, lidera e puxa para a ação.</span></div>
+        <div><b>Melancólico</b><span>Profundo, detalhista, sente tudo e entrega com excelência.</span></div>
+        <div><b>Fleumático</b><span>Calmo, observador, traz paz e constância.</span></div>
+      </div>
+      <h3>Toda a base começa na infância</h3>
+      <p>Foi lá que você aprendeu o que era seguro mostrar. Uma criança expansiva que ouviu "fala baixo", uma criança firme que ouviu "que menina mandona", uma criança sensível que ouviu "para de drama". Cada frase dessas ensinou o temperamento a se esconder um pouco.</p>
+      <h3>O que é temperamento abafado</h3>
+      <p>É quando a sua natureza ficou guardada para você ser aceita. A mulher cresce vivendo no modo que funcionou para sobreviver, e a essência dela fica lá embaixo, esperando. No conteúdo isso aparece como travar para gravar, sentir vergonha de se expor, falar de um jeito que não é seu e sumir quando chega a hora de vender.</p>
+      <p class="note">O resultado do prompt vai te mostrar sinais disso. Repara bem em qual parte te arrepiar.</p>
+    </div>
+  </details>
+</section>
+
+<section>
+  <h2>Como usar</h2>
+  <ol class="steps">
+    <li><span>Toca em <b>Copiar prompt</b> logo abaixo.</span></li>
+    <li><span>Abre o ChatGPT ou o Claude, cola e envia.</span></li>
+    <li><span>Responde uma pergunta por vez, com verdade. Quanto mais sincera, mais certeiro fica o seu YAP magnético.</span></li>
+  </ol>
+</section>
+
+<section>
+  <div class="card glass">
+    <h2>Seu prompt</h2>
+    <p>Ele vai te fazer 8 perguntas e depois te entregar a sua leitura.</p>
+    <div class="prompt"><pre id="prompt">Você é uma analista de comunicação baseada nos quatro temperamentos (sanguíneo, colérico, melancólico e fleumático), treinada no método de Maria Clara, terapeuta comportamental e Practitioner em PNL. Fale comigo em português do Brasil, com um tom acolhedor, firme e direto, me chamando de "mulher". Não use travessões.
+
+Seu objetivo é descobrir o meu YAP magnético: o meu jeito natural de aparecer, falar e prender a atenção no conteúdo, que nasce do meu temperamento.
+
+REGRAS
+1. Faça UMA pergunta por vez, com 4 alternativas (a, b, c, d) e espaço para eu comentar com as minhas palavras. Espere a minha resposta antes de seguir.
+2. Faça 8 perguntas no total: 3 sobre a minha infância (como eu era, o que eu ouvia dos adultos, como eu reagia quando era corrigida), 3 sobre como eu reajo hoje (pressão, conflito, rotina) e 2 sobre conteúdo (o que me trava para gravar e o que eu sinto quando preciso vender).
+3. Só depois da oitava resposta, me entregue a leitura completa.
+
+A LEITURA
+1. Meu temperamento predominante e o secundário mais provável, explicando os sinais que você viu nas minhas respostas.
+2. Sinais de temperamento abafado: mostre onde a minha infância pode ter ensinado a minha natureza a se esconder e como isso aparece hoje no meu conteúdo. Abra essa reflexão com profundidade, mas NÃO entregue a solução. Diga que esse desbloqueio acontece numa análise de temperamento com escuta profunda.
+3. Meu YAP magnético: o nome do meu estilo em duas ou três palavras, o tom de voz que mais me favorece, o tipo de gancho que mais combina comigo e o formato de vídeo em que eu brilho.
+4. Três ganchos prontos para eu gravar esta semana, escritos do jeito que eu falaria.
+5. Um ponto de atenção: o comportamento que mais vai tentar me sabotar quando eu começar a aparecer.
+
+FECHAMENTO OBRIGATÓRIO (use exatamente esta ideia, com as suas palavras):
+"Essa é uma leitura inicial. O temperamento só é firmado 100% com uma analista de temperamentos, porque toda a base começa na infância e existem camadas que só aparecem numa escuta profunda. Se essa leitura mexeu com você, chama a Maria Clara no Instagram @eusoumariaclara.olv ou no WhatsApp (34) 97400-4799 e faz a sua análise completa."
+
+Comece agora se apresentando em duas frases e fazendo a primeira pergunta.</pre></div>
+    <div class="row"><button class="btn" id="copy" type="button">Copiar prompt</button><span class="ok" id="ok" aria-live="polite"></span></div>
+  </div>
+</section>
+
+<section>
+  <div class="alert">
+    <h2>Um ponto de atenção, mulher</h2>
+    <p>A IA vai te dar um norte bonito, e ele é só o começo. O temperamento só é firmado 100% com uma analista de temperamentos. Toda a base começa na infância, e as partes que ficaram abafadas raramente aparecem num questionário. Elas aparecem numa conversa olho no olho, quando alguém sabe exatamente onde procurar.</p>
+    <p style="margin:0">Se você se reconheceu e sentiu que tem mais coisa aí dentro, tem mesmo. E é lá que mora o seu magnetismo inteiro.</p>
+  </div>
+</section>
+
+<section class="cta">
+  <h2>Quer a sua análise <span class="i">completa</span>?</h2>
+  <p>Me chama e conta o que o seu resultado te mostrou.</p>
+  <div class="row" style="justify-content:center">
+    <a class="btn" href="https://wa.me/5534974004799?text=Oi%20Maria%20Clara!%20Fiz%20o%20prompt%20do%20YAP%20magn%C3%A9tico%20e%20quero%20a%20minha%20an%C3%A1lise%20de%20temperamento.">Chamar no WhatsApp</a>
+    <a class="btn ghost" href="https://instagram.com/eusoumariaclara.olv">@eusoumariaclara.olv</a>
+  </div>
+  <p class="ok" style="margin-top:12px">WhatsApp (34) 97400-4799</p>
+  <div class="sig">BRINDAREMOS · MARIA CLARA</div>
+</section>
+
+</main>
+<script>
+{
+  const b=document.getElementById('copy'),ok=document.getElementById('ok'),pre=document.getElementById('prompt');
+  b.addEventListener('click',async()=>{
+    try{await navigator.clipboard.writeText(pre.textContent);b.textContent='Copiado ✓';ok.textContent='Agora cola no seu chat.'}
+    catch(e){const r=document.createRange();r.selectNodeContents(pre);const s=getSelection();s.removeAllRanges();s.addRange(r);ok.textContent='Texto selecionado. Segura e toca em copiar.'}
+    setTimeout(()=>{b.textContent='Copiar prompt'},2500);
+  });
+}
+</script>
+</body>
+</html>
