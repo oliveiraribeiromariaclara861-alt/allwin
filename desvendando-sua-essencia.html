@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Desvendando Sua Essência</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: íntimo, doce e firme, como uma sessão à meia-luz.
+   IDEA: um espelho no escuro; cada resposta acende um pouco da essência.
+   PICTURE: a pergunta grande e branca é a própria imagem; o resultado é um retrato em letras.
+   COLOUR and TYPE: preto absoluto, branco forte, cinzas nos detalhes. Playfair Display para os títulos, Inter no corpo.
+   LAYOUT: uma coluna calma, uma pergunta por tela, barra de progresso fina no topo. */
+:root{color-scheme:dark;--bg:#000;--ink:#fff;--mid:#a3a3a3;--low:#3a3a3a;--card:#111}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+.wrap{max-width:620px;margin:0 auto;min-height:100%;padding:28px max(6vw,20px) 48px;display:flex;flex-direction:column}
+.bar{height:2px;background:var(--low);border-radius:2px;overflow:hidden;margin-bottom:28px}
+.bar i{display:block;height:100%;width:0;background:var(--ink);transition:width .4s ease}
+.sig{font-size:13px;color:var(--mid);letter-spacing:.02em;margin:0 0 auto}
+h1,h2{font-family:"Playfair Display",Georgia,serif;font-weight:900;line-height:1.05;text-wrap:balance;margin:0}
+h1{font-size:clamp(40px,11vw,60px);margin:14vh 0 22px}
+h1 em,h2 em{font-style:italic;font-weight:700;color:var(--mid)}
+h2{font-size:clamp(28px,7.4vw,40px);margin:0 0 26px}
+.lead{color:var(--mid);font-size:17px;margin:0 0 34px;max-width:32em}
+.step{font-size:13px;color:var(--mid);margin:0 0 12px}
+.opts{display:grid;gap:12px}
+.opt{all:unset;cursor:pointer;display:block;padding:17px 20px;min-height:44px;border:1px solid var(--low);border-radius:14px;background:var(--card);color:var(--ink);font-size:16px;line-height:1.45;transition:border-color .2s,background .2s,transform .2s}
+.opt:hover{border-color:var(--mid)}
+.opt:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.opt.on{background:var(--ink);color:#000;border-color:var(--ink)}
+.btn{all:unset;cursor:pointer;display:block;text-align:center;padding:17px 22px;min-height:44px;border-radius:999px;background:var(--ink);color:#000;font-weight:600;font-size:16px}
+.btn:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--mid)}
+.back{all:unset;cursor:pointer;color:var(--mid);font-size:14px;margin-top:22px;padding:10px 0;align-self:flex-start}
+.back:focus-visible{outline:2px solid var(--ink)}
+.fade{animation:in .45s ease both}
+@keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.fade{animation:none}.bar i,.opt{transition:none}}
+.res .kick{font-size:14px;color:var(--mid);margin:8vh 0 10px}
+.res h2{font-size:clamp(40px,11vw,62px);margin-bottom:18px}
+.res p{margin:0 0 16px;color:#e6e6e6}
+.res .soft{color:var(--mid)}
+.box{border:1px solid var(--low);border-radius:16px;padding:20px 22px;margin:22px 0;background:var(--card)}
+.box h3{font-family:"Playfair Display",Georgia,serif;font-size:22px;margin:0 0 8px;line-height:1.2}
+.box p{margin:0;color:#d4d4d4}
+.ctas{display:grid;gap:12px;margin-top:30px}
+.note{font-size:13px;color:var(--mid);text-align:center;margin-top:10px}
+.foot{margin-top:40px;font-family:"Playfair Display",Georgia,serif;font-style:italic;font-size:20px}
+.foot small{display:block;font-family:Inter,sans-serif;font-style:normal;font-size:13px;color:var(--mid);margin-top:4px}
+</style>
+</head>
+<body>
+<div class="wrap" id="app">
+  <p class="sig">All Win Academy · Maria Clara</p>
+  <h1>Desvendando sua <em>essência</em></h1>
+  <p class="lead">Descubra o temperamento com que você nasceu, quem você se tornou e o que pode estar abafado dentro de você. São 8 perguntas e leva 2 minutos.</p>
+  <button class="btn" id="start">Começar meu teste</button>
+</div>
+<script>
+{
+const G='https://chat.whatsapp.com/Cc1DyDh4YI08wHX9Nw0xu9';
+const W='https://wa.me/5534974004799?text='+encodeURIComponent('Oi, Maria Clara! Fiz o teste Desvendando Sua Essência e quero entender o meu desbloqueio.');
+const Q=[
+ {b:'Quando você era criança',q:'Na infância, você era a criança que...',o:['falava com todo mundo e animava a casa','liderava as brincadeiras e queria decidir','ficava no próprio mundo, desenhando, lendo ou observando','era tranquila e se adaptava a tudo']},
+ {b:'Quando você era criança',q:'Quando algo dava errado, você...',o:['chorava, mas esquecia rápido','ficava brava e queria resolver na hora','guardava para si e pensava por muito tempo','aceitava e seguia em paz']},
+ {b:'Quando você era criança',q:'O que mais te elogiavam?',o:['A sua alegria','A sua coragem','O seu capricho','A sua calma']},
+ {b:'Quando você era criança',q:'O que você mais queria naquela época?',o:['Atenção e companhia','Liberdade para fazer do meu jeito','Ser compreendida','Paz e harmonia em casa']},
+ {b:'Quem você é hoje',q:'Diante de um desafio no trabalho, você...',o:['conversa com alguém e se anima de novo','parte para a ação imediatamente','planeja cada detalhe antes de começar','espera o momento certo e evita conflito']},
+ {b:'Quem você é hoje',q:'O que mais te cansa hoje?',o:['Rotina e repetição','Lentidão e gente indecisa','Bagunça e coisas mal feitas','Pressão e cobrança']},
+ {b:'Quem você é hoje',q:'Como você vende ou se posiciona?',o:['Com entusiasmo, mas me perco na constância','Com firmeza, mas às vezes passo por cima das pessoas','Com cuidado, mas travo esperando estar perfeito','Com gentileza, mas evito pedir a venda']},
+ {b:'Quem você é hoje',q:'Num dia livre, você prefere...',o:['Sair e ver gente','Adiantar projetos','Ficar em casa com algo profundo','Descansar sem compromisso']}
+];
+const T=[
+ {n:'Sanguínea',f:'Você encanta. A sua comunicação aquece qualquer lugar e as pessoas se aproximam sem esforço.',t:'Onde você trava: na constância. Começa com brilho nos olhos e se perde quando a novidade passa.',e:'Uma menina falante, alegre, que enchia a casa de vida.'},
+ {n:'Colérica',f:'Você lidera. Decide rápido, abre caminhos e não tem medo de assumir a frente.',t:'Onde você trava: no controle. Carrega tudo sozinha, se cansa e às vezes atropela quem caminha com você.',e:'Uma menina corajosa, que queria decidir e fazer do próprio jeito.'},
+ {n:'Melancólica',f:'Você aprofunda. Tem capricho, sensibilidade e uma visão de detalhe que poucas pessoas têm.',t:'Onde você trava: no perfeccionismo. Espera estar pronta para aparecer, e o tempo passa enquanto você revisa.',e:'Uma menina sensível, observadora, que vivia um mundo inteiro por dentro.'},
+ {n:'Fleumática',f:'Você acolhe. Tem calma, escuta de verdade e traz paz para onde vai.',t:'Onde você trava: no confronto. Evita pedir, evita cobrar e deixa o seu valor para depois para não incomodar.',e:'Uma menina tranquila, que se adaptava a tudo para manter a paz.'}
+];
+const app=document.getElementById('app');
+let a=[],i=0;
+const pick=(arr)=>{const c=[0,0,0,0];arr.forEach(v=>c[v]++);let m=0;c.forEach((v,k)=>{if(v>c[m])m=k});return m};
+const draw=()=>{
+ const q=Q[i];
+ app.innerHTML=`<div class="bar"><i style="width:${(i/Q.length)*100}%"></i></div>
+ <div class="fade"><p class="step">${q.b} · ${i+1} de ${Q.length}</p><h2>${q.q}</h2>
+ <div class="opts">${q.o.map((t,k)=>`<button class="opt${a[i]===k?' on':''}" data-k="${k}">${t}</button>`).join('')}</div></div>
+ ${i>0?'<button class="back" id="bk">Voltar</button>':''}`;
+ app.querySelectorAll('.opt').forEach(b=>b.addEventListener('click',()=>{
+  a[i]=+b.dataset.k;b.classList.add('on');
+  setTimeout(()=>{i++;i<Q.length?draw():res()},260);
+ }));
+ const bk=document.getElementById('bk');if(bk)bk.addEventListener('click',()=>{i--;draw()});
+ window.scrollTo(0,0);
+};
+const res=()=>{
+ const ess=T[pick(a.slice(0,4))],hoje=T[pick(a.slice(4))];
+ const same=ess===hoje;
+ app.innerHTML=`<div class="bar"><i style="width:100%"></i></div><div class="res fade">
+ <p class="kick">O seu temperamento de hoje é</p>
+ <h2>${hoje.n}</h2>
+ <p>${hoje.f}</p>
+ <p>${hoje.t}</p>
+ <div class="box"><h3>A sua essência: ${ess.n}</h3><p>${ess.e} ${same
+  ?'Você cresceu e continuou fiel a ela. Agora o seu trabalho é usar essa força de propósito, sem pedir desculpas por ela.'
+  :'Em algum momento, ela aprendeu que precisava ser diferente para ser aceita. E a '+hoje.n.toLowerCase()+' de hoje cobriu a '+ess.n.toLowerCase()+' que você era.'}</p></div>
+ <p>${same?'Quando a mulher se reconhece inteira, ela para de se diminuir para caber.':'É por isso que você sente que pode mais e não entende por que trava. Aquilo que você aprendeu a esconder é justamente o que faz as pessoas se encantarem por você.'}</p>
+ <p class="soft">Esse é só o primeiro espelho. No processo de desbloqueio, a gente encontra onde essa essência ficou guardada e traz ela de volta para a sua vida e para o seu negócio.</p>
+ <div class="ctas">
+  <a class="btn" href="${G}" target="_blank" rel="noopener">Entrar no grupo gratuito</a>
+  <a class="btn ghost" href="${W}" target="_blank" rel="noopener">Quero desbloquear minha essência</a>
+  <p class="note">WhatsApp: (34) 97400-4799</p>
+ </div>
+ <p class="foot">Brindaremos.<small>Maria Clara · Terapeuta comportamental e Practitioner em PNL</small></p>
+ <button class="back" id="again">Refazer o teste</button></div>`;
+ document.getElementById('again').addEventListener('click',()=>{a=[];i=0;draw()});
+ window.scrollTo(0,0);
+};
+document.getElementById('start').addEventListener('click',draw);
+}
+</script>
+</body>
+</html>
