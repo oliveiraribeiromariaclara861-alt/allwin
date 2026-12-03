@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0f0e0b">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Devolutiva Val</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300;400;500;600&family=Pinyon+Script&display=swap" rel="stylesheet">
+<style>
+/* VOICE: terna, sábia e firme, uma carta que fica para sempre
+   IDEA: um lago calmo com o sol nascendo por baixo da água, a luz que existe e ainda está abafada
+   PICTURE: lago noturno em linhas finas, sol dourado meio submerso, reflexos
+   COLOUR and TYPE: tinta #0f0e0b, ouro #c9a15a só no detalhe, toque de vinho; Playfair + DM Sans + Pinyon na emoção
+   LAYOUT: uma coluna de carta, capítulos com respiro, cartões finos */
+html{background-color:#0f0e0b!important}
+html,body{background:#0f0e0b!important;color:#b0a896;-webkit-text-size-adjust:100%}
+:root{color-scheme:dark;--gold:#c9a15a;--cream:#efe7d8;--soft:#b0a896;--mute:#7d766a;--line:#2a2620;--wine:#5a0f1a;--card:#16140f}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;font:17px/1.7 "DM Sans",system-ui,sans-serif;font-weight:300;overflow-x:clip}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif;font-weight:400;color:var(--cream);text-wrap:balance;margin:0}
+b,strong{color:var(--cream);font-weight:500}
+.wrap{max-width:760px;margin:0 auto;padding:0 max(6vw,20px)}
+.band{padding:clamp(48px,8vw,96px) 0}
+.script{font-family:"Pinyon Script",cursive;color:var(--gold);font-weight:400}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.cover{min-height:100svh;display:grid;grid-template-rows:auto 1fr auto;padding:max(env(safe-area-inset-top),28px) 0 36px}
+.top{display:flex;justify-content:space-between;font-size:13px;color:var(--mute)}
+.hero{display:grid;align-content:center;gap:8px;text-align:center}
+.hero .script{font-size:clamp(46px,11vw,84px);line-height:1;margin-bottom:-6px}
+.hero h1{font-size:clamp(34px,7vw,54px);line-height:1.05;letter-spacing:.01em}
+.hero p{margin:10px auto 0;max-width:30ch;color:var(--soft)}
+.lake{width:100%;max-width:560px;height:auto;margin:26px auto 0;display:block}
+.sun{animation:rise 6s ease-out both}
+@keyframes rise{from{transform:translateY(18px);opacity:.3}to{transform:none;opacity:1}}
+.sig{text-align:center;font-size:13px;color:var(--mute)}
+.sig span{color:var(--gold)}
+</style>
+<header class="wrap cover">
+  <div class="top"><span>All Win Academy</span><span>dezembro de 2026</span></div>
+  <div class="hero">
+    <div class="script">essência</div>
+    <h1>Valdirene de Jesus Rosa</h1>
+    <p>Devolutiva de temperamento, máscaras e forças que estavam guardadas</p>
+    <svg class="lake" viewBox="0 0 560 260" role="img" aria-label="Um sol dourado nascendo sobre um lago calmo">
+      <defs>
+        <radialGradient id="g" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#e8c98a"/><stop offset=".6" stop-color="#c9a15a"/><stop offset="1" stop-color="#8a6a33"/></radialGradient>
+        <radialGradient id="halo" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#c9a15a" stop-opacity=".28"/><stop offset="1" stop-color="#c9a15a" stop-opacity="0"/></radialGradient>
+        <linearGradient id="fade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c9a15a" stop-opacity=".55"/><stop offset="1" stop-color="#c9a15a" stop-opacity="0"/></linearGradient>
+        <clipPath id="sky"><rect x="0" y="0" width="560" height="150"/></clipPath>
+      </defs>
+      <circle cx="280" cy="150" r="130" fill="url(#halo)"/>
+      <g class="sun" clip-path="url(#sky)"><circle cx="280" cy="150" r="58" fill="url(#g)"/></g>
+      <line x1="20" y1="150" x2="540" y2="150" stroke="#c9a15a" stroke-opacity=".7" stroke-width="1"/>
+      <g stroke="url(#fade)" stroke-linecap="round">
+        <line x1="232" y1="164" x2="328" y2="164" stroke-width="3"/>
+        <line x1="246" y1="178" x2="314" y2="178" stroke-width="2.5"/>
+        <line x1="258" y1="192" x2="302" y2="192" stroke-width="2"/>
+        <line x1="268" y1="206" x2="292" y2="206" stroke-width="1.5"/>
+      </g>
+      <g stroke="#b0a896" stroke-opacity=".18" stroke-linecap="round">
+        <line x1="60" y1="172" x2="170" y2="172"/><line x1="390" y1="176" x2="500" y2="176"/>
+        <line x1="110" y1="198" x2="200" y2="198"/><line x1="360" y1="204" x2="450" y2="204"/>
+        <line x1="150" y1="228" x2="230" y2="228"/><line x1="330" y1="232" x2="410" y2="232"/>
+      </g>
+    </svg>
+  </div>
+  <div class="sig">com carinho, <span>Maria Clara</span></div>
+</header>
+
+<style>
+.letter p{margin:0 0 1.1em}
+.letter h2{font-size:clamp(30px,5vw,40px);margin-bottom:22px}
+.letter .script{font-size:42px;display:block;margin-top:8px}
+</style>
+<section class="band" style="border-top:1px solid var(--line)">
+  <div class="wrap letter">
+    <h2>Querida Val,</h2>
+    <p>Este material é seu. Ele nasceu das suas respostas e do nosso encontro, e foi escrito para você voltar a ele sempre que esquecer quem você é.</p>
+    <p>Lendo o que você me contou, eu vi uma mulher de alma tranquila, educada, fiel aos poucos que ama, que carrega dentro de si uma alegria enorme e uma vontade sincera de sair do lugar. Vi também uma menina tímida que aprendeu cedo a ser boazinha para não decepcionar ninguém.</p>
+    <p>As duas moram em você. Aqui a gente vai olhar para cada uma com respeito, para que a mulher de hoje possa <b>decidir</b> com a força que sempre teve.</p>
+  </div>
+</section>
+
+<style>
+.sec-h{margin-bottom:28px}
+.sec-h small{display:block;font-size:14px;color:var(--gold);margin-bottom:6px}
+.sec-h h2{font-size:clamp(30px,5.4vw,44px);line-height:1.08}
+.sec-h p{margin:14px 0 0;color:var(--soft)}
+.temps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.t{border:1px solid var(--line);background:var(--card);border-radius:14px;padding:22px 20px}
+.t.main{grid-column:1/-1;border-color:#4a3c22;background:linear-gradient(160deg,#1c1810,#14120d)}
+.t h3{font-size:24px;margin:4px 0 8px}
+.t .lvl{font-size:13px;color:var(--gold)}
+.t p{margin:0;font-size:16px}
+.dots{display:flex;gap:5px;margin-top:14px}
+.dots i{width:22px;height:4px;border-radius:2px;background:#2e2a22}
+.dots i.on{background:var(--gold)}
+@media(max-width:600px){.temps{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" style="background:#0c0b08">
+  <div class="wrap">
+    <div class="sec-h">
+      <small>Capítulo um</small>
+      <h2>O seu temperamento</h2>
+      <p>O temperamento que você tinha na infância é o mesmo de hoje. O que mudou foi o quanto ele pôde aparecer.</p>
+    </div>
+    <div class="temps">
+      <div class="t main">
+        <span class="lvl">Predominante</span>
+        <h3>Fleumática</h3>
+        <p>A sua base é a <b>paz</b>. Você foi a menina tranquila, educada, que nunca respondeu, que manteve a harmonia em casa e que se enturma no próprio tempo. O fleumático observa antes de entrar, sente antes de falar e preserva os vínculos acima de tudo. É dele que vem a sua calma, a sua lealdade e também a sua dificuldade em escolher, porque toda escolha parece poder ferir alguém.</p>
+        <div class="dots"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div>
+      </div>
+      <div class="t">
+        <span class="lvl">Abafado, pedindo espaço</span>
+        <h3>Sanguínea</h3>
+        <p>Está na menina que ama festa de aniversário <b>até hoje</b>, que ri da própria história com um "kkkk" e que gosta de sair da rotina de vez em quando. Essa alegria existe e foi colocada num cantinho para não incomodar.</p>
+        <div class="dots"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></div>
+      </div>
+      <div class="t">
+        <span class="lvl">Presente</span>
+        <h3>Melancólica</h3>
+        <p>Aparece na timidez, nos poucos amigos verdadeiros e na admiração pela sabedoria. Dá profundidade aos seus vínculos e um olhar cuidadoso para os detalhes.</p>
+        <div class="dots"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.quotes{display:grid;gap:0;border-top:1px solid var(--line)}
+.q{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:22px;padding:22px 0;border-bottom:1px solid var(--line)}
+.q blockquote{margin:0;font-family:"Playfair Display",serif;font-style:italic;font-size:19px;line-height:1.45;color:var(--cream)}
+.q p{margin:0;font-size:16px}
+@media(max-width:600px){.q{grid-template-columns:minmax(0,1fr);gap:8px}}
+</style>
+<section class="band">
+  <div class="wrap">
+    <div class="sec-h">
+      <small>Capítulo dois</small>
+      <h2>O que as suas palavras revelam</h2>
+    </div>
+    <div class="quotes">
+      <div class="q"><blockquote>"Era uma pessoa tímida, bem tranquila."</blockquote><p>A sua natureza calma. Ela se protegeu no silêncio e aprendeu que ficar quieta era o lugar seguro.</p></div>
+      <div class="q"><blockquote>"Sou difícil de tomar decisões."</blockquote><p>Para quem preza a paz, decidir significa abrir mão de algo e correr o risco de desagradar. A indecisão é uma forma antiga de proteção.</p></div>
+      <div class="q"><blockquote>"Não gosto às vezes de decepcionar."</blockquote><p>Aqui mora a raiz do sim que você dá quando queria dizer não. Você cuida da expectativa dos outros antes de cuidar da sua.</p></div>
+      <div class="q"><blockquote>"Medo de nada dar certo e eu não sair do lugar."</blockquote><p>O seu maior medo conversa com o seu maior bloqueio. A indecisão que te protege é a mesma que te mantém parada. Quando você enxerga isso, o medo vira direção.</p></div>
+      <div class="q"><blockquote>"Nossa!!! Não sei."</blockquote><p>A memória da infância ficou guardada. É comum em quem aprendeu a não dar trabalho. Há lembranças bonitas aí esperando para serem visitadas com calma.</p></div>
+      <div class="q"><blockquote>"Muito, até hoje."</blockquote><p>A sua alegria de celebrar continua viva. Essa resposta veio sem dúvida nenhuma, e isso diz muito sobre o que te acende.</p></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.list{display:grid;gap:14px}
+.it{border:1px solid var(--line);border-radius:14px;padding:22px 22px 20px;background:var(--card)}
+.it h3{font-size:22px;margin-bottom:6px}
+.it p{margin:0;font-size:16px}
+.it .tag{font-size:13px;color:var(--mute);display:block;margin-top:10px}
+.wine{background:linear-gradient(180deg,#120707,#0f0e0b)}
+.wine .it{border-color:#3a1518;background:#160a0b}
+</style>
+<section class="band wine">
+  <div class="wrap">
+    <div class="sec-h">
+      <small>Capítulo três</small>
+      <h2>As suas máscaras</h2>
+      <p>Máscaras são roupas que a gente vestiu para ser amada e aceita. Elas te protegeram muito. Hoje você pode escolher quando usar.</p>
+    </div>
+    <div class="list">
+      <div class="it"><h3>A boazinha que não decepciona</h3><p>Sempre educada, sempre disponível, sempre dizendo sim. Por trás dela existe uma mulher com vontades próprias que merecem a mesma gentileza que você oferece a todo mundo.</p></div>
+      <div class="it"><h3>A tranquila que espera</h3><p>A calma é verdadeira, e às vezes ela também serve de abrigo para a dúvida. Esperar o momento certo pode ser sabedoria e pode ser medo de escolher. Você vai aprender a diferenciar os dois.</p></div>
+      <div class="it"><h3>O riso que deixa leve</h3><p>"Atropelada duas vezes, kkkk." O humor é um dom seu e também uma forma de não olhar para o que doeu. Você pode rir e também se acolher.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" style="background:#0c0b08">
+  <div class="wrap">
+    <div class="sec-h">
+      <small>Capítulo quatro</small>
+      <h2>Os seus bloqueios</h2>
+    </div>
+    <div class="list">
+      <div class="it"><h3>Decidir</h3><p>Escolher parece arriscado porque pode dar errado ou desagradar alguém. Então a decisão fica adiada, e o tempo decide por você.</p><span class="tag">Raiz provável: paz acima de tudo, medo de errar</span></div>
+      <div class="it"><h3>Dizer não</h3><p>Cada não parece uma decepção causada. Cada sim que não era seu tira energia do que você realmente quer construir.</p><span class="tag">Raiz provável: amor condicionado ao bom comportamento</span></div>
+      <div class="it"><h3>Aparecer</h3><p>Você se abre depois de um tempo, sempre foi assim. Em grupos novos, nas redes e nos negócios, esse tempo pode virar invisibilidade.</p><span class="tag">Raiz provável: timidez fleumática e melancólica</span></div>
+      <div class="it"><h3>Sair do lugar</h3><p>O medo de não sair do lugar acaba sendo alimentado pela própria espera. O movimento começa pequeno, e ele começa antes da coragem aparecer.</p><span class="tag">Raiz provável: indecisão somada ao medo do fracasso</span></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.forces{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.f{border-top:1px solid var(--gold);padding:18px 2px 6px}
+.f h3{font-size:21px;margin-bottom:6px}
+.f p{margin:0;font-size:16px}
+@media(max-width:600px){.forces{grid-template-columns:minmax(0,1fr)}}
+.lead{font-family:"Playfair Display",serif;font-size:clamp(22px,3.6vw,28px);line-height:1.35;color:var(--cream);margin:0 0 34px}
+.lead em{color:var(--gold)}
+</style>
+<section class="band">
+  <div class="wrap">
+    <div class="sec-h">
+      <small>Capítulo cinco</small>
+      <h2>As forças que estavam camufladas</h2>
+    </div>
+    <p class="lead">Você admira humildade, educação e sabedoria. Val, essas três qualidades <em>já vivem em você</em>.</p>
+    <div class="forces">
+      <div class="f"><h3>Paz que gera confiança</h3><p>Pessoas se sentem seguras perto de você. Isso é ouro para qualquer relação, inclusive com clientes.</p></div>
+      <div class="f"><h3>Lealdade profunda</h3><p>Quatro amigos de verdade valem mais que uma multidão. Você constrói vínculos que duram.</p></div>
+      <div class="f"><h3>Constância</h3><p>Você gosta de rotina na medida certa. Isso te dá a capacidade de sustentar o que começa.</p></div>
+      <div class="f"><h3>Alegria de celebrar</h3><p>A menina das festas ainda está aí. Ela traz leveza, encanto e brilho para tudo o que você faz.</p></div>
+      <div class="f"><h3>Escuta e observação</h3><p>Quem fala pouco enxerga muito. Você percebe o que os outros deixam passar.</p></div>
+      <div class="f"><h3>Resiliência com leveza</h3><p>Caiu duas vezes e levantou rindo. Você tem uma força que não precisa fazer barulho.</p></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.weak{display:grid;gap:0;border-top:1px solid var(--line)}
+.w{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:20px;padding:20px 0;border-bottom:1px solid var(--line)}
+.w h3{font-size:20px}
+.w p{margin:0;font-size:16px}
+.w p b{color:var(--gold);font-weight:500}
+@media(max-width:600px){.w{grid-template-columns:minmax(0,1fr);gap:6px}}
+</style>
+<section class="band" style="background:#0c0b08">
+  <div class="wrap">
+    <div class="sec-h">
+      <small>Capítulo seis</small>
+      <h2>Os seus pontos fracos</h2>
+      <p>Cada ponto fraco é uma força usada em excesso. Olhe para eles com carinho e com firmeza.</p>
+    </div>
+    <div class="weak">
+      <div class="w"><h3>Indecisão</h3><p>Adiar escolhas até elas perderem a validade. <b>Cuidado:</b> dê prazo para toda decisão.</p></div>
+      <div class="w"><h3>Agradar demais</h3><p>Colocar a expectativa do outro na frente da sua. <b>Cuidado:</b> antes do sim, pergunte se ele é seu.</p></div>
+      <div class="w"><h3>Evitar conflito</h3><p>Engolir o que incomoda para manter a paz. <b>Cuidado:</b> a paz verdadeira inclui a sua voz.</p></div>
+      <div class="w"><h3>Demora para se expor</h3><p>Esperar se sentir pronta para aparecer. <b>Cuidado:</b> a segurança chega durante o caminho.</p></div>
+      <div class="w"><h3>Esperar o outro puxar</h3><p>Entrar em movimento só quando alguém convida. <b>Cuidado:</b> você pode ser quem dá o primeiro passo.</p></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.path{display:grid;gap:14px;counter-reset:n}
+.p{display:grid;grid-template-columns:64px minmax(0,1fr);gap:16px;align-items:start;padding:20px;border:1px solid #4a3c22;border-radius:14px;background:linear-gradient(160deg,#1c1810,#14120d)}
+.p .l{font-family:"Playfair Display",serif;font-size:44px;line-height:1;color:var(--gold);text-align:center}
+.p h3{font-size:22px;margin-bottom:6px}
+.p p{margin:0;font-size:16px}
+.p ul{margin:10px 0 0;padding-left:18px;font-size:16px}
+.p li{margin-bottom:4px}
+</style>
+<section class="band">
+  <div class="wrap">
+    <div class="sec-h">
+      <small>Capítulo sete</small>
+      <h2>O seu caminho daqui pra frente</h2>
+      <p>A palavra que conecta tudo na sua jornada é <b>decisão</b>.</p>
+    </div>
+    <div class="path">
+      <div class="p"><div class="l">C</div><div><h3>Clareza</h3><p>Saber o que é seu e o que é expectativa dos outros.</p><ul><li>Escreva três coisas que você quer de verdade, sem pensar em quem vai gostar.</li><li>Quando bater a dúvida, pergunte: o que a Val de daqui a um ano agradeceria?</li></ul></div></div>
+      <div class="p"><div class="l">D</div><div><h3>Decisão</h3><p>Escolher com prazo, sem esperar a certeza perfeita.</p><ul><li>Decisões pequenas em até 24 horas. Decisões grandes com data marcada.</li><li>Treine um não gentil por semana: "Dessa vez eu não consigo, obrigada por lembrar de mim."</li></ul></div></div>
+      <div class="p"><div class="l">C</div><div><h3>Comportamento</h3><p>Transformar a escolha em passo, mesmo pequeno.</p><ul><li>Um movimento por dia que te tire do lugar, por menor que seja.</li><li>Celebre cada passo como quem celebra um aniversário. A alegria é combustível seu.</li></ul></div></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.close{text-align:center;border-top:1px solid var(--line);padding:clamp(64px,10vw,120px) 0 max(env(safe-area-inset-bottom),56px)}
+.close p{max-width:34ch;margin:0 auto 18px;font-family:"Playfair Display",serif;font-size:clamp(22px,3.8vw,30px);line-height:1.4;color:var(--cream)}
+.close .script{font-size:54px;display:block;margin:24px 0 4px}
+.close small{color:var(--mute);font-size:13px}
+</style>
+<footer class="wrap close">
+  <p>Você sempre foi luz, Val. Ela só estava debaixo da água, esperando a sua decisão para nascer.</p>
+  <span class="script">Brindaremos</span>
+  <small>Maria Clara · All Win Academy</small>
+</footer>
+
+</body>
+</html>
