@@ -109,6 +109,16 @@ ol.q li{margin-bottom:8px}
 .install{display:grid;gap:18px;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:18px}
 footer{border-top:1px solid var(--line);text-align:center;font-size:14px;color:var(--soft)}
 footer .sig{font-family:"Pinyon Script",cursive;font-size:34px;color:var(--ink)}
+.comp{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:32px;align-items:start}
+.opts{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.opt{border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:99px;padding:10px 16px;font:500 15px "DM Sans",sans-serif;cursor:pointer;min-height:44px;text-align:left}
+.opt.on{background:var(--f2);border-color:transparent;color:var(--bg)}
+.add{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.add input{flex:1 1 220px;font:16px "DM Sans",sans-serif;padding:11px 16px;border:1.5px solid var(--line);border-radius:99px;background:var(--bg);color:var(--ink)}
+.tl label{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);cursor:pointer;font-size:15.5px}
+.tl input{width:22px;height:22px;flex:none;accent-color:var(--f2)}
+.tl small{margin-left:auto;color:var(--soft);white-space:nowrap;font-size:13px;padding-left:8px}
+@media(max-width:860px){.comp{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:860px){.hero,.offer .grid{grid-template-columns:minmax(0,1fr)}.extra .grid{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:640px){.mats,.install{grid-template-columns:minmax(0,1fr)}.cells{gap:3px}.cell{font-size:11px;border-radius:4px}.calc input{width:8em}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -117,7 +127,7 @@ footer .sig{font-family:"Pinyon Script",cursive;font-size:34px;color:var(--ink)}
 </head>
 <body>
 <nav><div class="in">
-<a href="#desafio">Desafio</a><a href="#materiais">Materiais</a><a href="#app">O app</a><a href="#renda">Renda extra</a><a class="go" href="#app">Quero o app</a>
+<a href="#desafio">Desafio</a><a href="#compromissos">Compromissos</a><a href="#materiais">Materiais</a><a href="#app">O app</a><a href="#renda">Renda extra</a><a class="go" href="#app">Quero o app</a>
 </div></nav>
 
 <section class="band" id="desafio"><div class="wrap hero">
@@ -132,6 +142,20 @@ footer .sig{font-family:"Pinyon Script",cursive;font-size:34px;color:var(--ink)}
 </div>
 </div>
 <div class="card today" id="today"></div>
+</div></section>
+
+<section class="band" id="compromissos" style="padding-top:0"><div class="wrap comp">
+<div>
+<h2>Meus compromissos</h2>
+<p class="lead">Escolha o que você vai sustentar durante os 32 dias. Marque quantos quiser e, se fizer sentido, crie o seu.</p>
+<div class="opts" id="opts"></div>
+<form class="add" id="addF"><input id="addI" maxlength="60" placeholder="Criar meu compromisso" aria-label="Novo compromisso"><button class="b ghost" type="submit">Adicionar</button></form>
+</div>
+<div class="card">
+<div class="today"><div class="tag" id="todayDate">Hoje</div></div>
+<h3 style="margin-bottom:6px">Hoje eu cumpri</h3>
+<div class="tl" id="todayList"></div>
+</div>
 </div></section>
 
 <section class="band" id="materiais" style="background:var(--paper)"><div class="wrap">
@@ -255,7 +279,7 @@ const days = [
  "Liste o que você não vai mais fazer em 2027.",
  "Planeje a primeira semana de janeiro, dia por dia.",
  "Leia o seu plano em voz alta e assine embaixo. Compromisso firmado.",
- "Acorde 20 minutos antes e use esse tempo só para você.",
+ "Escolha os seus compromissos do desafio, como treino, doce e refrigerante, e escreva no planner.",
  "Beba 2 litros de água. Marque cada copo no planner.",
  "Movimente o corpo por 20 minutos. Caminhada vale.",
  "Arrume-se para você hoje, mesmo sem sair de casa.",
@@ -346,6 +370,55 @@ document.getElementById("ids").addEventListener("click", e => {
  idSel = +b.dataset.i; try { localStorage.setItem("d101012id", idSel); } catch(err) {} renderIds();
 });
 renderIds();
+
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
+const base = [
+ {id:"treino", t:"Treinar pelo menos 3 vezes por semana", week:3},
+ {id:"doce", t:"Ficar sem doce"},
+ {id:"refri", t:"Ficar sem refrigerante"},
+ {id:"agua", t:"Beber 2 litros de água por dia"},
+ {id:"sono", t:"Dormir antes das 23h"},
+ {id:"impulso", t:"Nenhuma compra por impulso"}
+];
+let comp = {sel:["treino","doce","refri"], custom:[], log:{}};
+try { const s = JSON.parse(localStorage.getItem("d101012comp") || "null"); if (s && s.sel) comp = s; } catch(e) {}
+const saveC = () => { try { localStorage.setItem("d101012comp", JSON.stringify(comp)); } catch(e) {} };
+const dkey = d => d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,"0") + "-" + String(d.getDate()).padStart(2,"0");
+const all = () => base.concat(comp.custom);
+function weekCount(id) {
+ const now = new Date(), start = new Date(now); start.setDate(now.getDate() - ((now.getDay() + 6) % 7));
+ let n = 0; for (let d = new Date(start); d <= now; d.setDate(d.getDate()+1)) if ((comp.log[dkey(d)] || []).includes(id)) n++;
+ return n;
+}
+const total = id => Object.values(comp.log).filter(a => a.includes(id)).length;
+function renderComp() {
+ document.getElementById("opts").innerHTML = all().map(o => `<button type="button" class="opt${comp.sel.includes(o.id)?" on":""}" data-id="${esc(o.id)}" aria-pressed="${comp.sel.includes(o.id)}">${esc(o.t)}</button>`).join("");
+ const today = dkey(new Date()), done = comp.log[today] || [];
+ document.getElementById("todayDate").textContent = new Date().toLocaleDateString("pt-BR", {weekday:"long", day:"numeric", month:"long"});
+ const chosen = all().filter(o => comp.sel.includes(o.id));
+ document.getElementById("todayList").innerHTML = chosen.length ? chosen.map(o => {
+  const info = o.week ? `${weekCount(o.id)} de ${o.week} na semana` : `${total(o.id)} ${total(o.id)===1?"dia":"dias"}`;
+  return `<label><input type="checkbox" data-id="${esc(o.id)}"${done.includes(o.id)?" checked":""}><span>${esc(o.t)}</span><small>${info}</small></label>`;
+ }).join("") : `<p class="hint">Escolha ao lado os compromissos que você vai sustentar.</p>`;
+}
+document.getElementById("opts").addEventListener("click", e => {
+ const b = e.target.closest(".opt"); if (!b) return;
+ const id = b.dataset.id; comp.sel = comp.sel.includes(id) ? comp.sel.filter(x => x !== id) : comp.sel.concat(id);
+ saveC(); renderComp();
+});
+document.getElementById("todayList").addEventListener("change", e => {
+ const id = e.target.dataset.id; if (!id) return;
+ const k = dkey(new Date()), a = comp.log[k] || [];
+ comp.log[k] = e.target.checked ? a.concat(id) : a.filter(x => x !== id);
+ saveC(); renderComp();
+});
+document.getElementById("addF").addEventListener("submit", e => {
+ e.preventDefault();
+ const inp = document.getElementById("addI"), t = inp.value.trim(); if (!t) return;
+ const id = "c" + Date.now(); comp.custom.push({id, t}); comp.sel.push(id); inp.value = "";
+ saveC(); renderComp();
+});
+renderComp();
 }
 </script>
 
