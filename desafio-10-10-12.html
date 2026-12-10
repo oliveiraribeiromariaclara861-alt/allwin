@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Desafio 10+10+12</title>
+<meta name="claude:search" content="Painel em formato de app web do Desafio 10+10+12, 32 dias de planejamento físico, hábitos magnéticos e finanças organizadas. A pessoa marca a missão de cada dia, usa materiais gratuitos como calculadora de sobra do mês e regra da pausa de 24 horas, conhece um aplicativo de gestão comportamental e financeira e um programa de indicação. Visual preto, branco e cinza com toques de marrom e vinho, tipografia serifada elegante.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="10+10+12">
+<meta name="theme-color" content="#1F1A18">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Pinyon+Script&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, íntimo e firme, de mentora para aluna
+   IDEA um planner de papel de 32 dias, com fitas de cor marcando cada fase
+   PICTURE a régua dos 32 dias: 10 + 10 + 12 casas que se preenchem a cada missão feita
+   COLOUR branco e grafite, cinza quente, marrom espresso e vinho só como toque
+   TYPE Playfair Display + Pinyon Script na assinatura + DM Sans no texto
+   LAYOUT laptop: título e régua no topo, missão do dia ao lado; celular: título, régua, missão */
+:root{color-scheme:light dark;
+--bg:light-dark(#FFFFFF,#141110);
+--paper:light-dark(#F5F3F0,#1E1A18);
+--ink:light-dark(#1F1A18,#F2EEEA);
+--soft:light-dark(#6B645F,#B3ABA4);
+--line:light-dark(#E2DDD8,#352F2B);
+--f1:light-dark(#1F1A18,#E9E4DF);
+--f2:light-dark(#3E2513,#C69A72);
+--f3:light-dark(#360000,#D27A7A);
+--btn:light-dark(#1F1A18,#F2EEEA);
+--btnink:light-dark(#FFFFFF,#141110)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 "DM Sans",system-ui,sans-serif;margin:0;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif;font-weight:700;letter-spacing:-.02em;line-height:1.08;margin:0}
+h1{font-size:clamp(34px,5.2vw,52px)}
+h2{font-size:clamp(28px,3.6vw,38px);margin-bottom:10px}
+h3{font-size:21px}
+.script{font-family:"Pinyon Script",cursive;font-weight:400;font-size:1.15em;letter-spacing:0;color:var(--f2)}
+p{margin:0 0 12px}
+.lead{color:var(--soft);font-size:17px;max-width:60ch}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:6}
+nav .in{display:flex;gap:4px;overflow-x:auto;padding:10px max(5vw,16px);max-width:1280px;margin:0 auto}
+nav a{color:var(--ink);text-decoration:none;padding:8px 14px;border-radius:99px;white-space:nowrap;font-weight:500;font-size:15px}
+nav a:hover{background:var(--paper)}
+nav a.go{background:var(--btn);color:var(--btnink)}
+.hero{display:grid;gap:32px;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:start}
+.ruler{margin-top:26px}
+.phase{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:16px 0 6px;font-size:14px}
+.phase b{font-size:15px}
+.phase span{color:var(--soft);white-space:nowrap}
+.cells{display:grid;gap:5px}
+.c10{grid-template-columns:repeat(10,minmax(0,1fr))}
+.c12{grid-template-columns:repeat(12,minmax(0,1fr))}
+.cell{aspect-ratio:1/1.25;border:1.5px solid var(--line);border-radius:6px;background:var(--bg);cursor:pointer;font:600 13px "DM Sans",sans-serif;color:var(--soft);padding:0;transition:background .25s,border-color .25s}
+.cell.done{color:var(--bg);border-color:transparent}
+.p1 .cell.done{background:var(--f1)}.p2 .cell.done{background:var(--f2)}.p3 .cell.done{background:var(--f3)}
+.cell.now{border-color:var(--ink);color:var(--ink)}
+.cell:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--f2);outline-offset:2px}
+.score{display:flex;gap:28px;margin-top:22px;flex-wrap:wrap}
+.score div{font-size:14px;color:var(--soft)}
+.score strong{display:block;font:700 34px "Playfair Display",serif;color:var(--ink);line-height:1.1}
+.card{background:var(--paper);border-radius:16px;padding:clamp(20px,3vw,30px)}
+.today .tag{font-size:14px;color:var(--soft);margin-bottom:8px}
+.today h3{font-size:26px;margin-bottom:12px}
+.today .why{border-top:1px solid var(--line);padding-top:12px;margin-top:14px;font-size:15px;color:var(--soft)}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.b{appearance:none;border:0;border-radius:99px;padding:13px 22px;font:600 15px "DM Sans",sans-serif;cursor:pointer;background:var(--btn);color:var(--btnink);text-decoration:none;display:inline-block;min-height:44px}
+.b.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.b.wine{background:var(--f3);color:#fff}
+.mats{display:grid;gap:18px;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:24px}
+.mats .card h3{margin-bottom:8px}
+.calc{display:grid;gap:10px;margin-top:12px}
+.calc label{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:15px}
+.calc input{width:9.5em;font:16px "DM Sans",sans-serif;padding:9px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);text-align:right}
+.bar{height:14px;border-radius:99px;background:var(--line);overflow:hidden;display:flex;margin-top:6px}
+.bar i{display:block;height:100%;transition:width .3s}
+.res{margin-top:12px;font-size:15px}
+.res strong{font:700 28px "Playfair Display",serif;display:block;white-space:nowrap}
+ol.q{margin:8px 0 0;padding-left:22px}
+ol.q li{margin-bottom:8px}
+.ids{display:grid;gap:8px;margin-top:10px}
+.ids button{text-align:left;background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;font:italic 500 17px "Playfair Display",serif;color:var(--ink);cursor:pointer}
+.ids button.on{border-color:var(--f2)}
+.hint{font-size:13px;color:var(--soft);margin-top:8px}
+.offer{background:var(--f1);color:var(--bg)}
+.offer .grid{display:grid;gap:36px;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:center}
+.offer .lead{color:color-mix(in srgb,var(--bg) 75%,transparent)}
+.offer .b{background:var(--bg);color:var(--ink)}
+.phone{justify-self:center;width:min(290px,100%);aspect-ratio:9/17;border-radius:38px;background:var(--bg);color:var(--ink);padding:18px 16px;box-shadow:0 0 0 7px color-mix(in srgb,var(--bg) 18%,var(--f1));display:flex;flex-direction:column;gap:12px}
+.phone .top{display:flex;justify-content:space-between;font-size:13px;color:var(--soft)}
+.phone .q2{font:700 20px "Playfair Display",serif;line-height:1.15}
+.moods{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.moods span{border:1.5px solid var(--line);border-radius:10px;text-align:center;padding:8px 0;font-size:13px}
+.moods span.on{background:var(--f2);color:#fff;border-color:transparent}
+.mini{background:var(--paper);border-radius:12px;padding:10px 12px;font-size:14px;display:flex;justify-content:space-between}
+.timer{margin-top:auto;text-align:center;font-size:13px;color:var(--soft)}
+.ben{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:12px}
+.ben li{padding-left:28px;position:relative}
+.ben li::before{content:"";position:absolute;left:0;top:.55em;width:14px;height:2px;background:currentColor}
+.extra .grid{display:grid;gap:18px;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:24px}
+.step strong{font:700 36px "Playfair Display",serif;color:var(--f3);display:block;line-height:1}
+.install{display:grid;gap:18px;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:18px}
+footer{border-top:1px solid var(--line);text-align:center;font-size:14px;color:var(--soft)}
+footer .sig{font-family:"Pinyon Script",cursive;font-size:34px;color:var(--ink)}
+@media(max-width:860px){.hero,.offer .grid{grid-template-columns:minmax(0,1fr)}.extra .grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){.mats,.install{grid-template-columns:minmax(0,1fr)}.cells{gap:3px}.cell{font-size:11px;border-radius:4px}.calc input{width:8em}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+</head>
+<body>
+<nav><div class="in">
+<a href="#desafio">Desafio</a><a href="#materiais">Materiais</a><a href="#app">O app</a><a href="#renda">Renda extra</a><a class="go" href="#app">Quero o app</a>
+</div></nav>
+
+<section class="band" id="desafio"><div class="wrap hero">
+<div>
+<h1>Desafio 10+10+12 <span class="script">2027</span></h1>
+<p class="lead" style="margin-top:14px">Mulher, são 32 dias para treinar o seu cérebro e entrar em 2027 com um plano nas mãos. Um passo por dia. Toque na casa do dia quando a missão estiver feita.</p>
+<div class="ruler" id="ruler"></div>
+<div class="score">
+<div><strong id="sDone">0</strong>missões feitas</div>
+<div><strong id="sLeft">32</strong>dias pela frente</div>
+<div><strong id="sPct">0%</strong>do caminho</div>
+</div>
+</div>
+<div class="card today" id="today"></div>
+</div></section>
+
+<section class="band" id="materiais" style="background:var(--paper)"><div class="wrap">
+<h2>Materiais gratuitos</h2>
+<p class="lead">Ferramentas pequenas para usar hoje, na vida real. São suas.</p>
+<div class="mats">
+
+<div class="card" style="background:var(--bg)">
+<h3>Para onde vai o meu dinheiro</h3>
+<p style="color:var(--soft);font-size:15px">Coloque os valores do seu mês. O painel mostra quanto sobra e quanto você pode guardar.</p>
+<div class="calc">
+<label for="vIn">Tudo que entra <input id="vIn" inputmode="decimal" value="4500"></label>
+<label for="vFix">Gastos fixos <input id="vFix" inputmode="decimal" value="2600"></label>
+<label for="vVar">Gastos do dia a dia <input id="vVar" inputmode="decimal" value="1300"></label>
+</div>
+<div class="bar" id="mBar"></div>
+<div class="res" id="mRes"></div>
+<p class="hint">Valores de exemplo. Troque pelos seus.</p>
+</div>
+
+<div class="card" style="background:var(--bg)">
+<h3>A pausa de 24 horas</h3>
+<p style="color:var(--soft);font-size:15px">Antes de qualquer compra fora do plano, responda com sinceridade:</p>
+<ol class="q">
+<li>Eu preciso disso ou eu quero aliviar um sentimento?</li>
+<li>Isso cabe no meu mês sem tirar de algo essencial?</li>
+<li>Amanhã, com a cabeça fria, eu compraria de novo?</li>
+</ol>
+<p style="font-size:15px;margin-top:10px">Se alguma resposta balançou, espere 24 horas. O valor que você não gastou vai para a sua reserva. É assim que o cérebro aprende que guardar também dá prazer.</p>
+</div>
+
+<div class="card" style="background:var(--bg)">
+<h3>Ritual de 2 minutos</h3>
+<p style="color:var(--soft);font-size:15px">Toda manhã, antes do celular, responda no papel:</p>
+<ol class="q">
+<li>Qual é a única coisa que, feita hoje, deixa o meu dia ganho?</li>
+<li>Como eu quero me sentir quando a noite chegar?</li>
+<li>Quanto eu posso gastar hoje sem me trair?</li>
+</ol>
+</div>
+
+<div class="card" style="background:var(--bg)">
+<h3>Frases de identidade</h3>
+<p style="color:var(--soft);font-size:15px">Escolha a sua frase da semana. Repita em voz alta toda manhã.</p>
+<div class="ids" id="ids"></div>
+</div>
+
+</div>
+</div></section>
+
+<section class="band offer" id="app"><div class="wrap grid">
+<div>
+<p style="font:700 15px 'DM Sans',sans-serif;margin-bottom:10px">Evolvia</p>
+<h2>Dois minutos por dia para governar a sua vida</h2>
+<p class="lead" style="font-size:18px">O desafio acende a chama. O aplicativo Evolvia mantém o fogo aceso o ano inteiro, com comportamento e dinheiro no mesmo lugar.</p>
+<ul class="ben">
+<li>Você registra o seu dia em dois minutos, sem planilha e sem complicação.</li>
+<li>Enxerga como as suas emoções conversam com os seus gastos.</li>
+<li>Acompanha a sua evolução semana após semana e vê a mulher que está nascendo.</li>
+<li>Continua o que começou aqui no 10+10+12, sem voltar à estaca zero em janeiro.</li>
+</ul>
+<div class="row" style="margin-top:26px">
+<a class="b" id="buyBtn" href="#app">Quero o Evolvia</a>
+</div>
+<p class="hint" style="color:color-mix(in srgb,var(--bg) 70%,transparent)">Compra segura pela Hubla. Acesso liberado logo após o pagamento.</p>
+</div>
+<div class="phone" aria-hidden="true">
+<div class="top"><span>Evolvia · Hoje</span><span>2 min</span></div>
+<div class="q2">Como você está chegando hoje?</div>
+<div class="moods"><span>Leve</span><span class="on">Firme</span><span>Cansada</span><span>Ansiosa</span><span>Feliz</span></div>
+<div class="mini"><span>Gastei hoje</span><b>R$ 48,00</b></div>
+<div class="mini"><span>Pausa de 24h</span><b>R$ 120 salvos</b></div>
+<div class="mini"><span>Missão feita</span><b>Sim</b></div>
+<div class="timer">Registro concluído em 1min 47s</div>
+</div>
+</div></section>
+
+<section class="band extra" id="renda"><div class="wrap">
+<h2>E se o Evolvia também virar renda extra?</h2>
+<p class="lead">Quem usa e ama pode indicar. Cada mulher que entrar pelo seu link gera comissão para você, direto na sua conta.</p>
+<div class="grid">
+<div class="card step"><strong>1</strong><h3 style="margin:10px 0 6px">Use primeiro</h3><p style="color:var(--soft);font-size:15px">Indicação verdadeira nasce de resultado vivido. Use por alguns dias e sinta a diferença.</p></div>
+<div class="card step"><strong>2</strong><h3 style="margin:10px 0 6px">Pegue o seu link</h3><p style="color:var(--soft);font-size:15px">Cadastre-se como afiliada na Hubla e receba o seu link exclusivo.</p></div>
+<div class="card step"><strong>3</strong><h3 style="margin:10px 0 6px">Compartilhe a sua história</h3><p style="color:var(--soft);font-size:15px">Mostre nos stories o seu registro de dois minutos. Cada venda pelo seu link entra como comissão.</p></div>
+</div>
+<div class="row"><a class="b wine" id="affBtn" href="#renda">Quero ser afiliada</a></div>
+</div></section>
+
+<section class="band" style="background:var(--paper)"><div class="wrap">
+<h2>Leve o painel no seu celular</h2>
+<div class="install">
+<div class="card" style="background:var(--bg)"><h3 style="margin-bottom:8px">iPhone</h3><p style="font-size:15px;margin:0">Abra o link no Safari, toque em Compartilhar e escolha Adicionar à Tela de Início.</p></div>
+<div class="card" style="background:var(--bg)"><h3 style="margin-bottom:8px">Android</h3><p style="font-size:15px;margin:0">Abra o link no Chrome, toque nos três pontinhos e escolha Adicionar à tela inicial.</p></div>
+</div>
+<p class="hint">O seu progresso fica salvo neste aparelho.</p>
+</div></section>
+
+<footer class="band"><div class="sig">Brindaremos</div>Maria Clara · All Win Academy</footer>
+
+<script>
+{
+const HUBLA_APP = "https://pay.hub.la/TVKVNso9Pra2yJtcoLWh";      // link de compra do aplicativo na Hubla
+const HUBLA_AFILIADA = ""; // link do programa de afiliadas na Hubla
+if (HUBLA_APP) { const a = document.getElementById("buyBtn"); a.href = HUBLA_APP; a.target = "_blank"; a.rel = "noopener"; }
+if (HUBLA_AFILIADA) { const a = document.getElementById("affBtn"); a.href = HUBLA_AFILIADA; a.target = "_blank"; a.rel = "noopener"; } else { document.getElementById("affBtn").parentElement.hidden = true; }
+
+const phases = [
+ {n:"Planejamento físico", cls:"p1", grid:"c10", why:"Plano escrito à mão grava no cérebro. Caneta e caderno, sem pressa."},
+ {n:"Hábitos magnéticos", cls:"p2", grid:"c10", why:"Repetição abre estrada. Cada dia feito deixa o próximo mais leve."},
+ {n:"Finanças organizadas", cls:"p3", grid:"c12", why:"Dinheiro obedece a quem olha para ele. Hoje você olha com coragem."}
+];
+const days = [
+ "Escreva 3 desejos para o seu 2027, com detalhes e sem vergonha.",
+ "Escolha a palavra que vai guiar o seu ano e escreva na primeira página.",
+ "Monte o seu planner físico: um caderno só para 2027.",
+ "Defina quanto você quer ganhar em 2027. Um número, escrito.",
+ "Divida essa meta pelos 12 meses e anote o valor de cada mês.",
+ "Marque no papel férias, aniversários e datas da família.",
+ "Descreva a sua manhã ideal, do despertar ao primeiro trabalho.",
+ "Liste o que você não vai mais fazer em 2027.",
+ "Planeje a primeira semana de janeiro, dia por dia.",
+ "Leia o seu plano em voz alta e assine embaixo. Compromisso firmado.",
+ "Acorde 20 minutos antes e use esse tempo só para você.",
+ "Beba 2 litros de água. Marque cada copo no planner.",
+ "Movimente o corpo por 20 minutos. Caminhada vale.",
+ "Arrume-se para você hoje, mesmo sem sair de casa.",
+ "Fique uma hora inteira longe do celular.",
+ "Escreva 3 gratidões antes de dormir.",
+ "Repita a sua frase de identidade em voz alta, olhando no espelho.",
+ "Diga um não que você vinha adiando.",
+ "Resolva uma pendência antiga que pesa na sua cabeça.",
+ "Releia os últimos 9 dias e celebre cada passo dado.",
+ "Liste tudo que entra no seu mês, de onde vem e quando.",
+ "Liste todos os seus gastos fixos com valor e data.",
+ "Anote cada centavo que você gastar hoje.",
+ "Separe os gastos de ontem: necessidade ou impulso?",
+ "Aplique a pausa de 24 horas na próxima vontade de comprar.",
+ "Liste as suas dívidas com valor, juros e prazo.",
+ "Escolha a dívida que você vai atacar primeiro e por quê.",
+ "Crie uma conta separada só para a sua reserva.",
+ "Guarde qualquer valor hoje. O hábito vale mais que a quantia.",
+ "Defina o seu pró-labore: quanto você se paga todo mês.",
+ "Escreva uma ideia de renda extra e o primeiro passo dela.",
+ "Monte o seu painel de 2027: meta, rotina e números numa página."
+];
+const ids = ["Eu sou uma mulher que cumpre o que promete a si mesma.","Eu governo o meu dinheiro com calma e coragem.","Eu decido antes, e a minha vida se organiza em volta.","Eu sou o meu maior patrimônio."];
+
+let done = [];
+try { done = JSON.parse(localStorage.getItem("d101012") || "[]"); } catch(e) { done = []; }
+const save = () => { try { localStorage.setItem("d101012", JSON.stringify(done)); } catch(e) {} };
+const phaseOf = i => i < 10 ? 0 : i < 20 ? 1 : 2;
+const next = () => { for (let i = 0; i < 32; i++) if (!done.includes(i)) return i; return -1; };
+let sel = next();
+
+function render() {
+ const r = document.getElementById("ruler");
+ let html = "", start = 0;
+ phases.forEach((p, pi) => {
+  const len = pi === 2 ? 12 : 10;
+  const cnt = done.filter(d => d >= start && d < start + len).length;
+  html += `<div class="phase"><b>${pi===0?"10":pi===1?"10":"12"} dias · ${p.n}</b><span>${cnt} de ${len}</span></div><div class="cells ${p.grid} ${p.cls}">`;
+  for (let i = start; i < start + len; i++) {
+   html += `<button class="cell${done.includes(i)?" done":""}${i===sel?" now":""}" data-i="${i}" aria-label="Dia ${i+1}${done.includes(i)?", feito":""}">${i+1}</button>`;
+  }
+  html += `</div>`; start += len;
+ });
+ r.innerHTML = html;
+ document.getElementById("sDone").textContent = done.length;
+ document.getElementById("sLeft").textContent = 32 - done.length;
+ document.getElementById("sPct").textContent = Math.round(done.length / 32 * 100) + "%";
+ const t = document.getElementById("today");
+ if (sel < 0) {
+  t.innerHTML = `<div class="tag">Desafio concluído</div><h3>Você atravessou os 32 dias.</h3><p>A mulher que começou não é a mesma que termina. Agora é manter o fogo aceso.</p><div class="row"><a class="b" href="#app">Continuar com o app</a></div>`;
+  return;
+ }
+ const p = phases[phaseOf(sel)], isDone = done.includes(sel);
+ t.innerHTML = `<div class="tag">Dia ${sel+1} de 32 · ${p.n}</div><h3>${days[sel]}</h3><div class="row"><button class="b${isDone?" ghost":""}" id="tog">${isDone?"Desmarcar":"Missão feita"}</button>${sel<31?`<button class="b ghost" id="nx">Ver dia ${sel+2}</button>`:""}</div><div class="why">${p.why}</div>`;
+ document.getElementById("tog").onclick = () => {
+  if (isDone) done = done.filter(d => d !== sel); else { done.push(sel); const n = next(); if (n >= 0 && n > sel) sel = n; }
+  save(); render();
+ };
+ const nx = document.getElementById("nx"); if (nx) nx.onclick = () => { sel++; render(); };
+}
+document.getElementById("ruler").addEventListener("click", e => {
+ const b = e.target.closest(".cell"); if (!b) return;
+ sel = +b.dataset.i; render();
+});
+if (sel < 0) sel = -1;
+render();
+
+const num = id => { const v = parseFloat(String(document.getElementById(id).value).replace(/\./g,"").replace(",", ".")); return isNaN(v) ? 0 : v; };
+const brl = v => v.toLocaleString("pt-BR", {style:"currency", currency:"BRL"});
+function money() {
+ const inn = num("vIn"), fix = num("vFix"), va = num("vVar"), sobra = inn - fix - va;
+ const tot = Math.max(inn, fix + va) || 1;
+ document.getElementById("mBar").innerHTML = `<i style="width:${fix/tot*100}%;background:var(--f1)"></i><i style="width:${va/tot*100}%;background:var(--f2)"></i><i style="width:${Math.max(sobra,0)/tot*100}%;background:var(--f3)"></i>`;
+ document.getElementById("mRes").innerHTML = sobra >= 0
+  ? `Sobra no mês<strong>${brl(sobra)}</strong>Guarde pelo menos ${brl(Math.max(inn*0.1,0))} (10% do que entra). <span style="color:var(--soft)">Grafite: fixos · marrom: dia a dia · vinho: sobra</span>`
+  : `Falta no mês<strong style="color:var(--f3)">${brl(sobra)}</strong>Os gastos passaram do que entra. Comece pelo dia 24 do desafio: separe necessidade de impulso.`;
+}
+["vIn","vFix","vVar"].forEach(id => document.getElementById(id).addEventListener("input", money));
+money();
+
+let idSel = 0;
+try { idSel = +(localStorage.getItem("d101012id") || 0); } catch(e) {}
+function renderIds() {
+ document.getElementById("ids").innerHTML = ids.map((s, i) => `<button class="${i===idSel?"on":""}" data-i="${i}">${s}</button>`).join("");
+}
+document.getElementById("ids").addEventListener("click", e => {
+ const b = e.target.closest("button"); if (!b) return;
+ idSel = +b.dataset.i; try { localStorage.setItem("d101012id", idSel); } catch(err) {} renderIds();
+});
+renderIds();
+}
+</script>
+
+</body>
+</html>
