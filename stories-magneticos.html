@@ -1099,7 +1099,7 @@ let deferredPrompt=null;
 function banner(html){if(document.getElementById('ibar'))return;const d=document.createElement('div');d.id='ibar';d.innerHTML=html+'<button type="button" class="ix" aria-label="Fechar">×</button>';document.body.appendChild(d);d.querySelector('.ix').addEventListener('click',()=>{d.remove();store.noBar=Date.now();save()})}
 const barOk=ONSITE&&!STANDALONE&&!(store.noBar&&Date.now()-store.noBar<3*864e5);
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;if(!barOk)return;banner('<span>Coloca o app no seu celular</span><button type="button" class="ig" id="igo">Instalar o app</button>');$('#igo').addEventListener('click',async()=>{deferredPrompt.prompt();try{await deferredPrompt.userChoice}catch(_){}$('#ibar')&&$('#ibar').remove()})});
-if(barOk&&/iPhone|iPad|iPod/i.test(navigator.userAgent))setTimeout(()=>banner('<span>Para instalar: toca em <b>Compartilhar</b> e depois em <b>Adicionar à Tela de Início</b>.</span><a class="ig" href="instalar-stories.html">Ver como</a>'),1500);
+if(barOk&&/iPhone|iPad|iPod/i.test(navigator.userAgent))setTimeout(()=>banner('<span>Para instalar: toca no <b>☰</b> ao lado do endereço, depois em <b>Compartilhar</b> e <b>Adicionar à Tela de Início</b>.</span><a class="ig" href="instalar-stories.html">Ver como</a>'),1500);
 if(barOk&&/Android/i.test(navigator.userAgent))setTimeout(()=>{if(!deferredPrompt)banner('<span>Coloca o app na sua tela inicial em 30 segundos.</span><a class="ig" href="instalar-stories.html">Ver como</a>')},4000);
 
 /* ===== boas-vindas ===== */

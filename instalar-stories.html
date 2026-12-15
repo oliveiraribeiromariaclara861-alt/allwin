@@ -54,6 +54,15 @@ p{margin:0 0 1em}
 .btn.gold{background:linear-gradient(135deg,#f6dfa8,#c9a15a);color:#1a1208}
 .btn.wine{background:var(--wine);color:#fff;margin-top:26px}
 a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--wine);outline-offset:3px}
+.bar{display:flex;align-items:center;gap:10px;margin:22px 0 8px;padding:12px;border-radius:26px;background:linear-gradient(#fafafa,#ededed);box-shadow:inset 0 0 0 1px rgba(20,18,18,.06)}
+.bc{width:52px;height:52px;flex:none;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:22px;color:#141212;box-shadow:0 4px 12px rgba(0,0,0,.08)}
+.bp{flex:1;height:52px;border-radius:26px;background:#fff;display:flex;align-items:center;gap:10px;padding:0 14px;box-shadow:0 4px 12px rgba(0,0,0,.08);font-size:14px}
+.hl{width:36px;height:36px;flex:none;border-radius:50%;display:grid;place-items:center;font-size:18px;box-shadow:0 0 0 3px #7a1a2c;background:rgba(122,26,44,.08);animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 7px rgba(122,26,44,.25)}}
+.bu{flex:1;color:#5d5654;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.br{color:#141212;font-size:18px}
+.cap{font-size:14px;color:var(--soft);margin:0}
+@media(prefers-reduced-motion:reduce){.hl{animation:none}}
 footer{text-align:center;margin-top:40px}
 footer .sc{font-size:44px}
 </style>
@@ -70,13 +79,21 @@ footer .sc{font-size:44px}
   </div>
 
   <section id="ios" hidden>
+    <div class="bar" aria-hidden="true">
+      <span class="bc">‹</span>
+      <span class="bp"><span class="hl">☰</span><span class="bu">…github.io</span><span class="br">↻</span></span>
+      <span class="bc">⧉</span>
+    </div>
+    <p class="cap">É essa barra que aparece embaixo do Safari. O botão que você vai tocar é o <b>☰</b> destacado.</p>
     <ol class="steps">
       <li><b>Abre o link no Safari</b><span>Se você abriu pelo Instagram ou pelo WhatsApp, toca nos <span class="ui">•••</span> no canto e escolhe <span class="ui">Abrir no Safari</span>. Dentro do Instagram não dá pra instalar.</span></li>
-      <li><b>Toca no botão de compartilhar</b><span>É o quadradinho com uma seta pra cima <span class="ui"><svg viewBox="0 0 24 24" fill="none" stroke="#141212" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M8 7l4-4 4 4"/><path d="M6 11H5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-1"/></svg></span>, embaixo da tela. Em alguns iPhones ele fica em cima, do lado do endereço.</span></li>
-      <li><b>Rola pra baixo e toca em “Adicionar à Tela de Início”</b><span>Tem um quadradinho com um <span class="ui">+</span> do lado. Se não aparecer, rola a lista até o final e toca em <span class="ui">Editar ações</span> pra achar.</span></li>
-      <li><b>Toca em “Adicionar”</b><span>Fica no canto de cima, do lado direito. Pode deixar o nome “Stories”.</span></li>
-      <li><b>Abre pelo ícone</b><span>Procura o ícone da esfera dourada na sua tela e abre por ele daqui pra frente.</span></li>
+      <li><b>Toca nas três linhas ao lado do endereço</b><span>Na barra de baixo, do lado esquerdo do endereço do site, tem o botão <span class="ui">☰</span>. Toca nele.</span></li>
+      <li><b>Toca em “Compartilhar”</b><span>É a opção com o quadradinho e a seta pra cima <span class="ui"><svg viewBox="0 0 24 24" fill="none" stroke="#141212" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M8 7l4-4 4 4"/><path d="M6 11H5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-1"/></svg></span>.</span></li>
+      <li><b>Toca em “Adicionar à Tela de Início”</b><span>Se não aparecer de primeira, desliza a lista pra cima ou toca em <span class="ui">Ver mais</span>.</span></li>
+      <li><b>Deixa ligado “Abrir como App Web” e toca em “Adicionar”</b><span>Essa chavinha faz ele abrir igual aplicativo, em tela cheia. O botão “Adicionar” fica no canto de cima.</span></li>
+      <li><b>Abre pelo ícone</b><span>Procura a esfera dourada na sua tela e abre por ela daqui pra frente.</span></li>
     </ol>
+    <p class="tip"><b>iPhone mais antigo?</b> Lá o botão de compartilhar <span class="ui"><svg viewBox="0 0 24 24" fill="none" stroke="#141212" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M8 7l4-4 4 4"/><path d="M6 11H5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-1"/></svg></span> já aparece direto na barra de baixo. Toca nele e segue do passo 4.</p>
     <p class="done"><b>Pronto!</b> Agora ele abre em tela cheia, sem a barra do navegador.</p>
   </section>
 
