@@ -317,6 +317,14 @@ html.lite .card{transform:none!important}
 #ibar span{flex:1}
 #ibar .ig{flex:none;font:600 14px Inter,sans-serif;background:#7a1a2c;color:#fff;border:0;border-radius:999px;padding:10px 14px;min-height:44px;display:inline-flex;align-items:center;text-decoration:none;cursor:pointer}
 #ibar .ix{flex:none;background:none;border:0;font-size:22px;color:#8a817e;min-width:36px;min-height:44px;cursor:pointer}
+.bproof{margin-top:34px;border:1px solid rgba(217,180,106,.3);border-radius:24px;padding:22px;background:rgba(255,255,255,.04)}
+.pstats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:16px 0}
+.pstats div{border-radius:16px;padding:14px 12px;background:rgba(246,223,168,.08)}
+.pstats b{display:block;font-family:"Playfair Display",serif;font-size:clamp(22px,4.5vw,30px);color:var(--gold2);line-height:1.1}
+.pstats span{display:block;font-size:13px;color:var(--soft);margin-top:4px;line-height:1.35}
+.pstrip{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}
+.pstrip img{flex:none;width:72%;max-width:300px;height:auto;border-radius:14px;scroll-snap-align:start}
+@media(max-width:600px){.pstats{grid-template-columns:1fr}}
 /* trilha */
 .bar3{height:8px;border-radius:8px;background:rgba(255,255,255,.07);overflow:hidden;margin-top:24px;max-width:640px}
 .bar3 i{display:block;height:100%;width:0;background:linear-gradient(90deg,#f6dfa8,#f2b8c2);transition:width .6s}
@@ -577,6 +585,18 @@ nav a.st.on i{border-color:var(--gold2);color:var(--gold2)}
       <div><div class="phone" id="pl-bo"></div></div>
     </div>
     <div class="glow" style="margin-top:30px;border:1px solid var(--line);border-radius:22px;padding:20px;background:var(--glass);max-width:640px"><h3 style="margin:0 0 4px">Deixa tudo pretão</h3><p class="muted" style="margin:0">Na noite do blackout, quebra o padrão do perfil inteiro.</p><div id="bolist"></div></div>
+    <div class="bproof">
+      <span class="stag" style="margin-bottom:12px">Funcionou de verdade</span>
+      <h3 style="color:#fff;font-size:clamp(24px,4vw,32px)">A Isadora fez o Blackout</h3>
+      <p style="color:#d5ccc8;max-width:62ch">Dona de clínica, ela apagou tudo, revelou o Consórcio Beauty no dia seguinte com o link do grupo e foi alimentando com storytelling nos stories. Foi com ela que o método foi validado.</p>
+      <div class="pstats">
+        <div><b>+50</b><span>mulheres no grupo logo no primeiro dia</span></div>
+        <div><b>170+</b><span>no grupo depois de alimentar com storytelling</span></div>
+        <div><b>R$ 40 mil</b><span>de uma meta de R$ 50 mil, no melhor mês do ano dela</span></div>
+      </div>
+      <div class="pstrip"><img src="isadora-1.jpg" alt="Carrossel da Isadora: a vontade sempre existiu" loading="lazy"><img src="isadora-2.jpg" alt="Carrossel da Isadora: por que eu criei isso" loading="lazy"><img src="isadora-4.jpg" alt="Grupo do Consórcio Beauty no primeiro dia" loading="lazy"><img src="isadora-3.jpg" alt="Mensagem da Isadora: meta de 50 mil e 40 mil batidos" loading="lazy"></div>
+      <p class="muted" style="margin:8px 0 0">Nome, números e imagens com autorização da Isadora.</p>
+    </div>
     <p class="rule"><b>Só uma regra:</b> a verdade tem que ser real. O suspense chama, quem segura é a verdade. Nada de inventar doença ou drama. Se ela sentir que foi enganada, vai embora e não volta.</p>
   </div>
 </section>
