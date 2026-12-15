@@ -183,8 +183,8 @@ footer .sc{font-size:54px;display:block}
       <ul class="forwho" id="fw"></ul>
       <div class="final">
         <p class="quote" style="margin:0 0 20px;font-size:clamp(20px,3.6vw,26px)" id="fq"></p>
-        <a class="btn gold" id="buy" href="https://wa.me/5534974004799">Quero o Stories Magnéticos</a>
-        <p class="muted" style="margin:14px 0 0">Você me chama no WhatsApp com o seu resultado e eu te passo o acesso.</p>
+        <a class="btn gold" id="buy" href="https://pay.hub.la/8zyW6yjnFnEZvB55PbNX">Quero o Stories Magnéticos</a>
+        <p class="muted" style="margin:14px 0 0">Acesso na hora, direto no seu celular. Ficou com alguma dúvida? <a id="wa" href="https://wa.me/5534974004799" style="color:var(--wine)">Me chama no WhatsApp</a>.</p>
       </div>
       <p style="text-align:center;margin-top:22px"><button class="btn" type="button" id="redo" style="min-height:46px;padding:10px 18px;font-size:14px">Refazer o teste</button></p>
     </div>
@@ -281,7 +281,7 @@ function result(){
  $('#rc').textContent=r.c;$('#rq').textContent=r.q;$('#rg').textContent=r.g;
  $('#fw').innerHTML=FW.map(x=>`<li>${x}</li>`).join('');
  $('#fq').textContent=`A sua ${r.n.toLowerCase()} pode virar a história que mais vende no seu perfil. É isso que você vai aprender.`;
- $('#buy').href='https://wa.me/5534974004799?text='+encodeURIComponent(`Oi, Maria Clara! Fiz o teste e o meu resultado foi ${r.n}. Quero o Stories Magnéticos.`);
+ $('#wa').href='https://wa.me/5534974004799?text='+encodeURIComponent(`Oi, Maria Clara! Fiz o teste e o meu resultado foi ${r.n}. Fiquei com uma dúvida sobre o Stories Magnéticos.`);
  show('s-res');
 }
 $('#redo').addEventListener('click',()=>{i=0;ans=[];show('s-quiz');q()});
