@@ -1,0 +1,1137 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Stories Magnéticos</title>
+<meta name="description" content="Venda pelos stories contando história, sem parecer que tá vendendo. Um app em trilha by Maria Clara.">
+<meta property="og:title" content="Stories Magnéticos">
+<meta property="og:description" content="Venda pelos stories contando história, sem parecer que tá vendendo. Um app em trilha by Maria Clara.">
+<meta property="og:image" content="https://oliveiraribeiromariaclara861-alt.github.io/allwin/stories-magneticos-og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://oliveiraribeiromariaclara861-alt.github.io/allwin/stories-magneticos.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#070606">
+<style>html,body{margin:0}[hidden]{display:none!important}img{max-width:100%}</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Pinyon+Script&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+<style>
+:root{color-scheme:dark;--bg:#070606;--ink:#f4efec;--soft:#b3aaa6;--dim:#7d7370;--line:rgba(255,255,255,.09);--glass:rgba(255,255,255,.045);--wine:#360000;--wine2:#7a1a2c;--rose:#f2b8c2;--gold:#d9b46a;--gold2:#f6dfa8;--ok:#8fd19e}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px;background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+#dust{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+main,nav,footer{position:relative;z-index:1}
+h1,h2,h3,h4{font-family:"Playfair Display",Georgia,serif;font-weight:700;line-height:1.06;margin:0 0 .5em}
+h2{font-size:clamp(32px,5vw,52px)}h3{font-size:22px}
+p{margin:0 0 1em}
+.sc{font-family:"Pinyon Script",cursive;font-weight:400;font-size:1.3em;line-height:.8;color:var(--gold2)}
+.band{padding-block:clamp(56px,8vw,110px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto}
+.lead{font-size:18px;color:var(--soft);max-width:60ch}
+.muted{color:var(--dim);font-size:14px}
+b{font-weight:600;color:#fff}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:rgba(7,6,6,.82);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);display:flex;gap:2px;overflow-x:auto;padding:8px max(5vw,16px);scrollbar-width:none;border-bottom:1px solid var(--line)}
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:#070606;z-index:10}
+nav::-webkit-scrollbar{display:none}
+nav a{flex:none;color:var(--soft);text-decoration:none;font-size:14px;padding:10px 14px;border-radius:999px;min-height:44px;display:flex;align-items:center;transition:color .2s,background .2s}
+nav a:hover,nav a:focus-visible{color:#fff;background:rgba(255,255,255,.07);outline:none}
+nav a.brand{font-family:"Pinyon Script",cursive;font-size:24px;color:var(--gold2);margin-right:6px}
+/* hero */
+.hero{position:relative;min-height:max(min(100svh,940px),720px);display:grid;align-items:end;overflow:hidden;padding-top:0}
+#orb{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:pointer}
+.hero .wrap{position:relative;width:100%;pointer-events:none;padding-bottom:clamp(20px,4vw,48px)}
+.hero h1{font-size:clamp(54px,10vw,128px);margin:0;letter-spacing:-.01em}
+.hero h1 .sc{display:block;font-size:1.05em;margin:-.05em 0 .1em .4em}
+.hero .lead{max-width:46ch;color:#d5ccc8}
+.hero .row{pointer-events:auto}
+.hint{position:absolute;left:50%;top:clamp(80px,14vh,140px);transform:translateX(-50%);font-size:13px;color:var(--gold2);letter-spacing:.02em;opacity:.8;pointer-events:none;animation:breathe 2.6s ease-in-out infinite}
+@keyframes breathe{50%{opacity:.3}}
+.row{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:8px;font:600 15px Inter,sans-serif;border-radius:999px;padding:14px 22px;min-height:48px;cursor:pointer;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.05);color:#fff;text-decoration:none;transition:background .2s,border-color .2s}
+.btn:hover{border-color:var(--gold)}
+.btn.gold{background:linear-gradient(135deg,#f6dfa8,#c9a15a);color:#1a1208;border:0}
+.btn.sm{padding:9px 15px;min-height:44px;font-size:14px}
+.mag{transition:transform .25s cubic-bezier(.2,.8,.2,1)}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--gold2);outline-offset:3px}
+/* player */
+.phone{position:relative;width:min(300px,78vw);aspect-ratio:9/17.5;border-radius:42px;background:#151313;padding:10px;box-shadow:0 0 0 1.5px #2e2a29,0 40px 90px rgba(0,0,0,.7),0 0 120px rgba(217,180,106,.08);margin-inline:auto;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+.scr{position:relative;height:100%;border-radius:33px;overflow:hidden;background:#000}
+.bars{position:absolute;top:12px;left:12px;right:12px;display:flex;gap:4px;z-index:3}
+.bars i{flex:1;height:2.5px;border-radius:2px;background:rgba(255,255,255,.28);overflow:hidden}
+.bars i b{display:block;height:100%;width:0;background:#fff}
+.who{position:absolute;top:24px;left:14px;z-index:3;display:flex;align-items:center;gap:8px;font-size:12px;font-weight:600;color:#fff}
+.who i{width:26px;height:26px;border-radius:50%;background:conic-gradient(from 200deg,#f6dfa8,#7a1a2c,#f2b8c2,#f6dfa8);padding:2px}
+.who i::after{content:"";display:block;width:100%;height:100%;border-radius:50%;background:#2a1a1a}
+.f{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:70px 22px 40px;animation:fin .45s ease}
+@keyframes fin{from{opacity:0;transform:scale(1.03)}}
+.f .tx{font-family:"Playfair Display",serif;font-size:20px;line-height:1.3;margin:0;white-space:pre-line;min-height:1.3em;position:relative}
+.f-black{background:#000}.f-black .tx{font:500 15px/1.5 Inter,sans-serif;color:#eee}
+.f-dark{background:radial-gradient(90% 60% at 50% 30%,#3a2a24,#120d0c)}
+.f-lit{background:#d8a99a;overflow:hidden}
+.f-lit::before,.f-lit::after{content:"";position:absolute;border-radius:50%}
+.f-lit::before{width:140%;aspect-ratio:1;left:-20%;top:-30%;background:radial-gradient(circle,#fbe6dc 0,#e2b2a2 35%,#9a5650 70%,#3a1416 100%);animation:drift 9s ease-in-out infinite alternate}
+.f-lit::after{width:80%;aspect-ratio:1;right:-30%;bottom:-20%;background:radial-gradient(circle,rgba(122,26,44,.9),transparent 70%);animation:drift 7s ease-in-out infinite alternate-reverse}
+@keyframes drift{to{transform:translate(8%,6%) scale(1.1)}}
+.f-lit .tx{text-shadow:0 2px 14px rgba(40,10,10,.55);color:#fff}
+.f-wine{background:radial-gradient(100% 70% at 50% 20%,#7a1a2c,#2a0008 80%)}
+.f-cream{background:#f3ede8;color:#1a1414}
+.f-cream .tx{color:#1a1414}
+.f>*{position:relative;z-index:1}
+.lb{font-size:11px;font-weight:600;letter-spacing:.02em;padding:5px 10px;border-radius:999px;background:rgba(255,255,255,.12);margin-bottom:14px;color:#fff}
+.f-cream .lb{background:rgba(0,0,0,.07);color:#7a1a2c}
+.lb.no{background:rgba(242,184,194,.14);color:var(--rose)}
+.lb.yes{background:rgba(143,209,158,.16);color:var(--ok)}
+.strike{font-size:15px;color:#9c918d;text-decoration:line-through;text-decoration-color:#c0566b;margin:0 0 6px}
+.sm2{font-size:11px;color:rgba(255,255,255,.55);margin-top:12px}
+.f-cream .sm2{color:#7d6f6a}
+.stk{margin-top:16px;background:#fff;color:#111;border-radius:14px;padding:9px 14px;font:600 13px Inter,sans-serif;box-shadow:0 8px 22px rgba(0,0,0,.3)}
+.poll{display:grid;gap:7px;width:100%;margin-top:16px}
+.poll span{background:rgba(255,255,255,.95);color:#111;border-radius:12px;padding:10px;font:600 12px Inter,sans-serif;position:relative;overflow:hidden;text-align:left}
+.poll span i{position:absolute;inset:0 auto 0 0;background:linear-gradient(90deg,#f6dfa8,#f2b8c2);width:0;transition:width 1.2s cubic-bezier(.2,.8,.2,1) .6s}
+.poll span em{position:relative;font-style:normal}
+.tap{position:absolute;top:0;bottom:0;width:38%;z-index:4;background:none;border:0;cursor:pointer;padding:0}
+.tap.l{left:0}.tap.r{right:0;width:62%}
+.paused .bars::after{content:"pausado";position:absolute;right:0;top:10px;font-size:10px;color:#fff;opacity:.7}
+.caret::after{content:"";display:inline-block;width:2px;height:1em;background:currentColor;margin-left:2px;vertical-align:-2px;animation:blink .8s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+/* mirror */
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,auto);gap:clamp(28px,5vw,70px);align-items:center}
+.steps3{display:grid;gap:14px;margin:26px 0}
+.steps3>div{display:grid;grid-template-columns:52px minmax(0,1fr);gap:14px;align-items:start}
+.steps3 .n{font-family:"Pinyon Script",cursive;font-size:44px;line-height:.9;color:var(--gold2)}
+.steps3 strong{display:block;font-family:"Playfair Display",serif;font-size:20px}
+.steps3 span{color:var(--soft);font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{font:500 14px Inter,sans-serif;background:var(--glass);border:1px solid var(--line);color:var(--soft);border-radius:999px;padding:9px 16px;min-height:44px;cursor:pointer;transition:all .2s}
+.chips button[aria-pressed=true]{background:#fff;color:#111;border-color:#fff}
+.pairs{display:grid;gap:12px;margin-top:28px}
+.pair{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);border:1px solid var(--line);border-radius:20px;overflow:hidden;background:var(--glass)}
+.pair>div{padding:18px 20px}
+.pair .no{border-right:1px solid var(--line);color:#9c918d;font-size:15px}
+.pair .no s{text-decoration-color:#c0566b}
+.pair .yes p{font-family:"Playfair Display",serif;font-size:19px;line-height:1.35;color:#fff;margin:0 0 8px}
+.pair small{display:block;font-size:12px;font-weight:600;margin-bottom:6px}
+.pair .no small{color:var(--rose)}.pair .yes small{color:var(--ok)}
+.pair .why{font-size:14px;color:var(--soft);margin:0 0 12px}
+/* ciencia */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:16px;margin-top:34px;perspective:900px}
+.card{position:relative;border-radius:22px;padding:24px;background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.02));border:1px solid var(--line);transform:rotateX(var(--rx,0)) rotateY(var(--ry,0));transition:transform .3s ease,border-color .3s;overflow:hidden}
+.card::before{content:"";position:absolute;width:220px;height:220px;left:var(--mx,-300px);top:var(--my,-300px);transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(246,223,168,.16),transparent 65%);pointer-events:none}
+.card:hover{border-color:rgba(217,180,106,.4)}
+.card .yr{font-family:"Pinyon Script",cursive;font-size:30px;color:var(--gold2);line-height:1}
+.card .au{font-size:12px;color:var(--dim);margin-bottom:10px;display:block}
+.card p{color:var(--soft);font-size:15px}
+.card .use{border-top:1px solid var(--line);padding-top:12px;margin:0;font-size:15px;color:#efe7e3}
+.card .use em{font-style:normal;color:var(--rose);font-weight:600}
+.arc{margin-top:70px}
+.arcline{position:relative;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+.arcline button{font:inherit;text-align:left;background:none;border:0;color:var(--soft);cursor:pointer;padding:16px 4px 0;border-top:2px solid rgba(255,255,255,.12);transition:color .3s,border-color .3s;min-height:44px}
+.arcline button strong{display:block;font-family:"Playfair Display",serif;font-size:19px;color:#fff;margin-bottom:4px}
+.arcline button span{font-size:13px;line-height:1.4;display:block}
+.arcline button[aria-current=true]{border-color:var(--gold2);color:#fff}
+.arcline button[aria-current=true] strong{color:var(--gold2)}
+.arcsay{margin-top:22px;font-family:"Playfair Display",serif;font-style:italic;font-size:clamp(20px,3vw,30px);color:#fff;min-height:2.6em}
+/* gerador */
+.gen{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,320px);gap:clamp(24px,4vw,60px);align-items:start}
+.form{border:1px solid var(--line);background:var(--glass);border-radius:24px;padding:22px}
+.form label{display:block;font-size:13px;font-weight:600;color:var(--soft);margin:14px 0 6px}
+.form input{width:100%;font:16px/1.4 Inter,sans-serif;padding:12px 14px;border:1px solid rgba(255,255,255,.14);border-radius:14px;background:rgba(0,0,0,.35);color:#fff;min-height:46px}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+.list{display:grid;gap:10px;margin-top:22px}
+.li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:14px;padding:14px 0;border-top:1px solid var(--line);cursor:pointer;background:none;border-left:0;border-right:0;border-bottom:0;text-align:left;color:inherit;font:inherit;width:100%}
+.li .k{font-family:"Pinyon Script",cursive;font-size:32px;color:var(--gold2);line-height:.9}
+.li .fn{font-size:12px;font-weight:600;color:var(--rose)}
+.li p{margin:2px 0 4px;color:#fff;white-space:pre-line}
+.li small{color:var(--dim);font-size:13px;display:block}
+.li[aria-current=true] p{color:var(--gold2)}
+.sticky{position:sticky;top:84px}
+.ok{color:var(--ok);font-size:13px;font-weight:600}
+/* ctas */
+.ctab{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.ctab button{font:inherit;text-align:left;background:var(--glass);border:1px solid var(--line);border-radius:20px;padding:14px 18px;cursor:pointer;color:#fff;max-width:420px;min-height:44px;transition:border-color .2s,background .2s}
+.ctab button:hover{border-color:var(--gold)}
+.ctab button small{display:block;font-size:12px;color:var(--rose);font-weight:600;margin-bottom:2px}
+.ctab button span{font-family:"Playfair Display",serif;font-size:17px;line-height:1.3}
+/* blackout */
+#blackout{transition:background 1.2s ease}
+#blackout.off{background:#000}
+#blackout.on{background:radial-gradient(120% 80% at 70% 0%,rgba(217,180,106,.16),transparent 60%)}
+.switch{display:flex;align-items:center;gap:14px;margin:26px 0 8px;flex-wrap:wrap}
+.sw{position:relative;width:86px;height:46px;border-radius:999px;background:#2a2626;border:1px solid #3a3433;cursor:pointer;flex:none;transition:background .4s}
+.sw::after{content:"";position:absolute;top:4px;left:4px;width:36px;height:36px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff7e0,#d9b46a);box-shadow:0 0 22px rgba(246,223,168,.8);transition:transform .45s cubic-bezier(.2,.8,.2,1),background .4s,box-shadow .4s}
+.sw[aria-checked=false]{background:#000}
+.sw[aria-checked=false]::after{transform:translateX(40px);background:#222;box-shadow:none}
+.days{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 6px}
+.bo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,320px);gap:clamp(24px,4vw,60px);align-items:center;margin-top:20px}
+.daytip{font-size:17px;color:#e2d9d5;min-height:5em}
+.daytip strong{display:block;font-family:"Playfair Display",serif;font-size:28px;color:#fff;margin-bottom:6px}
+.daytip small{display:block;color:var(--gold2);font-size:13px;margin-bottom:4px}
+.truths{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.bo-in{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px}
+.bo-in label{display:block;font-size:13px;font-weight:600;color:var(--soft);margin-bottom:6px}
+.bo-in input{width:100%;font:16px Inter,sans-serif;padding:12px 14px;border:1px solid rgba(255,255,255,.14);border-radius:14px;background:rgba(0,0,0,.4);color:#fff;min-height:46px}
+.rule{margin-top:30px;border-left:2px solid var(--rose);padding:4px 0 4px 18px;color:#e2d9d5;max-width:70ch}
+/* apostila */
+.apost{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,60px);align-items:start}
+.chap{padding:26px 0;border-top:1px solid var(--line)}
+.chap .n{font-family:"Pinyon Script",cursive;font-size:36px;color:var(--gold2);line-height:1}
+.chap h3{font-size:clamp(24px,3vw,30px)}
+.chap p{color:#d9d0cc}
+.quote{font-family:"Playfair Display",serif;font-style:italic;font-size:clamp(22px,3vw,30px);line-height:1.25;color:#fff;margin:22px 0}
+.quote::before{content:"“";color:var(--gold2)}.quote::after{content:"”";color:var(--gold2)}
+.dms{display:grid;gap:10px;margin:18px 0;min-height:290px;align-content:start}
+.dm{display:flex;gap:10px;align-items:flex-end;opacity:0;transform:translateY(14px) scale(.96);transition:opacity .5s,transform .5s cubic-bezier(.2,.8,.2,1)}
+.dm.show{opacity:1;transform:none}
+.dm i{width:30px;height:30px;border-radius:50%;flex:none;background:conic-gradient(#f2b8c2,#7a1a2c,#d9b46a,#f2b8c2)}
+.dm span{background:#262222;border-radius:20px 20px 20px 6px;padding:12px 16px;font-size:15px;max-width:340px}
+.dm:nth-child(even) i{background:conic-gradient(#d9b46a,#3a2a24,#f6dfa8,#d9b46a)}
+.check{list-style:none;padding:0;margin:14px 0;display:grid;gap:8px}
+.check label{display:flex;gap:12px;align-items:flex-start;font-size:15px;background:var(--glass);border:1px solid var(--line);border-radius:14px;padding:12px 14px;cursor:pointer;min-height:44px;transition:border-color .2s}
+.check input{width:20px;height:20px;flex:none;margin-top:2px;accent-color:#d9b46a}
+.check label:has(input:checked){color:var(--dim);text-decoration:line-through;border-color:rgba(143,209,158,.3)}
+.scene{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:16px 0}
+.scene div{border:1px solid var(--line);border-radius:16px;padding:14px;font-size:14px;color:var(--soft)}
+.scene strong{display:block;font-family:"Playfair Display",serif;font-size:18px;color:#fff;margin-bottom:4px}
+.ritual{border:1px solid rgba(217,180,106,.25);border-radius:28px;padding:26px;background:radial-gradient(100% 70% at 50% 0%,rgba(217,180,106,.1),rgba(255,255,255,.02));text-align:center}
+.ring{position:relative;width:min(240px,70vw);aspect-ratio:1;margin:10px auto 18px}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring .t{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ring .t b{font-family:"Playfair Display",serif;font-size:48px;font-weight:500}
+.ring .t span{font-size:13px;color:var(--soft);max-width:70%;line-height:1.35}
+.rsteps{list-style:none;padding:0;margin:18px 0 0;text-align:left;display:grid;gap:6px}
+.rsteps li{display:flex;justify-content:space-between;gap:10px;font-size:14px;color:var(--dim);padding:8px 12px;border-radius:10px}
+.rsteps li.now{background:rgba(217,180,106,.12);color:#fff}
+.rsteps li.done{text-decoration:line-through}
+/* plano */
+.plan{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start;margin-top:30px}
+.pring{position:sticky;top:90px;text-align:center}
+.week{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px}
+.wd{border:1px solid var(--line);background:var(--glass);border-radius:22px;padding:18px}
+.wd .d{font-family:"Pinyon Script",cursive;font-size:34px;color:var(--gold2);line-height:1}
+.wd h4{font-size:20px;margin:4px 0 2px}
+.wd .check label{font-size:14px;padding:10px 12px}
+.refs{font-size:13px;color:var(--dim);columns:2 320px;column-gap:28px}
+.refs p{break-inside:avoid;margin-bottom:10px}
+.refs a{color:var(--rose)}
+footer{text-align:center}
+footer .sc{font-size:64px;display:block}
+/* vida no corpo */
+.sc{background:linear-gradient(100deg,#d9b46a 0%,#fff3d6 40%,#d9b46a 60%,#f2b8c2 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 7s linear infinite;padding-right:.08em}
+@keyframes shine{to{background-position:-250% 0}}
+#np{position:absolute;left:0;bottom:0;height:2px;width:0;background:linear-gradient(90deg,#f6dfa8,#f2b8c2)}
+.glow{position:relative;overflow:hidden}
+.glow::after{content:"";position:absolute;width:280px;height:280px;left:var(--gx,-500px);top:var(--gy,-500px);transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(246,223,168,.13),transparent 65%);pointer-events:none;z-index:0}
+.glow>*{position:relative;z-index:1}
+button:active,.btn:active{scale:.97}
+.ripple{position:absolute;border-radius:50%;pointer-events:none;background:radial-gradient(circle,rgba(246,223,168,.35),transparent 70%);transform:translate(-50%,-50%) scale(0);animation:rip .7s ease-out forwards;z-index:2}
+@keyframes rip{to{transform:translate(-50%,-50%) scale(1);opacity:0}}
+/* conta real */
+.conta{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,4vw,60px);align-items:start;margin-top:30px}
+.ctl{border:1px solid var(--line);border-radius:24px;padding:22px;background:var(--glass)}
+.ctl label{display:block;font-size:13px;font-weight:600;color:var(--soft);margin:14px 0 6px}
+.ctl input[type=number]{width:100%;font:600 28px "Playfair Display",serif;padding:10px 14px;border:1px solid rgba(255,255,255,.14);border-radius:14px;background:rgba(0,0,0,.4);color:#fff;min-height:56px}
+.ctl input[type=range]{width:100%;accent-color:#d9b46a;height:44px}
+.big{font-family:"Playfair Display",serif;font-size:clamp(24px,3vw,32px);line-height:1.25;color:#fff;margin:18px 0 0}
+.big em{font-style:normal;color:var(--gold2)}
+.fun{display:grid;gap:10px}
+.fr{border:1px solid var(--line);border-radius:18px;padding:14px 16px;background:var(--glass)}
+.fr .top{display:flex;justify-content:space-between;gap:12px;align-items:baseline;flex-wrap:wrap}
+.fr strong{font-size:15px}
+.fr .n{font-family:"Playfair Display",serif;font-size:26px;color:#fff;white-space:nowrap}
+.fr .bar2{height:10px;border-radius:10px;background:rgba(255,255,255,.06);margin:10px 0 8px;overflow:hidden;position:relative}
+.fr .bar2 i{position:absolute;left:0;top:0;bottom:0;border-radius:10px;background:linear-gradient(90deg,#f6dfa8,#f2b8c2);transition:width .6s cubic-bezier(.2,.8,.2,1)}
+.fr .bar2 b{position:absolute;left:0;top:0;bottom:0;border-radius:10px;background:rgba(246,223,168,.25);transition:width .6s cubic-bezier(.2,.8,.2,1)}
+.fr p{font-size:13px;color:var(--soft);margin:0}
+.fr p em{font-style:normal;color:var(--dim)}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.cmp{margin-top:40px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.cmp label{font-size:13px;font-weight:600;color:var(--soft);display:block;margin-bottom:6px}
+.cmp input{width:100%;font:600 22px "Playfair Display",serif;padding:10px 14px;border:1px solid rgba(255,255,255,.14);border-radius:14px;background:rgba(0,0,0,.4);color:#fff;min-height:50px}
+.verd{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}
+.verd div{border-radius:18px;padding:16px;border:1px solid var(--line);background:var(--glass)}
+.verd b{display:block;font-family:"Playfair Display",serif;font-size:30px;font-weight:500}
+.verd small{font-size:12px;color:var(--soft)}
+.verd p{margin:6px 0 0;font-size:14px;color:#e8dfdb}
+.lv0 b{color:var(--rose)}.lv1 b{color:var(--gold2)}.lv2 b{color:var(--ok)}
+@media(max-width:900px){.conta{grid-template-columns:1fr}}
+@media(max-width:600px){.cmp,.verd{grid-template-columns:1fr}}
+/* próximo passo */
+.road{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:30px 0 40px}
+.road div{border:1px solid var(--line);border-radius:20px;padding:18px;background:var(--glass)}
+.road .now{border-color:rgba(143,209,158,.4)}
+.road .next{border-color:var(--gold);box-shadow:0 0 40px rgba(217,180,106,.15)}
+.road small{font-size:12px;font-weight:600;color:var(--dim)}
+.road .now small{color:var(--ok)}.road .next small{color:var(--gold2)}
+.road strong{display:block;font-family:"Playfair Display",serif;font-size:21px;margin:4px 0}
+.road span{font-size:14px;color:var(--soft)}
+.pista{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,60px);align-items:start}
+.pista label{display:block;font-size:14px;font-weight:600;color:#fff;margin:16px 0 6px}
+.pista input{width:100%;font:16px Inter,sans-serif;padding:12px 14px;border:1px solid rgba(255,255,255,.14);border-radius:14px;background:rgba(0,0,0,.4);color:#fff;min-height:46px}
+.egg{border-radius:28px;padding:28px;text-align:center;background:radial-gradient(100% 80% at 50% 0%,rgba(246,223,168,.18),rgba(255,255,255,.02));border:1px solid rgba(217,180,106,.35)}
+.egg .o{width:90px;height:112px;margin:0 auto 16px;border-radius:50% 50% 46% 46%/60% 60% 40% 40%;background:radial-gradient(circle at 35% 30%,#fff6dc,#e7c27a 45%,#a8762f 100%);box-shadow:0 0 60px rgba(246,223,168,.45);animation:egg 3.4s ease-in-out infinite}
+@keyframes egg{50%{transform:translateY(-8px) rotate(3deg)}}
+.egg p.res{font-family:"Playfair Display",serif;font-size:clamp(20px,2.6vw,26px);line-height:1.35;color:#fff;min-height:3em}
+@media(max-width:900px){.pista{grid-template-columns:1fr}}
+@media(max-width:600px){.road{grid-template-columns:1fr}}
+/* boas-vindas */
+#welcome{position:fixed;inset:0;z-index:60;background:#fff;color:#1a1414;overflow-y:auto;overscroll-behavior:contain}
+#wcv{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+.wbox{position:relative;max-width:660px;margin:0 auto;padding:calc(env(safe-area-inset-top,0px) + clamp(40px,8vh,90px)) max(5vw,20px) 60px}
+.wkick{display:inline-block;font-size:14px;font-weight:600;color:#7a1a2c;background:rgba(122,26,44,.07);border-radius:999px;padding:8px 14px;margin-bottom:22px}
+#welcome h1{font-size:clamp(40px,8vw,70px);line-height:1.02;color:#141212}
+.wsc{display:block;font-family:"Pinyon Script",cursive;font-weight:400;font-size:1.25em;color:#7a1a2c;line-height:.9;margin-top:.05em}
+.wlead{font-size:19px;color:#4a4241;max-width:52ch}
+.wl{list-style:none;padding:0;margin:0 0 26px;display:grid;gap:8px}
+.wl li{position:relative;padding:12px 16px 12px 40px;border-radius:14px;background:rgba(255,255,255,.75);border:1px solid rgba(20,18,18,.08);font-size:16px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.wl li::before{content:"";position:absolute;left:16px;top:50%;width:10px;height:10px;margin-top:-5px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff3d6,#c9a15a)}
+.wsteps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:30px}
+.wsteps div{background:#141212;color:#f4efec;border-radius:18px;padding:16px;font-size:14px;line-height:1.45}
+.wsteps b{display:block;font-family:"Pinyon Script",cursive;font-weight:400;font-size:34px;color:#f6dfa8;line-height:1;margin-bottom:4px}
+.wgo{font:600 17px Inter,sans-serif;background:#141212;color:#fff;border:0;border-radius:999px;padding:18px 30px;min-height:56px;cursor:pointer;box-shadow:0 14px 40px rgba(20,18,18,.25);transition:transform .25s cubic-bezier(.2,.8,.2,1)}
+.wipe{position:fixed;inset:0;z-index:70;background:#070606;clip-path:circle(0 at var(--wx) var(--wy));transition:clip-path .8s cubic-bezier(.6,0,.2,1),opacity .5s}
+.wipe.go{clip-path:circle(150% at var(--wx) var(--wy))}
+@media(max-width:600px){.wsteps{grid-template-columns:1fr}}
+/* trilha */
+.bar3{height:8px;border-radius:8px;background:rgba(255,255,255,.07);overflow:hidden;margin-top:24px;max-width:640px}
+.bar3 i{display:block;height:100%;width:0;background:linear-gradient(90deg,#f6dfa8,#f2b8c2);transition:width .6s}
+.tmap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:10px;margin-top:26px}
+.tmap a{display:grid;grid-template-columns:44px minmax(0,1fr);gap:10px;align-items:center;text-decoration:none;color:#fff;border:1px solid var(--line);border-radius:18px;padding:14px;background:var(--glass);transition:border-color .2s}
+.tmap a:hover{border-color:var(--gold)}
+.tmap b{font-family:"Pinyon Script",cursive;font-weight:400;font-size:34px;color:var(--gold2);line-height:1;text-align:center}
+.tmap span{font-size:15px;font-weight:600;line-height:1.25}
+.tmap small{display:block;font-size:12px;font-weight:500;color:var(--dim);margin-top:2px}
+.tmap a.done{border-color:rgba(143,209,158,.35)}.tmap a.done b{color:var(--ok);font-family:Inter,sans-serif;font-size:22px}
+.tmap a.done small{color:var(--ok)}
+.tmap a.cur{border-color:var(--gold);box-shadow:0 0 30px rgba(217,180,106,.15)}
+.stag{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--gold2);border:1px solid rgba(217,180,106,.35);border-radius:999px;padding:6px 14px;margin-bottom:18px}
+.send{margin-top:48px;padding-top:24px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.send .muted{margin:0}
+nav a.st{gap:7px}
+nav a.st i{font-style:normal;width:22px;height:22px;border-radius:50%;border:1px solid #4a4443;display:grid;place-items:center;font-size:11px;font-weight:600;flex:none}
+nav a.st.done i{background:var(--ok);border-color:var(--ok);color:#0b0a0a}
+nav a.st.on{color:#fff;background:rgba(255,255,255,.08)}
+nav a.st.on i{border-color:var(--gold2);color:var(--gold2)}
+/* termômetro */
+.termo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,360px);gap:clamp(24px,4vw,60px);align-items:start}
+.termo textarea{width:100%;font:18px/1.5 "Playfair Display",serif;padding:18px;border:1px solid rgba(255,255,255,.14);border-radius:20px;background:rgba(0,0,0,.4);color:#fff;resize:vertical;min-height:170px}
+.termo textarea:focus{outline:2px solid var(--gold2);outline-offset:2px}
+.gauge{position:relative;width:min(260px,70vw);aspect-ratio:1;margin:0 auto 18px;border-radius:50%;background:conic-gradient(from 220deg,#f6dfa8,#f2b8c2 calc(var(--v)*.78%),rgba(255,255,255,.07) 0 78%,transparent 0);display:grid;place-items:center;box-shadow:0 0 calc(var(--v)*1.2px) rgba(246,223,168,calc(var(--v)*.006))}
+.gauge::before{content:"";position:absolute;inset:14px;border-radius:50%;background:#0b0a0a}
+.gauge div{position:relative;text-align:center}
+.gauge b{display:block;font-family:"Playfair Display",serif;font-size:64px;font-weight:500;line-height:1}
+.gauge span{font-size:14px;color:var(--gold2)}
+.tchk{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.tchk li{display:grid;grid-template-columns:24px minmax(0,1fr);gap:10px;font-size:14px;color:var(--soft);padding:10px 12px;border-radius:12px;border:1px solid var(--line);transition:all .3s}
+.tchk li i{width:20px;height:20px;border-radius:50%;border:1.5px solid #555;font-style:normal;display:grid;place-items:center;font-size:12px;margin-top:1px}
+.tchk li.on{color:#fff;border-color:rgba(143,209,158,.35);background:rgba(143,209,158,.06)}
+.tchk li.on i{background:var(--ok);border-color:var(--ok);color:#0b0a0a}
+.tchk li.bad{border-color:rgba(242,184,194,.4);background:rgba(242,184,194,.06);color:#fff}
+.tchk li.bad i{border-color:var(--rose);color:var(--rose)}
+.bld[hidden]{display:none}
+.bld{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
+.bld label{display:block;font-size:12px;font-weight:600;color:var(--soft);margin-bottom:4px}
+.bld input{width:100%;font:15px Inter,sans-serif;padding:11px 12px;border:1px solid rgba(255,255,255,.14);border-radius:12px;background:rgba(0,0,0,.4);color:#fff;min-height:44px}
+/* pele */
+.skin{border:1px solid var(--line);border-radius:24px;padding:22px;background:var(--glass);margin:16px 0}
+.skin svg{display:block;width:min(200px,60%);margin:0 auto 10px}
+.skin input[type=range]{width:100%;accent-color:#d9b46a;height:44px}
+.rl{display:flex;justify-content:space-between;font-size:12px;color:var(--dim);margin-top:-6px}
+.mt{display:grid;grid-template-columns:100px minmax(0,1fr) 40px;gap:10px;align-items:center;font-size:14px;margin-top:12px}
+.mt i{height:8px;border-radius:8px;background:rgba(255,255,255,.08);overflow:hidden}
+.mt b{display:block;height:100%;border-radius:8px;transition:width .25s}
+.mt em{font-style:normal;color:var(--soft);text-align:right;font-size:13px}
+#skt{margin:16px 0 0;color:#fff;font-family:"Playfair Display",serif;font-size:18px;line-height:1.4;min-height:3.6em}
+@media(max-width:900px){.termo{grid-template-columns:1fr}}
+@media(max-width:600px){.bld{grid-template-columns:1fr}}
+@media(max-width:900px){.split,.gen,.bo,.apost,.plan{grid-template-columns:1fr}.sticky,.pring{position:static}.arcline{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:18px}}
+@media(max-width:600px){.hint{top:22px}.fields,.bo-in,.scene{grid-template-columns:1fr}.pair{grid-template-columns:1fr}.pair .no{border-right:0;border-bottom:1px solid var(--line)}.arcline{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){.sc{animation:none}html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}.dm{opacity:1;transform:none}}
+</style>
+
+<div id="welcome" role="dialog" aria-modal="true" aria-labelledby="wt">
+  <canvas id="wcv" aria-hidden="true"></canvas>
+  <div class="wbox">
+    <p class="wkick">Esse é o seu primeiro acesso. Não pula essa parte, tá?</p>
+    <h1 id="wt">Seja bem-vinda, <span class="wsc">magnética</span></h1>
+    <p class="wlead">O Stories Magnéticos foi construído como uma trilha. São dez etapas, uma depois da outra, pra você sair daqui sabendo:</p>
+    <ul class="wl">
+      <li>por que o cérebro dela se prende a uma história</li>
+      <li>como fazer ela se ver no seu story</li>
+      <li>montar a sua sequência de venda pronta, com o convite certo</li>
+      <li>o que esperar de verdade dos seus números</li>
+      <li>usar a sua imagem a seu favor na hora de ofertar</li>
+      <li>fazer o Blackout, o funil invisível</li>
+      <li>executar tudo isso em sete dias</li>
+    </ul>
+    <div class="wsteps">
+      <div><b>1</b>Faz na ordem. Cada etapa prepara a próxima.</div>
+      <div><b>2</b>No fim de cada etapa tem o botão “Concluí”.</div>
+      <div><b>3</b>O app guarda onde você parou. Pode voltar quando quiser.</div>
+    </div>
+    <button class="wgo" type="button" id="wgo">Entrar na minha trilha</button>
+  </div>
+</div>
+<script>try{if(JSON.parse(localStorage.getItem('sm-v2')||'{}').welcomed)document.getElementById('welcome').hidden=true;else document.documentElement.style.overflow='hidden'}catch(e){document.documentElement.style.overflow='hidden'}</script>
+<canvas id="dust" aria-hidden="true"></canvas>
+
+<nav aria-label="Seções">
+  <a class="brand" href="#inicio">Magnéticos</a>
+  <span id="navs" style="display:contents"></span>
+  <i id="np"></i>
+</nav>
+
+<main>
+<header class="band hero" id="inicio">
+  <canvas id="orb" aria-label="Esfera de luz que reage ao toque"></canvas>
+  <div class="hint" id="hint">toca na esfera</div>
+  <div class="wrap">
+    <h1>Stories <span class="sc">magnéticos</span></h1>
+    <p class="lead">Aquele story que ela assiste, se enxerga e responde na hora. Sem cara de anúncio, sem roteiro decorado. Aqui você entende por que isso funciona, pega a sua sequência pronta e posta ainda hoje.</p>
+    <div class="row">
+      <a class="btn gold mag" href="#trilha">Começar a trilha</a>
+      <a class="btn mag" href="#blackout">Me mostra o Blackout</a>
+    </div>
+  </div>
+</header>
+
+<section class="band" id="trilha" style="padding-top:clamp(40px,6vw,80px)">
+  <div class="wrap">
+    <h2>Sua <span class="sc">trilha</span></h2>
+    <p class="lead">Dez etapas, uma de cada vez. Faz na ordem, marca quando terminar e o app guarda onde você parou.</p>
+    <div class="bar3"><i id="tbar"></i></div>
+    <div class="row" style="align-items:center;margin:10px 0 0"><span class="muted" id="ttxt"></span><a class="btn gold sm mag" id="tgo" href="#ciencia">Começar</a></div>
+    <div class="tmap" id="tmap"></div>
+  </div>
+</section>
+
+<section class="band" id="ciencia">
+  <div class="wrap">
+    <h2>Por que uma história <span class="sc">prende</span></h2>
+    <p class="lead">O que acontece na cabeça de quem te assiste, contado sem complicação. Cada estudo vem com o jeito de usar amanhã cedo no seu story.</p>
+    <div class="cards" id="sci"></div>
+    <div class="arc">
+      <h3>A sequência em seis tempos</h3>
+      <p class="muted">Toda sequência do gerador segue essa ordem. Toca em cada tempo.</p>
+      <div class="arcline" id="arc"></div>
+      <p class="arcsay" id="arcsay"></p>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="espelho">
+  <div class="wrap split">
+    <div>
+      <h2>Ela precisa <span class="sc">se ver</span></h2>
+      <p class="lead">Sabe quando você assiste um story e pensa “gente, ela tá falando de mim”? É isso. Primeiro você faz ela imaginar o que deseja. Depois descreve a cena que ela viveu essa semana, do jeitinho que aconteceu. Ela se sente vista.</p>
+      <div class="steps3">
+        <div><span class="n">1</span><div><strong>O desejo</strong><span>Ela se imagina lá. “Já imaginou postar a foto com a mão linda no volante?”</span></div></div>
+        <div><span class="n">2</span><div><strong>A cena</strong><span>O que ela viveu de verdade. “Esse final de semana você tirou a mão da foto.”</span></div></div>
+        <div><span class="n">3</span><div><strong>O motivo</strong><span>O que faltou, dito com carinho. “Porque o alongamento descascou.”</span></div></div>
+      </div>
+      <div class="chips" id="nichos"></div>
+    </div>
+    <div><div class="phone" id="pl-mirror"></div><p class="muted" style="text-align:center;margin-top:12px">Toca no lado direito pra passar. Segura pra pausar.</p></div>
+  </div>
+  <div class="wrap"><div class="pairs" id="pairs"></div></div>
+</section>
+
+<section class="band" id="termo">
+  <div class="wrap">
+    <h2>Termômetro do <span class="sc">magnetismo</span></h2>
+    <p class="lead">Escreve aqui o texto do seu story, do jeitinho que você ia postar. O termômetro vai mostrando na hora se ela para ou passa direto, e te diz o que falta.</p>
+    <div class="termo">
+      <div>
+        <textarea id="tt" aria-label="Texto do seu story">Agenda aberta essa semana! Unhas em gel com 10% off, aproveite!</textarea>
+        <div class="row" style="margin-top:12px">
+          <button class="btn sm" type="button" id="tex">Me mostra um magnético</button>
+          <button class="btn sm" type="button" id="tbl">Montar pelos 3 passos</button>
+          <button class="btn sm" type="button" id="tcp">Copiar</button>
+        </div>
+        <div class="bld" id="bld" hidden>
+          <div><label for="b0">O desejo</label><input id="b0" value="postar aquela foto dirigindo, com a mão linda no volante"></div>
+          <div><label for="b1">A cena</label><input id="b1" value="Te vi esse final de semana no carro"></div>
+          <div><label for="b2">O disfarce</label><input id="b2" value="tirando a mão do volante da foto"></div>
+          <div><label for="b3">O motivo</label><input id="b3" value="o alongamento descascou"></div>
+        </div>
+      </div>
+      <div class="glow" style="border:1px solid var(--line);border-radius:24px;padding:22px;background:var(--glass)">
+        <div class="gauge" id="gauge" style="--v:0"><div><b id="tv">0</b><span id="tl"></span></div></div>
+        <ul class="tchk" id="tchk"></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="gerador">
+  <div class="wrap">
+    <h2>Sua sequência, <span class="sc">pronta</span></h2>
+    <p class="lead">Escolhe o tipo de venda, escreve do seu jeito e assiste como vai ficar no seu perfil. Depois é copiar, gravar e postar.</p>
+    <div class="gen">
+      <div>
+        <form class="form glow" id="f" autocomplete="off">
+          <div class="chips" id="types"></div>
+          <div class="fields">
+            <div><label for="i-prod">Seu produto ou serviço</label><input id="i-prod" value="Clube Woman"></div>
+            <div><label for="i-nicho">Sua área</label><input id="i-nicho" value="estética"></div>
+            <div><label for="i-dor">O que ela mais te fala</label><input id="i-dor" value="eu sei fazer, mas travo na hora de vender"></div>
+            <div><label for="i-des">O que ela quer</label><input id="i-des" value="vender todo mês sem se sentir chata"></div>
+            <div><label for="i-pal">Palavra da CTA</label><input id="i-pal" value="EU QUERO"></div>
+          </div>
+          <p class="muted" style="margin:14px 0 0">Já vem com um exemplo. Troca pelos seus dados e a sequência muda na hora.</p>
+        </form>
+        <div class="row" style="margin-top:18px;align-items:center"><button class="btn gold sm mag" type="button" id="copyall">Copiar a sequência inteira</button><span class="ok" id="copied" hidden>Copiado</span></div>
+        <div class="list" id="seq"></div>
+      </div>
+      <div class="sticky"><div class="phone" id="pl-gen"></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="ctas">
+  <div class="wrap">
+    <h2>CTAs que <span class="sc">convidam</span></h2>
+    <p class="lead">Do jeitinho que se fala com uma amiga. Toca pra copiar. A palavra vem do gerador.</p>
+    <div class="ctab" id="ctab"></div>
+  </div>
+</section>
+
+<section class="band" id="conta">
+  <div class="wrap">
+    <h2>A conta <span class="sc">real</span></h2>
+    <p class="lead">“Meu story bateu 500 visualizações, então eu preciso ter 500 respostas.” Não funciona assim, mulher. Muita gente assiste no automático, na fila do mercado, esperando o filho sair da escola. Quem responde é quem se viu. Coloca o seu número aqui e olha o que é realista esperar.</p>
+    <div class="conta">
+      <div class="ctl glow">
+        <label for="cv">Visualizações no primeiro story</label>
+        <input type="number" id="cv" min="10" max="100000" value="500" inputmode="numeric">
+        <input type="range" id="cvr" min="50" max="5000" step="50" value="500" aria-label="Arrastar visualizações">
+        <label>O que você vende</label>
+        <div class="chips seg" id="ctk"><button type="button" data-t="0">Ticket baixo ou médio</button><button type="button" data-t="1">Ticket alto</button></div>
+        <p class="big" id="cbig"></p>
+      </div>
+      <div class="fun" id="fun"></div>
+    </div>
+    <h3 style="margin-top:56px">E os seus números?</h3>
+    <p class="muted">Pega uma sequência de venda que você já fez e coloca o que aconteceu.</p>
+    <div class="cmp">
+      <div><label for="mv">Visualizações</label><input type="number" id="mv" min="0" value="500" inputmode="numeric"></div>
+      <div><label for="mr">Pessoas que te chamaram</label><input type="number" id="mr" min="0" value="4" inputmode="numeric"></div>
+      <div><label for="ms2">Vendas</label><input type="number" id="ms2" min="0" value="1" inputmode="numeric"></div>
+    </div>
+    <div class="verd" id="verd"></div>
+    <p class="muted" style="margin-top:18px">As faixas misturam estudos com marcas (Rival IQ, Socialinsider, Dash Social) e referência de mercado para vendas no direct. Perfil pessoal com sequência bem feita costuma ir melhor que marca. Usa como norte, não como regra.</p>
+  </div>
+</section>
+
+<section class="band" id="apostila">
+  <div class="wrap">
+    <h2>Imagem e <span class="sc">poder pessoal</span></h2>
+    <p class="lead">Uma mini apostila sobre o que acontece por dentro quando você se arruma, e como isso aparece na sua voz na hora de vender.</p>
+    <div class="apost">
+      <div id="chapA"></div>
+      <div id="chapB"></div>
+    </div>
+  </div>
+</section>
+
+<section class="band on" id="blackout">
+  <div class="wrap">
+    <h2>Blackout, o funil <span class="sc">invisível</span></h2>
+    <p class="lead">Três dias antes você começa a plantar: “tô trabalhando numa coisa diferente”, “tô produzindo algo que eu nunca fiz”, “vou precisar do apoio de vocês”. Na véspera, à noite, você apaga tudo. Stories, foto de perfil, bio, destaques, tudo pretão. Ela vai dormir curiosa. No outro dia você volta com a revelação e o link do funil no mesmo story.</p>
+    <div class="switch"><button class="sw" id="sw" role="switch" aria-checked="true" aria-label="Apagar a luz"></button><span id="swtxt">Apaga a luz na noite do blackout</span></div>
+    <div class="bo">
+      <div>
+        <div class="chips days" id="days"></div>
+        <div class="daytip" id="daytip"></div>
+        <div class="bo-in">
+          <div><label for="b-prod">O que você vai revelar</label><input id="b-prod" value="Clube Woman"></div>
+          <div><label for="b-truth">A verdade que você não esconde mais</label><input id="b-truth"></div>
+        </div>
+        <div class="chips truths" id="truths"></div>
+      </div>
+      <div><div class="phone" id="pl-bo"></div></div>
+    </div>
+    <div class="glow" style="margin-top:30px;border:1px solid var(--line);border-radius:22px;padding:20px;background:var(--glass);max-width:640px"><h3 style="margin:0 0 4px">Deixa tudo pretão</h3><p class="muted" style="margin:0">Na noite do blackout, quebra o padrão do perfil inteiro.</p><div id="bolist"></div></div>
+    <p class="rule"><b>Só uma regra:</b> a verdade tem que ser real. O suspense chama, quem segura é a verdade. Nada de inventar doença ou drama. Se ela sentir que foi enganada, vai embora e não volta.</p>
+  </div>
+</section>
+
+<section class="band" id="plano">
+  <div class="wrap">
+    <h2>Sete dias pra <span class="sc">sentir a diferença</span></h2>
+    <p class="lead">Um passo por dia. Marca o que fez. Fica salvo aqui no seu celular.</p>
+    <div class="plan">
+      <div class="pring">
+        <div class="ring"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="6"/><circle id="pc" cx="60" cy="60" r="52" fill="none" stroke="url(#gg)" stroke-width="6" stroke-linecap="round" stroke-dasharray="326.7" stroke-dashoffset="326.7" style="transition:stroke-dashoffset .6s"/><defs><linearGradient id="gg"><stop offset="0" stop-color="#f6dfa8"/><stop offset="1" stop-color="#f2b8c2"/></linearGradient></defs></svg><div class="t"><b id="pn">0</b><span id="pt">de 21 passos</span></div></div>
+      </div>
+      <div class="week" id="week"></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="proximo">
+  <div class="wrap">
+    <h2>Seu próximo <span class="sc">passo</span></h2>
+    <p class="lead">Agora você sabe vender pelos stories. A pergunta que fica é: o que você vai vender? Todo mundo tem uma galinha dos ovos de ouro guardada. Uma habilidade que você já tem, que as pessoas já te pedem, e que você ainda não transformou em produto.</p>
+    <div class="road">
+      <div class="now"><small>você tá aqui</small><strong>Stories Magnéticos</strong><span>Como vender sem parecer que tá vendendo.</span></div>
+      <div class="next"><small>próximo passo</small><strong>Seu Produto Magnético</strong><span>Como descobrir o que vender ouvindo o seu público e usando o que você já sabe fazer.</span></div>
+      <div><small>em breve</small><strong>Clube da IA</strong><span>Dominar a inteligência artificial pra montar site, app e automações, e vender isso como serviço.</span></div>
+    </div>
+    <div class="pista">
+      <div>
+        <h3>Ache a primeira pista agora</h3>
+        <p class="muted">Responde rapidinho, sem pensar muito.</p>
+        <label for="q1">O que as pessoas sempre te pedem ajuda?</label><input id="q1" placeholder="ex.: organizar a agenda">
+        <label for="q2">O que você faz de olho fechado?</label><input id="q2" placeholder="ex.: montar rotina de skincare">
+        <label for="q3">Pra quem você ama ensinar?</label><input id="q3" placeholder="ex.: mães que trabalham em casa">
+      </div>
+      <div class="egg glow">
+        <div class="o" aria-hidden="true"></div>
+        <p class="res" id="pres"></p>
+        <a class="btn gold mag" id="pgo" href="https://wa.me/5534974004799">Quero descobrir meu produto magnético</a>
+        <p class="muted" style="margin-top:12px">Você me chama no WhatsApp e eu te conto como funciona.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+
+
+
+
+
+
+
+
+
+<section class="band" style="padding-top:0">
+  <div class="wrap">
+    <h3>Estudos que aparecem aqui</h3>
+    <div class="refs" id="refs"></div>
+  </div>
+</section>
+</main>
+
+<footer class="band" style="padding-top:0">
+  <span class="sc">Brindaremos</span>
+  <p class="muted">by Maria Clara · All Win Academy</p>
+  <button class="btn sm" type="button" id="reopen" style="margin-top:10px">Ver as boas-vindas de novo</button>
+</footer>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let store={};try{store=JSON.parse(localStorage.getItem('sm-v2')||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem('sm-v2',JSON.stringify(store))}catch(e){}};
+const ptr={x:-9999,y:-9999};
+addEventListener('pointermove',e=>{ptr.x=e.clientX;ptr.y=e.clientY},{passive:true});
+
+/* ===== poeira dourada ===== */
+const dc=$('#dust'),dx=dc.getContext('2d');let DW,DH,DPR=Math.min(devicePixelRatio||1,2);
+const motes=Array.from({length:70},()=>({x:Math.random(),y:Math.random(),r:Math.random()*1.6+.3,vx:(Math.random()-.5)*.00012,vy:-Math.random()*.00018-.00004,p:Math.random()*6.28,ox:0,oy:0}));
+function dsize(){DW=innerWidth;DH=innerHeight;dc.width=DW*DPR;dc.height=DH*DPR;dx.setTransform(DPR,0,0,DPR,0,0)}
+dsize();addEventListener('resize',dsize);
+function dust(t){
+ dx.clearRect(0,0,DW,DH);
+ for(const m of motes){
+  if(!RM){m.x+=m.vx;m.y+=m.vy;if(m.y<-.02){m.y=1.02;m.x=Math.random()}if(m.x<0)m.x=1;if(m.x>1)m.x=0}
+  let px=m.x*DW,py=m.y*DH;const ddx=px-ptr.x,ddy=py-ptr.y,d=Math.hypot(ddx,ddy);
+  if(d<140){const f=(140-d)/140*18;m.ox+=(ddx/d*f-m.ox)*.1;m.oy+=(ddy/d*f-m.oy)*.1}else{m.ox*=.94;m.oy*=.94}
+  const a=.25+.35*Math.sin(t*.0012+m.p);
+  dx.fillStyle=`rgba(246,223,168,${Math.max(.05,a)})`;dx.beginPath();dx.arc(px+m.ox,py+m.oy,m.r,0,6.283);dx.fill();
+ }
+}
+
+/* ===== esfera de luz ===== */
+const oc=$('#orb'),ox=oc.getContext('2d');let OW=0,OH=0;
+const ro=new ResizeObserver(()=>{OW=oc.clientWidth;OH=oc.clientHeight;oc.width=OW*DPR;oc.height=OH*DPR;ox.setTransform(DPR,0,0,DPR,0,0)});ro.observe(oc);
+const rings=Array.from({length:12},(_,i)=>({tilt:Math.random()*Math.PI,ph:Math.random()*6.28,sp:(Math.random()*.2+.06)*(i%2?1:-1),wob:Math.random()*.07+.02,freq:2+Math.floor(Math.random()*3),hue:i/12}));
+let rx=.3,ry=0,trx=.3,tryy=0,pulse=0,energy=0,sparks=[];
+const orbBox=()=>oc.getBoundingClientRect();
+oc.addEventListener('pointerdown',e=>{const b=orbBox();pulse=1;energy=1;$('#hint').style.opacity=0;
+ const cx=b.width/2,cy=b.height*(b.width<700?.27:.42);for(let i=0;i<46;i++){const a=Math.random()*6.283,s=Math.random()*5+2;sparks.push({x:cx,y:cy,vx:Math.cos(a)*s,vy:Math.sin(a)*s,l:1})}});
+function orb(t){
+ if(!OW)return;const b=orbBox();if(b.bottom<0||b.top>innerHeight)return;
+ const T=t*.001;ox.clearRect(0,0,OW,OH);
+ const nar=OW<700,cx=OW/2,cy=OH*(nar?.27:.42),R=Math.min(OW*(nar?.27:.36),OH*(nar?.17:.3))*(1+pulse*.18);
+ if(ptr.y>b.top&&ptr.y<b.bottom){trx=((ptr.y-b.top)/b.height-.4)*1.6;tryy=((ptr.x-b.left)/b.width-.5)*2.2}
+ rx+=(trx-rx)*.05;ry+=(tryy-ry)*.05;pulse*=.95;energy=energy*.97;
+ const g=ox.createRadialGradient(cx,cy,0,cx,cy,R*1.5);g.addColorStop(0,'rgba(122,26,44,.32)');g.addColorStop(.55,'rgba(80,14,30,.12)');g.addColorStop(1,'rgba(0,0,0,0)');ox.fillStyle=g;ox.fillRect(0,0,OW,OH);
+ ox.globalCompositeOperation='lighter';
+ const cX=Math.cos(rx),sX=Math.sin(rx);
+ for(const r of rings){
+  const a=r.ph+T*r.sp*(1+energy*3)+ry,ca=Math.cos(a),sa=Math.sin(a),ct=Math.cos(r.tilt),st=Math.sin(r.tilt);
+  const pts=[];
+  for(let k=0;k<=72;k++){
+   const th=k/72*6.283,w=1+(r.wob+energy*.18)*Math.sin(r.freq*th+T*1.6+r.ph);
+   let x=Math.cos(th)*w,y=Math.sin(th)*ct*w,z=Math.sin(th)*st*w;
+   let x2=x*ca+z*sa,z2=-x*sa+z*ca;let y2=y*cX-z2*sX,z3=y*sX+z2*cX;
+   const p=1/(1.6-z3*.35);pts.push([cx+x2*R*p*1.5,cy+y2*R*p*1.5,z3]);
+  }
+  const hueA=r.hue<.5?'246,223,168':'242,184,194';
+  for(const [lw,al] of [[5,.05],[1.1,.55]]){
+   ox.lineWidth=lw;
+   for(let k=0;k<72;k++){const q=pts[k],q2=pts[k+1],d=(q[2]+1)/2;ox.strokeStyle=`rgba(${hueA},${al*(.15+d*.85)})`;ox.beginPath();ox.moveTo(q[0],q[1]);ox.lineTo(q2[0],q2[1]);ox.stroke()}
+  }
+ }
+ for(const s of sparks){s.x+=s.vx;s.y+=s.vy;s.vx*=.96;s.vy*=.96;s.l-=.018;ox.fillStyle=`rgba(246,223,168,${Math.max(0,s.l)})`;ox.beginPath();ox.arc(s.x,s.y,1.6,0,6.283);ox.fill()}
+ sparks=sparks.filter(s=>s.l>0);
+ ox.globalCompositeOperation='source-over';
+}
+
+/* ===== players de stories ===== */
+const players=[];
+function player(el,dur=5200){
+ el.innerHTML='<div class="scr"><div class="bars"></div><div class="who"><i></i><span>você</span></div><div class="fw"></div><button class="tap l" aria-label="Story anterior"></button><button class="tap r" aria-label="Próximo story"></button></div>';
+ const P={el,frames:[],i:0,el2:0,paused:false,vis:false,dur,typ:0,bars:el.querySelector('.bars'),fw:el.querySelector('.fw'),onchange:null};
+ P.set=(fr,i=0)=>{P.frames=fr;P.i=Math.min(i,fr.length-1);P.bars.innerHTML=fr.map(()=>'<i><b></b></i>').join('');P.show()};
+ P.go=i=>{if(!P.frames.length)return;P.i=(i+P.frames.length)%P.frames.length;P.show()};
+ P.show=()=>{
+  const f=P.frames[P.i];P.el2=0;clearInterval(P.typ);
+  [...P.bars.children].forEach((b,j)=>b.firstChild.style.width=j<P.i?'100%':'0');
+  P.fw.innerHTML=`<div class="f f-${f.k}">${f.lb?`<span class="lb ${f.lc||''}">${esc(f.lb)}</span>`:''}${f.strike?`<p class="strike">${esc(f.strike)}</p>`:''}<p class="tx"></p>${f.poll?`<div class="poll">${f.poll.map((o,j)=>`<span><i data-w="${j?28:72}"></i><em>${esc(o)}</em></span>`).join('')}</div>`:''}${f.stk?`<div class="stk">${esc(f.stk)}</div>`:''}${f.sm?`<div class="sm2">${esc(f.sm)}</div>`:''}</div>`;
+  const tx=P.fw.querySelector('.tx');
+  requestAnimationFrame(()=>P.fw.querySelectorAll('.poll i').forEach(i=>i.style.width=i.dataset.w+'%'));
+  if(RM||!P.vis){tx.textContent=f.tx}else{let n=0;tx.classList.add('caret');P.typ=setInterval(()=>{n+=2;tx.textContent=f.tx.slice(0,n);if(n>=f.tx.length){clearInterval(P.typ);tx.classList.remove('caret')}},26)}
+  P.onchange&&P.onchange(P.i);
+ };
+ el.querySelector('.tap.l').addEventListener('click',()=>P.go(P.i-1));
+ el.querySelector('.tap.r').addEventListener('click',()=>P.go(P.i+1));
+ let hold=0;
+ el.addEventListener('pointerdown',()=>{hold=setTimeout(()=>{P.paused=true;el.classList.add('paused')},260)});
+ const up=()=>{clearTimeout(hold);P.paused=false;el.classList.remove('paused')};
+ el.addEventListener('pointerup',up);el.addEventListener('pointerleave',up);el.addEventListener('pointercancel',up);
+ new IntersectionObserver(es=>{P.vis=es[0].isIntersecting},{threshold:.35}).observe(el);
+ players.push(P);return P;
+}
+function tickPlayers(dt){
+ for(const P of players){
+  if(!P.vis||P.paused||RM||!P.frames.length)continue;
+  const len=P.frames[P.i].tx.length;const d=Math.max(P.dur,1800+len*48);
+  P.el2+=dt;const b=P.bars.children[P.i];if(b)b.firstChild.style.width=Math.min(100,P.el2/d*100)+'%';
+  if(P.el2>=d)P.go(P.i+1);
+ }
+}
+
+/* ===== ela se vê ===== */
+const M=[
+ ['Unhas','Agenda aberta essa semana!','Já imaginou postar aquela foto dirigindo, com a mão linda no volante, e todo mundo perguntando onde você fez? Pois é. E esse final de semana você tirou a mão da foto porque o alongamento descascou.','Primeiro ela se imagina admirada. Depois lembra que escondeu a mão.'],
+ ['Unhas','Promoção de manutenção.','Já imaginou pagar a conta no restaurante e a moça do caixa elogiar a sua unha? Quantas vezes você escondeu a mão embaixo da bolsa nessa hora, com vergonha da unha lascada?','O elogio que ela quer vem antes do gesto que ela esconde.'],
+ ['Laser','Pacote de laser com desconto.','Já imaginou acordar num dia de calor e simplesmente pôr o short, sem pensar duas vezes? Eu vi que você foi de calça essa semana. Só porque não lembrou de se depilar.','A liberdade vem primeiro. A calça no calor dói depois.'],
+ ['Laser','Faça laser e fique livre dos pelos.','Já imaginou dizer sim pra qualquer convite de piscina, na hora? Quantas vezes você inventou uma desculpa porque a lâmina ficou pra amanhã?','Ela sente o sim antes de lembrar dos nãos que já deu.'],
+ ['Lábios','Preenchimento labial com 20% off.','Você já imaginou o quanto se sentir mais sexy ia esquentar até o seu casamento? Quantas vezes você pensou em fazer seu preenchimento labial e deixou pra depois?','Você vende o que ela vai sentir na vida a dois.'],
+ ['Lábios','Lábios mais volumosos e naturais.','Já imaginou passar um batom vermelho e se achar linda na primeira olhada? Quantas vezes você passou, se olhou no espelho e tirou na mesma hora?','O batom tirado é a insegurança dela em forma de cena.'],
+ ['Harmonização','Harmonização facial com condição especial.','Já imaginou tirar foto de qualquer ângulo e amar todas? Quantas vezes você virou o rosto pro “lado bom” antes de alguém clicar?','O lado bom da foto é uma cena que ela repete sem perceber.'],
+ ['Harmonização','Botox a partir de R$ 600.','Já imaginou chegar numa reunião e todo mundo te achar leve, descansada, de bem com a vida? Sabe quando alguém pergunta se você tá brava e você só tava pensando? É aquela ruguinha falando por você.','Ela já ouviu essa pergunta e lembra como se sentiu.'],
+ ['Pele','Limpeza de pele por R$ 120.','Já imaginou postar uma foto sem filtro nenhum e receber elogio da pele? Quantas vezes você colocou filtro no máximo pra ninguém ver as manchas?','O filtro é o esconderijo dela, e você mostra a saída.'],
+ ['Pele','Peeling com 30% off.','Já imaginou sair de cara limpa pra padaria e se sentir bonita assim mesmo? Quantas vezes você passou base só pra ir ali na esquina?','A base na padaria mostra o tamanho da insegurança.'],
+ ['Cílios','Promoção de extensão de cílios.','Já imaginou acordar, olhar no espelho e já se sentir pronta? Quantas manhãs você pensou “hoje não dá pra sair assim”, com dez minutos pra sair de casa?','A pressa da manhã é a dor. Acordar pronta é o desejo.'],
+ ['Cílios','Lash lifting com desconto.','Já imaginou nunca mais precisar de máscara de cílios? Você já passou máscara no carro, no semáforo, e borrou tudo quando ele abriu?','Ela riu sozinha lendo, porque já aconteceu.'],
+ ['Sobrancelha','Design de sobrancelha com henna.','Já imaginou acordar com a sobrancelha perfeita, sem lápis nenhum? Quantas vezes você saiu atrasada porque levou dez minutos tentando deixar as duas iguais?','A briga diária com o lápis é a dor de verdade.'],
+ ['Sobrancelha','Micropigmentação com desconto.','Já imaginou mergulhar na piscina e sair com a sobrancelha intacta? Você já evitou molhar o rosto pra ela não sumir?','Ela deixou de aproveitar por causa de um detalhe que você resolve.'],
+ ['Cabelo','Horários livres para coloração.','Já imaginou soltar o cabelo em qualquer lugar e se sentir linda? Quantas vezes você prendeu num coque apertado só pra ninguém reparar na raiz?','O coque é o disfarce. Mostra que você viu.'],
+ ['Cabelo','Hidratação profunda.','Já imaginou se arrumar pra um encontro e o cabelo ficar do jeitinho que você queria? Você já desmarcou um compromisso porque ele não ficou?','Ela perdeu um momento por causa do espelho.'],
+ ['Maquiagem','Curso de automaquiagem.','Já imaginou fazer a sua própria make e ouvir “onde você fez?”. Quantas vezes você comprou maquiagem cara, usou uma vez e ela ficou lá na gaveta?','A gaveta cheia é desejo e frustração juntos.'],
+ ['Maquiagem','Make para festas e eventos.','Já imaginou se olhar no espelho do banheiro da festa e pensar “nossa, eu tô linda”? Quantas vezes você pensou: por que eu não paguei alguém pra fazer?','Ela lembra do arrependimento no espelho do banheiro.'],
+ ['Drenagem','Drenagem linfática, agende já.','Já imaginou chegar no fim do dia com o corpo leve e o anel no dedo, folgadinho? Quantas vezes você tirou o anel porque o dedo já tava apertado de inchaço?','O anel no fim do dia é a cena que ela conhece.'],
+ ['Drenagem','Massagem relaxante de 60 minutos.','Já imaginou deitar e a cabeça desligar de verdade? Você deita, fecha o olho e continua respondendo cliente, né? Repara: seu ombro tá colado na orelha agora.','Ela abaixa o ombro lendo, e sente que você viu.'],
+ ['Nutrição','Plano de reeducação alimentar.','Já imaginou chegar em casa cansada e ter o jantar resolvido em dez minutos? Quantas vezes você pediu delivery às nove da noite porque não tinha cabeça pra pensar no que comer?','O cansaço da noite decide o prato. Ela se vê no app de entrega.'],
+ ['Nutrição','Consulta com plano alimentar.','Já imaginou uma semana inteira comendo bem sem precisar recomeçar toda segunda? Quantas vezes você começou a dieta e na quarta tava comendo em pé na frente da geladeira?','O ciclo da segunda-feira é comportamento puro.'],
+ ['Nutrição','Emagreça com saúde.','Já imaginou emagrecer sem ficar de mau humor? Você já cortou o pão, o arroz e o doce, sofreu a semana toda e no sábado comeu tudo de uma vez?','Ela conhece o efeito sanfona de perto, e você mostra outro caminho.'],
+ ['Nutrição','Nutrição materno-infantil.','Já imaginou o seu filho comendo a mesma comida que você, sem briga na mesa? Quantas vezes você fez três pratos diferentes porque ele só come arroz branco e batata?','A mãe se vê na cozinha, cozinhando em dobro.'],
+ ['Nutrição','Acompanhamento para mais energia.','Já imaginou chegar às três da tarde com a mesma energia das nove da manhã? Quantas vezes você tomou o terceiro café e continuou bocejando na frente do computador?','O bocejo da tarde é a dor que ela sente todo dia.'],
+ ['Finanças','Consultoria financeira, agende sua sessão.','Já imaginou abrir o app do banco e sorrir pro saldo? Quantas vezes você abriu, viu o número e fechou rapidinho, como se não olhar fizesse o problema sumir?','O app fechado às pressas é o medo dela em forma de gesto.'],
+ ['Finanças','Aprenda a investir do zero.','Já imaginou chegar no fim do mês e ainda sobrar pra guardar? Você já recebeu o salário no dia 5 e no dia 15 ficou se perguntando pra onde foi tudo?','Ela faz essa pergunta todo mês e nunca falou em voz alta.'],
+ ['Finanças','Planilha de controle de gastos.','Já imaginou saber exatamente pra onde vai cada real, sem esforço? Quantas vezes você baixou uma planilha linda, preencheu dois dias e esqueceu?','A planilha abandonada mostra que falta método, e você tem.'],
+ ['Finanças','Saia das dívidas.','Já imaginou o celular tocar e você atender tranquila? Quantas vezes você deixou tocar até parar porque achou que era cobrança?','Ela sente o coração acelerar só de lembrar.'],
+ ['Finanças','Organização financeira para empreendedoras.','Já imaginou fechar o mês sabendo exatamente quanto a sua empresa lucrou? Quantas vezes você pagou o mercado com o dinheiro da empresa e depois não soube se teve lucro?','A mistura de contas é a cena de toda empreendedora desorganizada.'],
+ ['Personal','Treino personalizado, vagas abertas.','Já imaginou chegar em dezembro ainda treinando, com o corpo que você queria em janeiro? Quantas vezes você pagou a academia do ano inteiro e foi só no primeiro mês?','O boleto da academia sem uso é culpa que ela carrega.'],
+ ['Personal','Consultoria online de treino.','Já imaginou subir as escadas conversando, sem perder o fôlego? Você já parou no meio fingindo que tava olhando o celular, só pra respirar?','O disfarce do celular é a vergonha que ela esconde.'],
+ ['Fisioterapia','Sessões de fisioterapia.','Já imaginou pegar seu filho no colo sem sentir nada nas costas? Quantas vezes você deixou de pegar porque a lombar já tava avisando?','A dor tirou dela um momento de afeto.'],
+ ['Fisioterapia','Pilates e reabilitação.','Já imaginou acordar e virar o pescoço sem dor nenhuma? Você já levou dez minutos pra conseguir se mexer e mesmo assim foi trabalhar?','Ela vive no automático da dor e acha normal.'],
+ ['Terapia','Atendimento psicológico online.','Já imaginou alguém te perguntar “tudo bem?” e você responder a verdade, leve? Quantas vezes você disse “tô bem” com o nó na garganta, só pra não dar trabalho?','O “tô bem” forçado é a cena mais comum da vida dela.'],
+ ['Terapia','Terapia para ansiedade.','Já imaginou ter aquela conversa difícil com calma, falando tudo o que sente? Quantas vezes você ensaiou vinte vezes no banho e na hora não falou nada?','Ela se reconhece no ensaio do chuveiro.'],
+ ['Odontologia','Clareamento dental em promoção.','Já imaginou rir alto, de boca aberta, sem pensar em nada? Quantas vezes você riu com a mão na frente da boca?','A mão na boca é a vergonha dela em um gesto.'],
+ ['Odontologia','Lentes de contato dental.','Já imaginou escolher a foto em que você tá sorrindo de verdade? Quantas vezes você escolheu a de boca fechada entre dez fotos lindas?','Ela apagou o próprio sorriso, e você mostra que viu.'],
+ ['Fotografia','Ensaio fotográfico com desconto.','Já imaginou daqui a dez anos seus filhos olhando fotos lindas de você? Você já percebeu que nas fotos da família você nunca aparece, porque é sempre você segurando o celular?','A mãe que não aparece nas fotos se vê na hora.'],
+ ['Fotografia','Fotos profissionais para o Instagram.','Já imaginou ser marcada numa foto e postar no seu perfil, orgulhosa? Quantas vezes você foi marcada e desmarcou na mesma hora?','O desmarcar é a insegurança em um toque.'],
+ ['Confeitaria','Encomendas abertas para o Natal.','Já imaginou chegar na ceia, colocar a sobremesa na mesa e todo mundo perguntar quem fez? Você já passou a madrugada fazendo doce e no fim ninguém lembrou de você?','Ela sente o cansaço e a falta de reconhecimento.'],
+ ['Confeitaria','Bolos personalizados por encomenda.','Já imaginou chegar no aniversário com o bolo que vira assunto da festa? Quantas vezes você levou bolo de mercado torcendo pra ninguém perguntar de onde era?','A torcida silenciosa é a cena que ela não quer repetir.'],
+ ['Advocacia','Escritório especializado em direito de família.','Já imaginou deitar e dormir sabendo que o direito do seu filho tá garantido? Quantas noites você ficou acordada pensando “e se ele não pagar a pensão de novo esse mês?”','A insônia é a cena. A segurança é o que você entrega.'],
+ ['Advocacia','Contratos para pequenas empresas.','Já imaginou fechar negócio tranquila, sabendo que tá tudo no papel? Você já fechou só no aperto de mão e depois ficou sem saber como cobrar?','Ela lembra do prejuízo e de como se sentiu boba.'],
+ ['Imóveis','Apartamentos de 2 quartos à venda.','Já imaginou pagar a parcela de uma casa que é sua? Quantas vezes você fez a conta do aluguel e pensou que esse dinheiro já podia ser seu?','A conta do aluguel é a dor que se repete todo mês.'],
+ ['Imóveis','Casas com quintal na região.','Já imaginou seu filho correndo no quintal com um cachorro? Você já disse pra ele que não podia ter cachorro porque o apartamento não deixa?','A mãe se vê dizendo não pro filho, e o desejo fica claro.'],
+ ['Stories','Aprenda a fazer stories que vendem.','Já imaginou postar um story e as mensagens começarem a chegar no mesmo minuto? Quantas vezes você gravou, assistiu três vezes e apagou porque achou que não tava bom?','O dedo no botão de apagar é a trava dela.'],
+ ['Stories','Curso de Instagram para iniciantes.','Já imaginou postar a sua oferta e alguém responder “eu quero” em cinco minutos? Você já escreveu a oferta inteirinha, ficou olhando pro botão de postar… e trocou por uma foto do café?','A troca da oferta pelo café mostra o medo de vender.'],
+ ['Mentoria','Vagas abertas para mentoria.','Já imaginou mandar o preço no direct e a cliente responder “fechado” na hora? Quantas vezes você mandou e ficou olhando o celular de cinco em cinco minutos, com medo do silêncio?','A ansiedade depois do preço é a cena de quem ainda não se valoriza.'],
+ ['Mentoria','Mentoria para empreendedoras.','Já imaginou abrir o Instagram, postar e fechar, leve, sem se comparar com ninguém? Quantas vezes você passou meia hora vendo o perfil das outras e fechou sem postar nada?','A comparação silenciosa é a trava que ela sente todo dia.']
+];
+const groups=[...new Set(M.map(m=>m[0]))];
+let mg=groups.includes(store.mg)?store.mg:groups[0];
+const pM=player($('#pl-mirror'),6500);
+$('#nichos').innerHTML=groups.map(g=>`<button type="button" data-g="${g}">${g}</button>`).join('');
+$('#nichos').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;mg=b.dataset.g;store.mg=mg;save();renderM()});
+function renderM(){
+ $$('#nichos button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.g===mg));
+ const ex=M.map((m,i)=>[m,i]).filter(([m])=>m[0]===mg);
+ pM.set(ex.flatMap(([m])=>[{k:'black',lb:'assim ela passa direto',lc:'no',tx:m[1],sm:'arrasta pro lado e esquece'},{k:'lit',lb:'assim ela se vê',lc:'yes',tx:m[2]}]));
+ $('#pairs').innerHTML=ex.map(([m,i])=>`<div class="pair glow"><div class="no"><small>Assim ela passa direto</small><s>${esc(m[1])}</s></div><div class="yes"><small>Assim ela se vê</small><p>${esc(m[2])}</p><p class="why">${esc(m[3])}</p><button class="btn sm" type="button" data-c="${i}">Copiar</button></div></div>`).join('');
+}
+renderM();
+async function copy(t){try{await navigator.clipboard.writeText(t);return true}catch(e){return false}}
+$('#pairs').addEventListener('click',async e=>{const b=e.target.closest('[data-c]');if(!b)return;if(await copy(M[b.dataset.c][2])){b.textContent='Copiado';setTimeout(()=>b.textContent='Copiar',1400)}});
+
+/* ===== ciência ===== */
+const sci=[
+ ['2000','Green e Brock','Ela entra na história','Quando a história prende, a pessoa entra nela e para de procurar defeito no que você fala. Os pesquisadores chamaram isso de transporte. Quanto mais transportada, mais ela concorda com a personagem.','Começa pelo fato, do jeito que você contaria pra uma amiga. “Ontem, uma cliente sentou aqui na minha cadeira e chorou.” Pronto, ela entrou.'],
+ ['2010','Stephens, Silbert e Hasson','Os cérebros entram no mesmo ritmo','Num estudo com ressonância, o cérebro de quem ouvia uma história acendia nas mesmas áreas de quem contava, quase ao mesmo tempo. Quanto mais sincronizados, mais a pessoa entendia.','Fala com uma pessoa só. Olho na câmera, voz de conversa, como se fosse áudio pra amiga.'],
+ ['2015','Paul Zak','O aperto prende, a emoção aproxima','Histórias com um momento de tensão aumentaram a atenção e a empatia de quem assistia. Essas pessoas doaram mais dinheiro no fim do experimento.','Mostra o quase. O dia que quase deu errado, antes do que deu certo.'],
+ ['1995','Baumeister e Leary','A vontade de pertencer','Fazer parte de um grupo está entre as necessidades mais fortes que a gente tem. Ficar de fora mexe com o corpo de verdade.','Dá nome pro grupo dela. “As mulheres que gravam e apagam.” E pergunta: você também?'],
+ ['2017','Wiklund e colegas · Logan, 2009','Diferentona vende','Empreendedores com TDAH contaram que a impulsividade e o hiperfoco fizeram eles arriscarem e começarem antes. E num levantamento nos Estados Unidos, cerca de 35% dos empreendedores eram disléxicos, muitos com força enorme na fala.','Aquilo que te chamavam de intensa, exagerada, avoada é tempero. Contado com verdade, vira o motivo de lembrarem de você.'],
+ ['1966','Aronson','Errar te aproxima','Uma pessoa competente que mostra uma falha humana fica mais querida. A vulnerabilidade certa faz a gente gostar mais de alguém.','Conta o tropeço que já virou aprendizado. A cicatriz, sem a ferida aberta.'],
+ ['1994','Loewenstein','A curiosidade coça','Quando a gente sabe um pedaço e falta o resto, o cérebro sente isso como uma coceira e quer fechar de qualquer jeito.','Conta o fato e segura o porquê. “Eu queria te contar o que que houve.” Ela vai até o fim pra saber.'],
+ ['1984','Cialdini','Ela olha quem é parecida','Na dúvida, a gente repara no que pessoas parecidas com a gente estão fazendo. Quanto mais parecida, mais forte.','Print da cliente que pensava igual a ela, ou o resultado da enquete. Mostra que outras já foram.']
+];
+$('#sci').innerHTML=sci.map(([y,a,t,b,u])=>`<article class="card tilt"><div class="yr">${y}</div><span class="au">${a}</span><h3>${t}</h3><p>${b}</p><p class="use"><em>No story:</em> ${u}</p></article>`).join('');
+const arc=[['Gancho','o fato, sem enfeite','“Ontem, uma cliente sentou aqui na minha cadeira e chorou.”'],['Cena','eu queria te contar','“Eu queria te contar o que que houve.” Ela fica.'],['Virada','a pergunta que prende','“Por que que ela chorou?” Ela precisa saber.'],['Espelho','você também?','Enquete ou caixinha. Ela se coloca dentro.'],['Revelação','o que mudou','O que você descobriu e o que você criou com isso.'],['Convite','uma palavra e pronto','“Me manda EU QUERO.” Leve, direto, sem implorar.']];
+let ai=0;
+$('#arc').innerHTML=arc.map(([t,d],i)=>`<button type="button" data-i="${i}"><strong>${t}</strong><span>${d}</span></button>`).join('');
+const setArc=i=>{ai=i;$$('#arc button').forEach((b,j)=>b.setAttribute('aria-current',j===i));$('#arcsay').textContent=arc[i][2]};
+$('#arc').addEventListener('click',e=>{const b=e.target.closest('button');if(b){setArc(+b.dataset.i);arcHold=Date.now()}});
+let arcHold=0;setArc(0);
+if(!RM)setInterval(()=>{if(Date.now()-arcHold>9000)setArc((ai+1)%6)},3200);
+
+/* ===== gerador ===== */
+const T={
+lanc:['Lançamento',[
+ ['Gancho','lit','Ontem aconteceu uma coisa aqui que eu preciso te contar.','Só você, de pertinho, câmera na altura do olho.'],
+ ['Cena','dark','Eu tava lendo as mensagens de vocês, e uma delas me falou assim: “{dor}”.\nE eu fiquei com isso na cabeça a noite inteira.','Print da mensagem desfocado ou você lendo no celular.'],
+ ['Virada','lit','Sabe por quê? Porque eu já fui essa mulher.\nEu sabia fazer, me dedicava, e parecia que ninguém via.\nAté que eu entendi uma coisa.','Volta pro rosto, voz mais baixa.'],
+ ['Espelho','dark','Me fala uma coisa: você também sente isso?','Enquete: "Sim, demais" / "Às vezes"'],
+ ['Revelação','cream','E foi por isso que eu criei o {prod}.\nPra quem trabalha com {nicho} e quer {des}.','Print do bastidor do material.'],
+ ['Convite','wine','Eu vou abrir primeiro pra quem tá aqui comigo agora.\nMe manda {pal} que eu te conto tudo.','Texto grande ou figurinha de resposta.']]],
+clube:['Clube',[
+ ['Gancho','lit','Tem uma coisa que acontece toda segunda-feira e eu nunca te mostrei.','Você com sorrisinho de quem guarda segredo bom.'],
+ ['Cena','dark','Segunda, sete da manhã, eu abro o grupo e já tem mulher mandando print da meta batida.\nOntem uma delas escreveu assim: “pela primeira vez eu não tô sozinha nisso”.','Tela do grupo desfocada.'],
+ ['Virada','lit','E aí eu fiquei pensando: quem trabalha com {nicho} se sente muito sozinha.\nVocê atende, posta, cobra… e quem tá do seu lado não entende.','Rosto, olhar firme.'],
+ ['Espelho','dark','Você se sente sozinha empreendendo?','Enquete: "Muito" / "Às vezes"'],
+ ['Revelação','cream','Esse lugar é o {prod}.\nÉ onde a gente se junta pra {des}, todo mês.','Prints das meninas, com autorização.'],
+ ['Convite','wine','A porta tá aberta essa semana.\nMe manda {pal} que eu te explico como entrar.','Texto grande em fundo vinho.']]],
+servico:['Serviço',[
+ ['Gancho','lit','Ontem, uma cliente sentou aqui na minha cadeira e chorou.\nEu queria te contar o que que houve.','Você no seu espaço, luz de janela.'],
+ ['Cena','dark','Por que que ela chorou?\nAntes de eu começar, ela olhou pra mim e falou assim: “faz anos que eu não me olho no espelho de verdade”.','A cadeira vazia, suas mãos, seus produtos.'],
+ ['Virada','lit','E ali eu entendi que o meu trabalho com {nicho} vai muito além da técnica.\nEla tava se escondendo do mundo.','Rosto, fala pausada.'],
+ ['Espelho','dark','Tem alguma parte sua que você também anda escondendo?','Caixinha: "Me conta aqui"'],
+ ['Revelação','cream','No final, ela se olhou e falou: “voltei”.\nÉ isso que eu faço no {prod}.','A reação dela, com autorização.'],
+ ['Convite','wine','Mulheres, eu tô fechando a minha agenda pra quem realmente trata a autoestima como uma forma de se reconectar consigo mesma.\nSe essa é você, me manda {pal}.','Rosto, olhar firme, voz calma.']]],
+digital:['Produto digital',[
+ ['Gancho','lit','Deixa eu te contar uma coisa que eu levei três anos pra descobrir.','Você segurando o caderno ou o celular.'],
+ ['Cena','dark','Teve um domingo que eu olhei a minha conta e pensei: eu trabalho tanto, por que que não sobra?\nE eu ainda tava respondendo cliente às dez da noite.','Agenda lotada, notebook aberto.'],
+ ['Virada','lit','Eu me esforçava muito.\nSó que eu fazia sempre do mesmo jeito e esperava um resultado diferente.','Rosto, tom de confissão.'],
+ ['Espelho','dark','Qual dessas é mais você hoje?','Enquete: "{dor}" / "Sei o que fazer, falta coragem"'],
+ ['Revelação','cream','Eu juntei tudo o que eu aprendi no {prod}.\nÉ pra quem é de {nicho} e quer {des}.','A tela do material passando rapidinho.'],
+ ['Convite','wine','O link tá aqui embaixo.\nOu me manda {pal} que eu te envio.','Figurinha de link.']]],
+high:['High ticket',[
+ ['Gancho','lit','Essa semana eu recusei uma cliente. Eu queria te contar por quê.','Postura firme, luz bonita no rosto.'],
+ ['Cena','dark','Ela queria resultado em sete dias, sem mudar nada na rotina dela.\nEu ouvi tudo, agradeci e falei: agora eu não sou pra você.','Sua mesa, caderno, xícara.'],
+ ['Virada','lit','Sabe por quê? Porque o que eu faço pede decisão.\nAs mulheres que crescem comigo chegam cansadas de travar e prontas pra agir.','Rosto, doce e firme.'],
+ ['Espelho','dark','E você, tá pronta pra decidir ou ainda tá pensando?','Enquete: "Pronta pra decidir" / "Ainda pensando"'],
+ ['Revelação','cream','Uma delas chegou falando “{dor}”.\nPoucos meses dentro do {prod} e ela conseguiu {des}.','Depoimento real em print ou áudio.'],
+ ['Convite','wine','Eu tenho duas conversas livres essa semana.\nSe você é essa mulher, me manda {pal}.','Texto grande, fundo escuro.']]],
+reativ:['Reativação',[
+ ['Gancho','lit','Eu sei que você tá aqui, mesmo quietinha.','Você falando baixinho, perto da câmera.'],
+ ['Cena','dark','Hoje eu fui olhar quem assiste meus stories todo dia e nunca fala nada.\nE tem nome ali de mulher que me acompanha há anos.','Lista de visualizações desfocada.'],
+ ['Virada','lit','E eu te entendo. Eu também já passei muito tempo só olhando, achando que não era a minha hora.','Rosto acolhedor.'],
+ ['Espelho','dark','Se você me acompanha em silêncio, toca aqui só pra eu saber.','Enquete: "Tô aqui" / "Sempre estive"'],
+ ['Revelação','cream','Pra você, eu separei uma condição só de quem já tava comigo, no {prod}.','Print da condição.'],
+ ['Convite','wine','Me manda {pal} que eu te chamo no privado. Sem pressão, tá?','Texto em fundo vinho.']]],
+preco:['Objeção de preço',[
+ ['Gancho','lit','Ontem me perguntaram por que que é esse valor. Eu vou te responder contando uma coisa.','Rosto, tranquila.'],
+ ['Cena','dark','Em 2023 eu fechei o meu espaço.\nEu cobrava pouco, trabalhava demais e quase não via os meus filhos.','Foto antiga ou espaço vazio.'],
+ ['Virada','lit','Quando eu passei a cobrar o que vale, eu passei a entregar mais.\nPorque eu tinha tempo, energia e cabeça pra cada mulher.','Rosto, firme.'],
+ ['Espelho','dark','Você já cobrou menos com medo de perder a cliente?','Enquete: "Já" / "Faço isso hoje"'],
+ ['Revelação','cream','No {prod} você paga pelo caminho que eu levei anos pra achar.\nPra quem é de {nicho} e quer {des}.','Print de resultado.'],
+ ['Convite','wine','Se fizer sentido pra você, me manda {pal} que eu te mostro como entrar.','Texto grande.']]],
+bastidor:['Bastidor',[
+ ['Gancho','lit','Seis da manhã e eu já tô assim. Quer saber por quê?','Arrumada, maquiada, cabelo feito, café na mão.'],
+ ['Cena','dark','Antes de pegar o celular, eu me arrumo. Todo dia.\nPorque quando eu me olho pronta, eu decido diferente o resto do dia.','Penteadeira, perfume, batom.'],
+ ['Virada','lit','Teve uma época que eu ficava de cara lavada e cabelo preso até as três da tarde.\nE eu vendia do jeito que eu me sentia: sem força.','Rosto, sorriso de canto.'],
+ ['Espelho','dark','E você, que horas se arruma pra você mesma?','Enquete: "Antes das 9h" / "Só quando saio"'],
+ ['Revelação','cream','Isso mudou o meu jeito de vender, e eu ensino no {prod}, pra quem é de {nicho}.','Bastidor do trabalho.'],
+ ['Convite','wine','Quer o meu ritual de 15 minutos? Me manda {pal} que eu te envio.','Figurinha de resposta.']]]
+};
+let cur=T[store.type]?store.type:'lanc';
+const ids=['prod','nicho','dor','des','pal'];
+const val=k=>{const el=$('#i-'+k);return el.value.trim()||el.defaultValue};
+const fill=s=>s.replace(/\{(\w+)\}/g,(m,k)=>k==='pal'?val(k).toUpperCase():val(k));
+ids.forEach(k=>{const el=$('#i-'+k);if(store['i'+k])el.value=store['i'+k];el.addEventListener('input',()=>{store['i'+k]=el.value;save();renderG(true);renderC();renderB(true)})});
+$('#types').innerHTML=Object.entries(T).map(([k,v])=>`<button type="button" data-k="${k}">${v[0]}</button>`).join('');
+$('#types').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=b.dataset.k;store.type=cur;save();renderG()});
+$('#f').addEventListener('submit',e=>e.preventDefault());
+const pG=player($('#pl-gen'));
+pG.onchange=i=>$$('#seq .li').forEach((l,j)=>l.setAttribute('aria-current',j===i));
+let lastText='';
+function renderG(keep){
+ $$('#types button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===cur));
+ const t=T[cur],items=t[1].map(([fn,k,tx,how])=>({fn,k,tx:fill(tx),how:fill(how)}));
+ const fr=items.map(x=>{const m=x.how.match(/"([^"]+)"\s*\/\s*"([^"]+)"/);return{k:x.k,tx:x.tx,poll:m?[m[1],m[2]]:null,stk:x.k==='wine'?'Responder: '+val('pal').toUpperCase():null}});
+ pG.set(fr,keep?pG.i:0);
+ $('#seq').innerHTML=items.map((x,i)=>`<button type="button" class="li" data-i="${i}"><span class="k">${i+1}</span><span><span class="fn">${x.fn}</span><p>${esc(x.tx)}</p><small>${esc(x.how)}</small></span></button>`).join('');
+ pG.onchange(pG.i);
+ lastText=`${t[0].toUpperCase()}\n\n`+items.map((x,i)=>`STORY ${i+1} (${x.fn})\n${x.tx}\nComo gravar: ${x.how}\n`).join('\n');
+}
+$('#seq').addEventListener('click',e=>{const b=e.target.closest('.li');if(b)pG.go(+b.dataset.i)});
+renderG();
+$('#copyall').addEventListener('click',async()=>{if(await copy(lastText)){const c=$('#copied');c.hidden=false;setTimeout(()=>c.hidden=true,1600)}});
+
+/* ===== CTAs ===== */
+const ctas=[['Palavra-chave','Me manda {pal} que eu te conto no privado.'],['Presente','Quer o passo a passo? Me manda {pal} que é seu.'],['Pertencimento','Se você é dessas, me manda {pal}. Quero te conhecer.'],['Poucas vagas','São poucas vagas. Quem mandar {pal} primeiro, recebe primeiro.'],['Microcompromisso','Se isso também é você, me manda um coraçãozinho aqui.'],['Curiosidade','Amanhã eu conto o resto. Ativa o lembrete pra não perder.'],['Qualificação','Tá pronta pra decidir? Me manda {pal}. Ainda pensando? Salva esse story.'],['Conversa','Me conta na caixinha o que mais te trava. Respondo uma por uma.'],['Sem pressa','Sem pressa. Quando fizer sentido, me manda {pal}.'],['Agenda seletiva','Mulheres, eu tô fechando a minha agenda pra quem realmente trata a autoestima como uma forma de se reconectar consigo mesma. Se essa é você, me manda {pal}.']];
+function renderC(){$('#ctab').innerHTML=ctas.map(([a,b])=>`<button type="button" class="mag"><small>${a}</small><span>${esc(fill(b))}</span></button>`).join('');bindMag()}
+$('#ctab').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;const s=b.querySelector('small'),o=s.textContent;if(await copy(b.querySelector('span').textContent)){s.textContent='Copiado';setTimeout(()=>s.textContent=o,1400)}});
+
+/* ===== blackout ===== */
+const truths=['que eu tô criando algo há meses em silêncio','que eu cobrei barato por anos','que eu quase desisti de tudo','que eu travava pra aparecer','que eu vou mudar o rumo do meu trabalho'];
+const bt=$('#b-truth'),bp=$('#b-prod');bt.value=store.bt||truths[0];if(store.bp)bp.value=store.bp;
+$('#truths').innerHTML=truths.map((t,i)=>`<button type="button" data-i="${i}">${esc(t)}</button>`).join('');
+$('#truths').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;bt.value=truths[b.dataset.i];store.bt=bt.value;save();renderB(true)});
+bt.addEventListener('input',()=>{store.bt=bt.value;save();renderB(true)});
+bp.addEventListener('input',()=>{store.bp=bp.value;save();renderB(true)});
+let day=0;const pB=player($('#pl-bo'),4200);
+function D(){const V=bt.value.trim()||truths[0],P=bp.value.trim()||'meu clube',W=val('pal').toUpperCase();return[
+ ['3 dias antes','qualquer horário','Começa a plantar','Conta que vem coisa nova, sem dizer o que é. Bastidor sem mostrar o produto. Ela começa a ficar curiosa sem perceber.',[['lit','Gente, eu tô trabalhando numa coisa diferente.'],['dark','Faz dias que eu durmo e acordo pensando nisso.'],['lit','Ainda não posso contar. Mas vocês vão ser as primeiras a saber.']]],
+ ['2 dias antes','qualquer horário','Mostra o bastidor','Mostra a mesa, o caderno, o computador, sem revelar nada. E pergunta se ela quer ver um pedacinho. Quem vota já tá dentro.',[['lit','Eu tô produzindo uma coisa que eu nunca fiz antes.'],['dark','Olha a minha mesa hoje.','bastidor, sem mostrar o que é'],['dark','Vocês querem que eu mostre um pedacinho?','',['Quero muito','Me conta logo']]]],
+ ['Véspera','manhã e tarde','Pede apoio','Avisa que amanhã muda tudo e que você precisa delas. Quem se sente parte da história volta pra ver o final.',[['lit','Amanhã muda tudo por aqui.'],['lit','E eu vou precisar muito do apoio de vocês.'],['wine','Fica de olho hoje à noite.','','',' ']]],
+ ['Blackout','noite, 20h','Apaga tudo','Arquiva os stories do dia. Foto de perfil preta, bio só com “amanhã, 9h”, capas dos destaques pretas. Posta só telas pretas com letrinha branca e uma contagem regressiva.',[['black','Eu precisei apagar tudo.'],['black','Amanhã eu te explico.'],['black','Até amanhã.','contagem regressiva: amanhã, 9h']]],
+ ['Revelação','manhã seguinte, 9h','Volta com o link','Volta com a foto, a bio e os destaques. Aparece arrumada, com luz bonita, e já coloca o link do funil no mesmo dia. Repete o link ao meio-dia e às 18h.',[['lit','Ontem eu apaguei tudo, e muita gente veio me perguntar o que aconteceu.'],['lit',`Lembra que eu disse que tava trabalhando numa coisa diferente? A verdade é ${V}.`],['cream',`Hoje eu te apresento o ${P}.`],['wine','O link tá aqui. Toca e vem comigo.','','','Link do funil']]]
+]}
+$('#days').innerHTML=['3 dias antes','2 dias antes','Véspera','Blackout','Revelação'].map((t,i)=>`<button type="button" data-d="${i}">${t}</button>`).join('');
+$('#days').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;day=+b.dataset.d;setLight(day!==3,true);renderB()});
+function renderB(keep){
+ const d=D()[day];
+ $$('#days button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.d===day));
+ $$('#truths button').forEach(b=>b.setAttribute('aria-pressed',truths[b.dataset.i]===bt.value));
+ $('#daytip').innerHTML=`<small>${esc(d[0])} · ${esc(d[1])}</small><strong>${esc(d[2])}</strong>${esc(d[3])}`;
+ const W=val('pal').toUpperCase();
+ pB.set(d[4].map(([k,tx,sm,poll,stk])=>({k,tx,sm:sm||null,poll:poll||null,stk:stk===' '?null:(stk||(k==='wine'?'Responder: '+W:null))})),keep?pB.i:0);
+}
+const sw=$('#sw');
+function setLight(on,quiet){sw.setAttribute('aria-checked',on);$('#blackout').className='band '+(on?'on':'off');$('#swtxt').textContent=on?'Apaga a luz na noite do blackout':'Luz apagada. Acende quando amanhecer';if(!quiet){day=on?4:3;renderB()}}
+sw.addEventListener('click',()=>setLight(sw.getAttribute('aria-checked')!=='true'));
+renderB();
+
+/* ===== apostila ===== */
+const ck=(id,list)=>`<ul class="check">${list.map((t,i)=>`<li><label><input type="checkbox" data-k="${id+i}" ${store[id+i]?'checked':''}><span>${t}</span></label></li>`).join('')}</ul>`;
+const chapA=[
+ ['Pele à mostra, pele coberta',`<p>Pesquisadores americanos (Gray e colegas, 2011) mostraram fotos das mesmas pessoas, ora com mais pele aparecendo, ora com menos. Quando aparecia mais pele, quem olhava via aquela pessoa como mais sensível, mais calorosa, mais capaz de sentir. Quando aparecia menos, via como mais racional, mais capaz de planejar e decidir.</p><p>Traduzindo pro seu story: <b>pele à mostra traz proximidade</b>. <b>Pele coberta traz seriedade.</b> Os dois servem, e você escolhe conforme o momento. Arrasta e vê:</p><div class="skin glow"><svg viewBox="0 0 200 200" aria-hidden="true"><defs><clipPath id="bodyc"><path d="M88 92h24v44H88z M24 200C24 152 58 128 100 128s76 24 76 72z"/></clipPath><radialGradient id="skg" cx=".4" cy=".35"><stop offset="0" stop-color="#f1d2c4"/><stop offset="1" stop-color="#b9806c"/></radialGradient></defs><circle cx="100" cy="64" r="36" fill="url(#skg)"/><path d="M62 52c4-30 72-34 78 2-10-10-24-14-40-12s-30 4-38 10z" fill="#2a1714"/><path d="M88 92h24v44H88z M24 200C24 152 58 128 100 128s76 24 76 72z" fill="url(#skg)"/><g clip-path="url(#bodyc)"><path id="cov" d="M0 140 Q100 160 200 140 V200 H0Z" fill="#1d1717"/><path id="covl" d="M0 140 Q100 160 200 140" fill="none" stroke="#d9b46a" stroke-width="1.5"/></g></svg><input type="range" id="sk" min="0" max="100" value="50" aria-label="Quanto de pele aparece"><div class="rl"><span>mais coberta</span><span>mais pele</span></div><div class="mt"><span>Proximidade</span><i><b id="mp" style="background:linear-gradient(90deg,#f2b8c2,#f6dfa8)"></b></i><em id="mpv"></em></div><div class="mt"><span>Seriedade</span><i><b id="ms" style="background:linear-gradient(90deg,#8a7a70,#e8e0da)"></b></i><em id="msv"></em></div><p id="skt"></p></div><p class="quote">Você escolhe se quer ela perto ou se quer ela atenta. E pode ter as duas na mesma semana.</p>`],
+ ['Um piscar de olhos',`<p>Willis e Todorov mostraram que em um décimo de segundo olhando um rosto a gente já decide se confia, se acha competente, se gosta. Story é exatamente isso, um piscar.</p><p>Então o primeiro quadro precisa te mostrar inteira: luz no rosto, cabelo no lugar, um batom que te deixa firme.</p>`],
+ ['Maquiagem e confiança',`<p>Num estudo de 2011, rostos de mulheres maquiadas foram vistos como mais competentes, mais simpáticos e mais confiáveis quando apareciam rapidinho na tela.</p><p>Pele uniforme, sobrancelha feita, batom firme. E se você repete a mesma cor todo dia, ela vira assinatura. A minha é vinho.</p>`],
+ ['Seu cantinho também fala',`<p>O fundo do story conta coisa sobre você antes de você abrir a boca. Bagunça passa pressa. Cantinho arrumado passa controle. Luz bonita passa presença.</p><div class="scene"><div><strong>Luz</strong>Janela de frente ou de lado, nunca atrás de você.</div><div><strong>Fundo</strong>No máximo três coisas: uma planta, um livro, algo na cor da marca.</div><div><strong>Câmera</strong>Na altura do olho, lente limpa, celular apoiado.</div></div>${ck('cen',['Limpei a lente do celular','Escolhi meu cantinho fixo de gravar','Tirei do quadro o que não combina comigo','Testei a luz no horário que mais gravo'])}`]
+];
+const chapB=[
+ ['Na hora de ofertar',`<p>É na oferta que a insegurança aparece. A voz afina, o olho foge e a frase termina em “se você quiser, né?”. Arrumada, fica mais fácil sustentar o olhar e terminar a frase com firmeza. Antes de gravar a oferta:</p>${ck('of',['Me olhei no espelho e ajustei um detalhe: cabelo, batom, a luz','Fiquei dois minutos de ombro aberto e queixo reto','Falei a oferta em voz alta uma vez antes de gravar'])}<p class="quote">Arrumada, você oferta sem pedir desculpa.</p>`],
+ ['O elogio que vai chegar',`<p>Daqui a pouco é isso que vai aparecer no seu direct:</p><div class="dms" id="dms">${['Nossa, como você consegue ficar tanto tempo arrumada?','Essa hora do dia e você já tá maquiada?','Essa hora e você já tá assim, linda?','Eu mal tirei a remela dos olhos e você já tá pronta 😅'].map(t=>`<div class="dm"><i></i><span>${t}</span></div>`).join('')}</div><p>Quando chegar, responde com história: “eu me arrumo antes de pegar o celular, decido melhor assim”. Pronto, virou story. Usa a sequência Bastidor do gerador.</p>`],
+ ['Ritual de 15 minutos',`<div class="ritual glow"><div class="ring"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="5"/><circle id="rc" cx="60" cy="60" r="52" fill="none" stroke="url(#gg)" stroke-width="5" stroke-linecap="round" stroke-dasharray="326.7" stroke-dashoffset="0"/></svg><div class="t"><b id="rt">15:00</b><span id="rs">Antes de pegar o celular</span></div></div><div class="row" style="justify-content:center"><button class="btn gold sm" type="button" id="rgo">Começar</button><button class="btn sm" type="button" id="rskip">Próximo passo</button><button class="btn sm" type="button" id="rreset">Recomeçar</button></div><ul class="rsteps" id="rl"></ul></div>`]
+];
+$('#bolist').innerHTML=ck('bo',['Arquivei os stories antigos do dia','Troquei a foto de perfil por uma tela preta','Deixei a bio só com “amanhã, 9h”','Troquei as capas dos destaques por capas pretas','Postei as telas pretas com contagem regressiva','Deixei o link do funil pronto pra manhã seguinte']);
+const chap=(arr,o)=>arr.map(([t,b],i)=>`<article class="chap"><div class="n">capítulo ${i+1+o}</div><h3>${t}</h3>${b}</article>`).join('');
+$('#chapA').innerHTML=chap(chapA,0);$('#chapB').innerHTML=chap(chapB,4);
+// DMs
+const dms=$$('#dms .dm');let dmT=0;
+function playDms(){dms.forEach(d=>d.classList.remove('show'));dms.forEach((d,i)=>setTimeout(()=>d.classList.add('show'),300+i*900))}
+if(RM)dms.forEach(d=>d.classList.add('show'));else new IntersectionObserver(es=>{if(es[0].isIntersecting){playDms();clearInterval(dmT);dmT=setInterval(playDms,9000)}else clearInterval(dmT)},{threshold:.4}).observe($('#dms'));
+// ritual
+const RS=[['Rosto lavado, hidratante e protetor',2],['Base leve ou corretivo só onde precisa',3],['Sobrancelha e máscara de cílios',2],['Batom da sua cor de assinatura',1],['Cabelo alinhado',3],['Cantinho de gravar arrumado',2],['Perfume e uma respiração funda no espelho',2]];
+const RT=RS.reduce((a,s)=>a+s[1]*60,0);let ri=0,rleft=RS[0][1]*60,rrun=0,rt=0;
+const mm=s=>`${String(Math.floor(s/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`;
+function rdraw(){
+ const done=RS.slice(0,ri).reduce((a,s)=>a+s[1]*60,0)+(RS[ri]?RS[ri][1]*60-rleft:0);
+ $('#rc').style.strokeDashoffset=326.7*(done/RT);
+ $('#rt').textContent=ri>=RS.length?'pronta':mm(rleft);
+ $('#rs').textContent=ri>=RS.length?'Agora pega o celular e grava':RS[ri][0];
+ $('#rl').innerHTML=RS.map(([t,m],i)=>`<li class="${i<ri?'done':i===ri?'now':''}"><span>${t}</span><span>${m} min</span></li>`).join('');
+ $('#rgo').textContent=rrun?'Pausar':ri>=RS.length?'Fazer de novo':'Começar';
+}
+function rnext(){ri++;if(ri<RS.length)rleft=RS[ri][1]*60;else{rrun=0;clearInterval(rt)}rdraw()}
+$('#rgo').addEventListener('click',()=>{if(ri>=RS.length){ri=0;rleft=RS[0][1]*60}rrun=!rrun;clearInterval(rt);if(rrun)rt=setInterval(()=>{rleft--;if(rleft<=0)rnext();else rdraw()},1000);rdraw()});
+$('#rskip').addEventListener('click',()=>{if(ri<RS.length)rnext()});
+$('#rreset').addEventListener('click',()=>{rrun=0;clearInterval(rt);ri=0;rleft=RS[0][1]*60;rdraw()});
+rdraw();
+
+/* ===== plano ===== */
+const W7=[['Arruma o palco',['Fiz o ritual de 15 minutos','Montei meu cantinho de gravar','Postei um bastidor arrumada, sem vender nada']],['Conta uma cena',['Escolhi uma lembrança com hora e lugar','Gravei a sequência Bastidor do gerador','Respondi todo mundo que reagiu']],['Abre o espelho',['Postei uma enquete “você também?”','Abri caixinha sobre o que mais trava','Salvei as respostas, elas viram roteiro']],['Primeira oferta leve',['Escolhi o tipo de venda no gerador','Gravei os seis stories em sequência','Usei uma CTA do banco']],['Mostra quem já foi',['Pedi autorização pra dois prints de cliente','Postei com uma historinha de cada uma','Fechei com convite pra entrar']],['Noite do Blackout',['Plantei a novidade nos 3 dias antes','Deixei perfil, bio e destaques pretos','Postei as telas pretas às 20h']],['O dia do brilho',['Fiz o ritual e gravei a revelação às 9h','Coloquei o link do funil no mesmo story','Repeti o link ao meio-dia e às 18h']]];
+$('#week').innerHTML=W7.map(([t,l],i)=>`<div class="wd glow"><div class="d">dia ${i+1}</div><h4>${t}</h4>${ck('w'+i+'_',l)}</div>`).join('');
+const total=W7.length*3;
+function prog(){let d=0;W7.forEach((w,i)=>w[1].forEach((x,j)=>{if(store['w'+i+'_'+j])d++}));$('#pc').style.strokeDashoffset=326.7*(1-d/total);$('#pn').textContent=d;$('#pt').textContent=d===total?'semana feita. Brindaremos!':`de ${total} passos`}
+prog();
+document.addEventListener('change',e=>{const k=e.target.dataset&&e.target.dataset.k;if(!k)return;store[k]=e.target.checked;save();prog()});
+
+/* ===== magnético e inclinação ===== */
+function bindMag(){if(RM||!matchMedia('(hover:hover)').matches)return;$$('.mag').forEach(b=>{if(b._m)return;b._m=1;b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.22}px,${(e.clientY-r.top-r.height/2)*.3}px)`});b.addEventListener('pointerleave',()=>b.style.transform='')})}
+renderC();bindMag();
+if(!RM&&matchMedia('(hover:hover)').matches)$$('.tilt').forEach(c=>{c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;c.style.setProperty('--ry',(x-.5)*8+'deg');c.style.setProperty('--rx',(.5-y)*8+'deg');c.style.setProperty('--mx',x*100+'%');c.style.setProperty('--my',y*100+'%')});c.addEventListener('pointerleave',()=>{c.style.setProperty('--rx','0deg');c.style.setProperty('--ry','0deg');c.style.setProperty('--mx','-300px')})});
+
+/* ===== refs ===== */
+const refs=[['Green, M. C. e Brock, T. C. (2000). The role of transportation in the persuasiveness of public narratives. Journal of Personality and Social Psychology.','https://doi.org/10.1037/0022-3514.79.5.701'],['Stephens, G. J., Silbert, L. J. e Hasson, U. (2010). Speaker-listener neural coupling underlies successful communication. PNAS.','https://doi.org/10.1073/pnas.1008662107'],['Zak, P. J. (2015). Why inspiring stories make us react: the neuroscience of narrative. Cerebrum.','https://pmc.ncbi.nlm.nih.gov/articles/PMC4445577'],['Baumeister, R. F. e Leary, M. R. (1995). The need to belong. Psychological Bulletin.','https://doi.org/10.1037/0033-2909.117.3.497'],['Wiklund, J. e colegas (2017). ADHD, impulsivity and entrepreneurship. Journal of Business Venturing.','https://econpapers.repec.org/RePEc:eee:jbvent:v:32:y:2017:i:6:p:627-656'],['Logan, J. (2009). Dyslexic entrepreneurs: the incidence, their coping strategies and their business skills. Dyslexia.','https://doi.org/10.1002/dys.388'],['Aronson, E., Willerman, B. e Floyd, J. (1966). The effect of a pratfall on increasing interpersonal attractiveness. Psychonomic Science.','https://doi.org/10.3758/BF03342263'],['Loewenstein, G. (1994). The psychology of curiosity. Psychological Bulletin.','https://doi.org/10.1037/0033-2909.116.1.75'],['Gray, K., Knobe, J., Sheskin, M., Bloom, P. e Barrett, L. F. (2011). More than a body: mind perception and the nature of objectification. Journal of Personality and Social Psychology.','https://doi.org/10.1037/a0025883'],['Willis, J. e Todorov, A. (2006). First impressions: making up your mind after a 100-ms exposure to a face. Psychological Science.','https://doi.org/10.1111/j.1467-9280.2006.01750.x'],['Etcoff, N. L. e colegas (2011). Cosmetics as a feature of the extended human phenotype. PLoS ONE.','https://doi.org/10.1371/journal.pone.0025656'],['Cialdini, R. B. (1984). Influence: the psychology of persuasion.',''],['Rival IQ. Instagram Stories Benchmark Report (2024).','https://www.rivaliq.com/blog/instagram-stories-engagement/'],['Socialinsider. Instagram Stories Benchmarks (2025).','https://www.socialinsider.io/blog/instagram-stories-benchmarks/'],['Dash Social. Instagram Stories Benchmarks (2026).','https://www.dashsocial.com/blog/every-instagram-stories-performance-benchmark-you-need-to-know'],['Agência Gram. Funil de vendas pelo DM.','https://agenciagram.com.br/blog/dm-instagram-funil-vendas']];
+$('#refs').innerHTML=refs.map(([t,u])=>`<p>${esc(t)}${u?` <a href="${u}">link</a>`:''}</p>`).join('');
+
+/* ===== termômetro ===== */
+const tt=$('#tt');
+const CK=[
+ ['cena',20,/\b\d{1,2}\s?h\b|ontem|hoje|semana|final de semana|domingo|segunda|terça|quarta|quinta|sexta|sábado|manhã|noite|madrugada|almoço|café|carro|cozinha|espelho|banho|volante|celular|piscina|mercado/i,'Tem uma cena (hora, lugar ou gesto)','Coloca uma cena: “sábado, no carro”, “às 23h, na cozinha”.'],
+ ['voce',15,/\bvocê\b|\bvc\b|\bte\b|\bseu\b|\bsua\b/i,'Fala direto com ela','Fala com ela: “você”, “te vi”, “sua”.'],
+ ['sente',15,/escond|tirando|evit|desmarc|fing|virou o rosto|inventou|torcendo|vergonha|medo|trav|cansad|apag|quase|desist|chor|insegur|culpa|ansied|torcendo|fingi|desculpa/i,'Mostra o que ela sente ou esconde','Mostra o disfarce ou o sentimento: escondeu, travou, apagou, ficou com vergonha.'],
+ ['pergunta',15,/\?|quantas vezes|você também|já aconteceu|já imaginou/i,'Faz ela se perguntar','Abre com o desejo e pergunta: “já imaginou…? quantas vezes você…?”'],
+ ['cta',15,/me manda|me responde|responde|toca|caixinha|link|chama|comenta|palavra/i,'Tem um convite pra responder','Termina com um convite leve: “me manda EU QUERO”.']
+];
+const AD=/promo|desconto|\b\d+\s?%|\boff\b|agenda aberta|vagas abertas|aproveit|imperdível|garant|últimas vagas|só hoje|corre/i;
+let tvNow=0,tvTarget=0;
+function termo(){
+ const v=tt.value,ok={};let sc=0;
+ CK.forEach(([k,w,re])=>{ok[k]=re.test(v);if(ok[k])sc+=w});
+ const ad=AD.test(v);if(!ad&&v.trim().length>25)sc+=20;
+ const long=v.length>280;if(long)sc-=10;
+ tvTarget=Math.max(0,Math.min(100,sc));
+ $('#tchk').innerHTML=CK.map(([k,w,re,on,tip])=>`<li class="${ok[k]?'on':''}"><i>${ok[k]?'✓':''}</i><span>${ok[k]?on:tip}</span></li>`).join('')+`<li class="${ad?'bad':'on'}"><i>${ad?'!':'✓'}</i><span>${ad?'Tem cara de anúncio. Tira “promoção”, “desconto”, “agenda aberta” e conta a cena dela.':'Sem cara de anúncio'}</span></li>`+(long?`<li class="bad"><i>!</i><span>Tá longo pra um story só. Quebra em dois.</span></li>`:'');
+}
+function tgauge(){tvNow+=(tvTarget-tvNow)*.12;if(Math.abs(tvTarget-tvNow)<.3)tvNow=tvTarget;const g=$('#gauge');g.style.setProperty('--v',tvNow.toFixed(1));$('#tv').textContent=Math.round(tvNow);const r=Math.round(tvNow);$('#tl').textContent=r<35?'ela passa direto':r<65?'ela para, mas não responde':r<85?'ela se vê':'magnético'}
+tt.addEventListener('input',termo);
+const exs=M.map(m=>m[2]+(m[2].includes('?')?'':' Já aconteceu com você?')+' Me manda '+val('pal').toUpperCase()+' que eu te conto como resolver.');
+let exi=0;$('#tex').addEventListener('click',()=>{tt.value=exs[exi++%exs.length];termo()});
+const bld=$('#bld');
+const joinB=()=>{tt.value=`Já imaginou ${$('#b0').value.trim()}? ${$('#b1').value.trim()}, ${$('#b2').value.trim()}… tudo porque ${$('#b3').value.trim()}. Já aconteceu com você? Me manda ${val('pal').toUpperCase()} que eu te mostro como resolver.`;termo()};
+$('#tbl').addEventListener('click',()=>{bld.hidden=!bld.hidden;if(!bld.hidden)joinB()});
+['b0','b1','b2','b3'].forEach(i=>$('#'+i).addEventListener('input',joinB));
+$('#tcp').addEventListener('click',async e=>{if(await copy(tt.value)){e.target.textContent='Copiado';setTimeout(()=>e.target.textContent='Copiar',1400)}});
+termo();
+
+/* ===== pele ===== */
+const sk=$('#sk');
+function skin(){const v=+sk.value,y=96+v*.98;$('#cov').setAttribute('d',`M0 ${y} Q100 ${y+18} 200 ${y} V200 H0Z`);$('#covl').setAttribute('d',`M0 ${y} Q100 ${y+18} 200 ${y}`);
+ const px=Math.round(20+v*.78),sx=Math.round(98-v*.78);$('#mp').style.width=px+'%';$('#ms').style.width=sx+'%';$('#mpv').textContent=px;$('#msv').textContent=sx;
+ $('#skt').textContent=v<35?'Mais coberta. Passa seriedade, método, autoridade. Boa pra oferta de alto valor, aula, apresentação do seu método e conversa sobre dinheiro.':v<65?'No meio. Próxima e respeitada ao mesmo tempo. Boa pro dia a dia, conteúdo de valor e bastidor de trabalho.':'Mais pele à mostra. Chama pra perto, passa calor, intimidade, emoção. Boa pra bastidor, conexão, storytelling pessoal e conteúdo de magnetismo.'}
+sk.addEventListener('input',skin);skin();
+
+/* ===== conta real ===== */
+let tk=+(store.tk||0);
+const cv=$('#cv'),cvr=$('#cvr');
+const fmt=n=>Math.round(n).toLocaleString('pt-BR');
+const rng=(a,b)=>{const x=Math.round(a),y=Math.round(b);return x===y?fmt(x):`${fmt(x)} a ${fmt(y)}`};
+function conta(){
+ const V=Math.max(0,+cv.value||0);
+ $$('#ctk button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.t===tk));
+ const close=tk?[.05,.15]:[.15,.30];
+ const st=[
+  ['Viram o primeiro story',[V,V],'É o número que aparece pra você.'],
+  ['Chegaram até o último',[V*.6,V*.75],'A maior saída acontece no primeiro story: 23,8% em 2025 (Socialinsider). Manter 70% até o fim já é ótimo (Dash Social).'],
+  ['Tocaram na enquete',[V*.05,V*.15],'Votar é fácil, por isso esse número é maior. <em>Referência de prática em perfis pessoais.</em>'],
+  ['Te chamaram no direct',[V*.01,V*.03],'Em marcas, a média é de 0,48 resposta a cada 1.000 visualizações (Rival IQ). Perfil pessoal com CTA clara costuma ficar entre 1% e 3%. <em>Estimativa.</em>'],
+  ['Compraram',[V*.01*close[0],V*.03*close[1]],tk?'Em ticket alto, de 5% a 15% de quem conversa costuma fechar. <em>Referência de mercado.</em>':'Em ticket baixo e médio, de 15% a 30% de quem conversa costuma fechar. <em>Referência de mercado.</em>']
+ ];
+ const w=x=>V?Math.max(1.5,Math.sqrt(x/V)*100):0;
+ $('#fun').innerHTML=st.map(([t,[a,b],d])=>`<div class="fr glow"><div class="top"><strong>${t}</strong><span class="n">${rng(a,b)}</span></div><div class="bar2"><b style="width:${w(b)}%"></b><i style="width:${w(a)}%"></i></div><p>${d}</p></div>`).join('');
+ const c1=st[3][1],c2=st[4][1];
+ $('#cbig').innerHTML=`Com ${fmt(V)} visualizações, o realista é <em>${rng(c1[0],c1[1])} conversas</em> e <em>${rng(c2[0],c2[1])} ${Math.round(c2[1])>1?'vendas':'venda'}</em>. E isso é uma sequência boa.`;
+}
+cv.addEventListener('input',()=>{cvr.value=Math.min(5000,+cv.value||50);conta()});
+cvr.addEventListener('input',()=>{cv.value=cvr.value;conta()});
+$('#ctk').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;tk=+b.dataset.t;store.tk=tk;save();conta();mine()});
+function mine(){
+ const v=+$('#mv').value||0,r=+$('#mr').value||0,s=+$('#ms2').value||0;
+ const rr=v?r/v*100:0,cr=r?s/r*100:0,lo=tk?5:15,hi=tk?15:30;
+ const L1=rr<.5?0:rr<1?1:2,L2=!r?0:cr<lo?0:cr<=hi?1:2;
+ const t1=['Ela tá assistindo e não tá se vendo. Revisa o gancho e deixa a CTA mais clara. Passa o texto no Termômetro.','Tá no caminho. Deixa o convite mais leve e com uma palavra só.','Isso é sequência boa. Sua história tá fazendo ela se ver.'];
+ const t2=['Elas chamam e não fecham. Olha a conversa do direct: você tá respondendo rápido, contando história e fazendo a oferta com firmeza?','Dentro do que se espera. Agora é trazer mais gente pro direct.','Acima da média. Sua conversa no direct tá redondinha.'];
+ $('#verd').innerHTML=`<div class="lv${L1} glow"><small>Das visualizações, chamaram você</small><b>${rr.toLocaleString('pt-BR',{maximumFractionDigits:1})}%</b><p>${t1[L1]}</p></div><div class="lv${L2} glow"><small>De quem chamou, comprou</small><b>${cr.toLocaleString('pt-BR',{maximumFractionDigits:0})}%</b><p>${r?t2[L2]:'Coloca quantas pessoas te chamaram.'}</p></div>`;
+}
+['mv','mr','ms2'].forEach(i=>$('#'+i).addEventListener('input',mine));
+conta();mine();
+
+/* ===== próximo passo ===== */
+function pista(){
+ const a=$('#q1').value.trim(),b=$('#q2').value.trim(),c=$('#q3').value.trim();
+ ['q1','q2','q3'].forEach(k=>store[k]=$('#'+k).value);save();
+ $('#pres').textContent=!(a||b||c)?'Sua pista aparece aqui conforme você responde.':`Sua pista: um produto que ensina ${b||a||'o que você domina'}${c?` pra ${c}`:''}${a&&b?`, começando por ${a}`:''}. Isso já pode ser a sua galinha dos ovos de ouro.`;
+ const msg=`Oi, Maria Clara! Vim do Stories Magnéticos e quero descobrir meu produto magnético.${a||b?` Minha pista: ${b||a}${c?' pra '+c:''}.`:''}`;
+ $('#pgo').href='https://wa.me/5534974004799?text='+encodeURIComponent(msg);
+}
+['q1','q2','q3'].forEach(k=>{const el=$('#'+k);if(store[k])el.value=store[k];el.addEventListener('input',pista)});
+pista();
+
+/* ===== boas-vindas ===== */
+const WEL=$('#welcome'),wc=$('#wcv'),wx=wc.getContext('2d');let wOn=!WEL.hidden;
+const blobs=[['122,26,44',.16],['242,184,194',.30],['217,180,106',.28],['122,26,44',.10],['246,223,168',.32],['242,184,194',.22]].map(([c,a],i)=>({c,a,x:Math.random(),y:Math.random(),r:.22+Math.random()*.2,p:i*1.7,vx:0,vy:0}));
+const wdots=Array.from({length:40},()=>({x:Math.random(),y:Math.random(),r:Math.random()*1.4+.4,p:Math.random()*6}));
+function wdraw(t){
+ if(!wOn)return;const W=innerWidth,H=innerHeight;if(wc.width!==W*DPR){wc.width=W*DPR;wc.height=H*DPR;wx.setTransform(DPR,0,0,DPR,0,0)}
+ wx.clearRect(0,0,W,H);const T=t*.0003;
+ for(const b of blobs){
+  let tx=b.x+Math.sin(T*1.3+b.p)*.06,ty=b.y+Math.cos(T+b.p)*.06;
+  const px=ptr.x/W,py=ptr.y/H;if(ptr.x>-1000){const dx=px-tx,dy=py-ty,d=Math.hypot(dx,dy);if(d<.35){tx+=dx*.25*(1-d/.35);ty+=dy*.25*(1-d/.35)}}
+  b.vx+=(tx-b.vx)*.04;b.vy+=(ty-b.vy)*.04;
+  const R=Math.max(W,H)*b.r,g=wx.createRadialGradient(b.vx*W,b.vy*H,0,b.vx*W,b.vy*H,R);g.addColorStop(0,`rgba(${b.c},${b.a})`);g.addColorStop(1,`rgba(${b.c},0)`);wx.fillStyle=g;wx.fillRect(0,0,W,H);
+ }
+ for(const d of wdots){const a=.25+.3*Math.sin(t*.0015+d.p);wx.fillStyle=`rgba(169,124,52,${Math.max(.05,a)})`;wx.beginPath();wx.arc(d.x*W+Math.sin(T*3+d.p)*10,((d.y-T*.08)%1+1)%1*H,d.r,0,6.283);wx.fill()}
+}
+const wgo=$('#wgo');
+if(!RM&&matchMedia('(hover:hover)').matches){wgo.addEventListener('pointermove',e=>{const r=wgo.getBoundingClientRect();wgo.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.25}px,${(e.clientY-r.top-r.height/2)*.35}px)`});wgo.addEventListener('pointerleave',()=>wgo.style.transform='')}
+function enter(e){
+ store.welcomed=1;save();
+ const close=()=>{WEL.hidden=true;wOn=false;document.documentElement.style.overflow='';const t=$('#trilha');t&&t.scrollIntoView()};
+ if(RM){close();return}
+ const r=wgo.getBoundingClientRect(),w=document.createElement('div');w.className='wipe';w.style.setProperty('--wx',(e.clientX||r.left+r.width/2)+'px');w.style.setProperty('--wy',(e.clientY||r.top+r.height/2)+'px');document.body.appendChild(w);
+ requestAnimationFrame(()=>requestAnimationFrame(()=>w.classList.add('go')));
+ setTimeout(()=>{close();w.style.opacity=0;setTimeout(()=>w.remove(),550)},850);
+}
+wgo.addEventListener('click',enter);
+$('#reopen').addEventListener('click',()=>{WEL.hidden=false;wOn=true;WEL.scrollTop=0;document.documentElement.style.overflow='hidden'});
+
+/* ===== trilha ===== */
+const STEPS=[['ciencia','Por que prende','entender o cérebro dela'],['espelho','Ela se vê','o gancho certo'],['termo','Termômetro','testar o seu texto'],['gerador','Sua sequência','montar os 6 stories'],['ctas','Seu convite','escolher a CTA'],['conta','Seus números','saber o que esperar'],['apostila','Sua imagem','pele, luz e ritual'],['blackout','Blackout','o funil invisível'],['plano','7 dias','executar'],['proximo','Próximo passo','seu produto magnético']];
+const isDone=i=>!!store['st_'+STEPS[i][0]];
+function trail(){
+ const n=STEPS.filter((_,i)=>isDone(i)).length,next=STEPS.findIndex((_,i)=>!isDone(i));
+ $('#tbar').style.width=n/STEPS.length*100+'%';
+ $('#ttxt').textContent=n===STEPS.length?'Trilha completa. Brindaremos!':n?`${n} de ${STEPS.length} etapas concluídas`:'Nenhuma etapa concluída ainda';
+ const g=$('#tgo');if(next<0){g.textContent='Rever a trilha';g.href='#ciencia'}else{g.textContent=n?`Continuar: etapa ${next+1}`:'Começar';g.href='#'+STEPS[next][0]}
+ $('#tmap').innerHTML=STEPS.map(([id,t,d],i)=>`<a href="#${id}" class="${isDone(i)?'done':i===next?'cur':''}"><b>${isDone(i)?'✓':i+1}</b><span>${t}<small>${isDone(i)?'concluída':d}</small></span></a>`).join('');
+ $('#navs').innerHTML=STEPS.map(([id,t],i)=>`<a class="st${isDone(i)?' done':''}" href="#${id}" data-s="${id}"><i>${isDone(i)?'✓':i+1}</i>${t}</a>`).join('');
+ STEPS.forEach(([id],i)=>{const b=document.querySelector(`#${id} .send button`);if(b)b.textContent=isDone(i)?'Concluída ✓ · ir pra próxima':(i<STEPS.length-1?'Concluí, próxima etapa':'Concluí a trilha')});
+ markNav();
+}
+STEPS.forEach(([id,t],i)=>{
+ const sec=$('#'+id),wraps=sec.querySelectorAll(':scope>.wrap'),first=wraps[0],last=wraps[wraps.length-1];
+ first.insertAdjacentHTML('afterbegin',`<div class="stag">Etapa ${i+1} de ${STEPS.length} · ${t}</div><br>`);
+ last.insertAdjacentHTML('beforeend',`<div class="send"><p class="muted">${i<STEPS.length-1?`Depois: etapa ${i+2}, ${STEPS[i+1][1]}`:'Última etapa da trilha'}</p><button class="btn gold sm" type="button" data-i="${i}"></button></div>`);
+});
+document.addEventListener('click',e=>{const b=e.target.closest('.send button');if(!b)return;const i=+b.dataset.i;store['st_'+STEPS[i][0]]=1;save();trail();const nx=STEPS[i+1];document.getElementById(nx?nx[0]:'trilha').scrollIntoView({behavior:RM?'auto':'smooth'})});
+let curSec='';
+function markNav(){$$('#navs a').forEach(a=>{a.classList.toggle('on',a.dataset.s===curSec);if(a.dataset.s===curSec)a.scrollIntoView({block:'nearest',inline:'center'})})}
+const so=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){curSec=e.target.id;markNav()}})},{rootMargin:'-45% 0px -50% 0px'});
+STEPS.forEach(([id])=>so.observe($('#'+id)));
+trail();
+
+/* ===== vida no corpo ===== */
+const glowAt=e=>{const g=e.target.closest&&e.target.closest('.glow');if(!g)return;const r=g.getBoundingClientRect();g.style.setProperty('--gx',e.clientX-r.left+'px');g.style.setProperty('--gy',e.clientY-r.top+'px')};
+document.addEventListener('pointermove',glowAt,{passive:true});
+document.addEventListener('pointerdown',e=>{glowAt(e);if(RM)return;const h=e.target.closest&&e.target.closest('.card,.pair,.wd,.chips button,.ctab button,.li,.btn');if(!h)return;const r=h.getBoundingClientRect(),d=Math.max(r.width,r.height)*2.2,s=document.createElement('span');s.className='ripple';s.style.cssText=`left:${e.clientX-r.left}px;top:${e.clientY-r.top}px;width:${d}px;height:${d}px`;if(getComputedStyle(h).position==='static')h.style.position='relative';if(getComputedStyle(h).overflow!=='hidden')h.style.overflow='hidden';h.appendChild(s);setTimeout(()=>s.remove(),720)},{passive:true});
+if(!matchMedia('(hover:hover)').matches&&!RM)$$('.tilt').forEach(c=>{c.addEventListener('pointerdown',e=>{const r=c.getBoundingClientRect();c.style.setProperty('--mx',e.clientX-r.left+'px');c.style.setProperty('--my',e.clientY-r.top+'px')})});
+const np=$('#np');addEventListener('scroll',()=>{const h=document.documentElement;np.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});
+
+/* ===== loop ===== */
+let last=performance.now();
+function loop(t){const dt=Math.min(100,t-last);last=t;if(!document.hidden){dust(t);orb(t);tickPlayers(dt);tgauge();wdraw(t)}requestAnimationFrame(loop)}
+if(RM){dust(0);orb(0);tvNow=tvTarget;tgauge()}else requestAnimationFrame(loop);
+}
+</script>
+
+</body>
+</html>

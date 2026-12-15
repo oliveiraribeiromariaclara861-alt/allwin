@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>O que te trava nos stories?</title>
+<meta name="description" content="Teste gratuito de 2 minutos: descubra qual ferida trava os seus stories e como ela pode virar a história que vende.">
+<meta property="og:title" content="O que te trava nos stories?">
+<meta property="og:description" content="Teste gratuito de 2 minutos: descubra qual ferida trava os seus stories e como ela pode virar a história que vende.">
+<meta property="og:image" content="https://oliveiraribeiromariaclara861-alt.github.io/allwin/stories-magneticos-og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://oliveiraribeiromariaclara861-alt.github.io/allwin/o-que-te-trava.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffffff">
+<style>html,body{margin:0}[hidden]{display:none!important}img{max-width:100%}</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Pinyon+Script&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+<style>
+:root{color-scheme:light;--bg:#fff;--ink:#141212;--soft:#5d5654;--dim:#8a817e;--line:rgba(20,18,18,.1);--glass:rgba(20,18,18,.03);--rose:#b4566a;--gold:#c9a15a;--gold2:#a8762f;--wine:#7a1a2c}
+*{box-sizing:border-box;min-width:0}
+html,body{background:var(--bg)}
+body{margin:0;color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip;min-height:100svh}
+#dust{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+main{position:relative;z-index:1;max-width:720px;margin:0 auto;padding:calc(env(safe-area-inset-top,0px) + clamp(28px,6vh,64px)) max(5vw,18px,env(safe-area-inset-right,0px)) 60px max(5vw,18px,env(safe-area-inset-left,0px))}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif;font-weight:700;line-height:1.06;margin:0 0 .45em}
+h1{font-size:clamp(40px,8vw,66px)}h2{font-size:clamp(30px,5.5vw,44px)}h3{font-size:22px}
+p{margin:0 0 1em}
+.sc{font-family:"Pinyon Script",cursive;font-weight:400;font-size:1.3em;line-height:.8;background:linear-gradient(100deg,#7a1a2c,#c9a15a 40%,#7a1a2c 60%,#b4566a);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 7s linear infinite;padding-right:.08em}
+@keyframes shine{to{background-position:-250% 0}}
+.lead{font-size:18px;color:#4a4241}
+.muted{color:var(--dim);font-size:14px}
+.kick{display:inline-block;font-size:13px;font-weight:600;color:var(--wine);background:rgba(122,26,44,.06);border:1px solid rgba(122,26,44,.2);border-radius:999px;padding:6px 14px;margin-bottom:22px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:600 16px Inter,sans-serif;border-radius:999px;padding:16px 26px;min-height:54px;cursor:pointer;border:1px solid rgba(20,18,18,.15);background:#fff;color:var(--ink);text-decoration:none;transition:transform .25s cubic-bezier(.2,.8,.2,1),border-color .2s}
+.btn.gold{background:linear-gradient(135deg,#f6dfa8,#c9a15a);color:#1a1208;border:0;box-shadow:0 12px 40px rgba(217,180,106,.25)}
+.btn:active{scale:.97}
+button:focus-visible,a:focus-visible{outline:2px solid var(--wine);outline-offset:3px}
+.scr[hidden]{display:none!important}
+.scr{animation:in .5s ease}
+@keyframes in{from{opacity:0;transform:translateY(14px)}}
+/* intro */
+.orbw{position:relative;width:min(240px,60vw);aspect-ratio:1;margin:0 auto 26px}
+#orb{width:100%;height:100%;display:block}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 28px}
+.facts span{font-size:13px;color:var(--soft);border:1px solid var(--line);border-radius:999px;padding:7px 13px}
+/* quiz */
+.qtop{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px}
+.qtop button{background:none;border:0;color:var(--soft);font:500 14px Inter,sans-serif;cursor:pointer;min-height:44px;padding:0 4px}
+.qtop button:disabled{opacity:.3}
+.pbar{height:4px;border-radius:4px;background:rgba(20,18,18,.08);overflow:hidden;margin-bottom:34px}
+.pbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#c9a15a,#7a1a2c);transition:width .5s cubic-bezier(.2,.8,.2,1)}
+.qn{font-family:"Pinyon Script",cursive;font-size:40px;color:var(--wine);line-height:1}
+#qt{font-size:clamp(26px,5vw,36px);margin:6px 0 26px;min-height:2.2em}
+.opts{display:grid;gap:10px}
+.opts button{position:relative;overflow:hidden;text-align:left;font:16px/1.45 Inter,sans-serif;color:var(--ink);background:#fff;box-shadow:0 6px 20px rgba(20,18,18,.05);border:1px solid var(--line);border-radius:18px;padding:18px 20px;min-height:60px;cursor:pointer;transition:border-color .2s,background .2s,transform .2s}
+.opts button:hover{border-color:rgba(122,26,44,.4)}
+.opts button.pick{border-color:var(--wine);background:rgba(122,26,44,.06)}
+.opts button::after{content:"";position:absolute;width:300px;height:300px;left:var(--gx,-500px);top:var(--gy,-500px);transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(201,161,90,.16),transparent 65%);pointer-events:none}
+/* loading */
+.load{text-align:center;padding-top:12vh}
+.load p{font-family:"Playfair Display",serif;font-style:italic;font-size:22px;color:var(--ink);min-height:1.5em}
+/* result */
+.res-name{font-size:clamp(38px,7.5vw,60px)}
+.bars{display:grid;gap:12px;margin:24px 0 34px}
+.br{display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr) 44px;gap:12px;align-items:center;font-size:14px}
+.br .t{color:var(--soft)}
+.br.top .t{color:var(--ink);font-weight:600}
+.br i{height:10px;border-radius:10px;background:rgba(20,18,18,.07);overflow:hidden;display:block}
+.br i b{display:block;height:100%;width:0;border-radius:10px;background:rgba(20,18,18,.22);transition:width 1.2s cubic-bezier(.2,.8,.2,1)}
+.br.top i b{background:linear-gradient(90deg,#c9a15a,#7a1a2c)}
+.br em{font-style:normal;text-align:right;color:var(--soft)}
+.block{border:1px solid var(--line);border-radius:22px;padding:22px;background:var(--glass);margin-bottom:14px}
+.block h3{margin-bottom:12px}
+.scenes{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.scenes li{padding:12px 14px 12px 40px;position:relative;border-radius:14px;background:#fff;border:1px solid var(--line);font-size:16px}
+.scenes li::before{content:"";position:absolute;left:15px;top:20px;width:10px;height:10px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#f3d9a0,#7a1a2c)}
+.quote{font-family:"Playfair Display",serif;font-style:italic;font-size:clamp(22px,4vw,30px);line-height:1.3;color:var(--ink);margin:30px 0}
+.quote::before{content:"“";color:var(--gold2)}.quote::after{content:"”";color:var(--gold2)}
+/* oferta */
+.offer{margin-top:60px;padding-top:50px;border-top:1px solid var(--line)}
+.inside{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:24px 0 30px}
+.inside div{border:1px solid var(--line);border-radius:18px;padding:16px;background:var(--glass)}
+.inside b{display:block;font-family:"Pinyon Script",cursive;font-weight:400;font-size:30px;color:var(--wine);line-height:1}
+.inside strong{display:block;font-size:16px;margin:4px 0 2px}
+.inside span{font-size:14px;color:var(--soft)}
+.sci{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:22px 0 18px}
+.sci div{border-left:3px solid var(--wine);background:#fff;border-radius:0 16px 16px 0;padding:14px 16px;box-shadow:0 6px 20px rgba(20,18,18,.05)}
+.sci b{display:block;font-family:"Playfair Display",serif;font-size:17px;color:var(--wine);margin-bottom:4px}
+.sci span{font-size:14px;color:var(--soft)}
+@media(max-width:560px){.sci{grid-template-columns:1fr}}
+.auth{display:grid;grid-template-columns:76px minmax(0,1fr);gap:18px;align-items:start;border:1px solid rgba(122,26,44,.2);border-radius:24px;padding:22px;background:#fff;box-shadow:0 10px 30px rgba(20,18,18,.06);margin:6px 0 30px}
+.mono{width:76px;height:76px;border-radius:50%;display:grid;place-items:center;font-family:"Playfair Display",serif;font-size:26px;color:#fff;background:radial-gradient(circle at 35% 30%,#b4566a,#7a1a2c 60%,#360000)}
+.creds{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:6px}
+.creds li{font-size:13px;font-weight:600;color:var(--wine);background:rgba(122,26,44,.06);border-radius:999px;padding:6px 12px}
+@media(max-width:560px){.auth{grid-template-columns:1fr}}
+.forwho{display:grid;gap:8px;margin:0 0 28px;padding:0;list-style:none}
+.forwho li{padding-left:28px;position:relative}
+.forwho li::before{content:"✓";position:absolute;left:0;color:var(--gold2);font-weight:600}
+.final{text-align:center;border-radius:28px;padding:32px 22px;background:radial-gradient(100% 80% at 50% 0%,rgba(122,26,44,.09),#fff);border:1px solid rgba(122,26,44,.2)}
+.final .btn{width:100%;max-width:420px}
+footer{text-align:center;margin-top:50px}
+footer .sc{font-size:54px;display:block}
+@media(max-width:560px){.inside{grid-template-columns:1fr}.br{grid-template-columns:minmax(0,110px) minmax(0,1fr) 40px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+
+<canvas id="dust" aria-hidden="true"></canvas>
+<main>
+  <section class="scr" id="s-intro">
+    <div class="orbw"><canvas id="orb" aria-hidden="true"></canvas></div>
+    <span class="kick">Teste gratuito · 2 minutos</span>
+    <h1>O que te trava nos seus <span class="sc">stories?</span></h1>
+    <p class="lead">Já imaginou postar um story e as mensagens começarem a chegar no mesmo minuto? Agora me fala: quantas vezes você gravou, assistiu três vezes e apagou?</p>
+    <p class="lead">Existe uma ferida por trás disso. Ela começou bem antes do Instagram. Responde com sinceridade, que no final eu te mostro qual é a sua e como ela pode virar a história que vende.</p>
+    <div class="facts"><span>baseado em psicologia e neurociência</span><span>10 perguntas</span><span>sem cadastro</span><span>resultado na hora</span></div>
+    <button class="btn gold" type="button" id="start">Começar o teste</button>
+  </section>
+
+  <section class="scr" id="s-quiz" hidden>
+    <div class="qtop"><button type="button" id="back">‹ Voltar</button><span class="muted" id="qc"></span></div>
+    <div class="pbar"><i id="pb"></i></div>
+    <div class="qn" id="qn"></div>
+    <h2 id="qt"></h2>
+    <div class="opts" id="opts"></div>
+  </section>
+
+  <section class="scr load" id="s-load" hidden>
+    <div class="orbw" style="width:min(180px,50vw)"><canvas id="orb2" aria-hidden="true"></canvas></div>
+    <p id="lt"></p>
+  </section>
+
+  <section class="scr" id="s-res" hidden>
+    <span class="kick">Seu resultado</span>
+    <p class="muted" style="margin:0">A ferida que mais trava os seus stories é</p>
+    <h1 class="res-name" id="rn"></h1>
+    <p class="lead" id="rl"></p>
+    <div class="bars" id="bars"></div>
+    <div class="block"><h3>Como isso aparece no seu dia</h3><ul class="scenes" id="rs"></ul></div>
+    <div class="block"><h3>O que isso tá te custando</h3><p id="rc" style="margin:0;color:#3a3332"></p></div>
+    <p class="quote" id="rq"></p>
+    <div class="block" style="border-color:rgba(122,26,44,.25)"><h3>A parte boa</h3><p id="rg" style="margin:0;color:#3a3332"></p></div>
+
+    <div class="offer">
+      <span class="kick">Seu próximo passo</span>
+      <h2>Stories <span class="sc">Magnéticos</span></h2>
+      <p style="font-family:'Playfair Display',serif;font-size:20px;margin:-4px 0 14px">O método de uma terapeuta comportamental e treinadora empresarial pra você vender pelos stories.</p>
+      <p class="lead">Baseado em estudos de psicologia e neurociência sobre como o cérebro se prende a uma história. Um app em formato de trilha, com dez etapas, pra você vender pelos stories sem parecer que tá vendendo. Feito pra mulher que trava, do jeitinho que o seu resultado mostrou.</p>
+      <div class="sci">
+        <div><b>Hasson, 2010</b><span>Quando você conta uma história, o cérebro de quem ouve acende nas mesmas áreas que o seu, quase ao mesmo tempo.</span></div>
+        <div><b>Zak, 2015</b><span>Histórias com tensão aumentam a atenção e a empatia. No estudo, quem assistiu doou mais dinheiro.</span></div>
+        <div><b>Green e Brock, 2000</b><span>Quando a história prende, a pessoa entra nela e para de procurar defeito no que você fala.</span></div>
+        <div><b>Baumeister e Leary, 1995</b><span>A vontade de pertencer é uma das necessidades mais fortes do ser humano.</span></div>
+      </div>
+      <p class="muted" style="margin:-6px 0 0">E mais estudos sobre curiosidade, prova social, imagem e primeira impressão, todos explicados de um jeito simples dentro do app.</p>
+      <div class="inside">
+        <div><b>1</b><strong>Ela se vê</strong><span>Ganchos prontos para 23 nichos, começando pelo desejo e terminando na cena que ela vive.</span></div>
+        <div><b>2</b><strong>Termômetro</strong><span>Você escreve o seu story e vê na hora se ela vai parar ou passar direto.</span></div>
+        <div><b>3</b><strong>Sequências prontas</strong><span>Oito tipos de venda, seis stories cada, no ritmo de conversa com amiga.</span></div>
+        <div><b>4</b><strong>Blackout</strong><span>O funil invisível, do primeiro aviso até a revelação com o link.</span></div>
+        <div><b>5</b><strong>A conta real</strong><span>O que esperar das suas visualizações, sem se cobrar números impossíveis.</span></div>
+        <div><b>6</b><strong>Imagem e poder pessoal</strong><span>Pele, luz, cenário e o ritual de 15 minutos antes de ofertar.</span></div>
+      </div>
+      <div class="auth">
+        <div class="mono" aria-hidden="true">MC</div>
+        <div>
+          <span class="kick" style="margin-bottom:10px">Quem criou essa trilha</span>
+          <h3 style="margin-bottom:8px">Maria Clara</h3>
+          <ul class="creds">
+            <li>Terapeuta comportamental</li>
+            <li>Treinadora empresarial</li>
+            <li>Practitioner em PNL</li>
+            <li>Especialista em análise de temperamentos</li>
+            <li>Participou de mesa de imagem internacional</li>
+            <li>Fundadora da All Win Academy</li>
+          </ul>
+          <p style="margin:12px 0 0;color:#3a3332">Em 2023 eu fechei o meu espaço. Cobrava pouco, trabalhava demais e quase não via os meus filhos. Recomecei do zero, e foi contando a minha história nos stories que eu voltei a vender. Tudo o que eu aprendi atendendo mulheres que travam, eu coloquei nessa trilha.</p>
+        </div>
+      </div>
+      <h3>É pra você se</h3>
+      <ul class="forwho" id="fw"></ul>
+      <div class="final">
+        <p class="quote" style="margin:0 0 20px;font-size:clamp(20px,3.6vw,26px)" id="fq"></p>
+        <a class="btn gold" id="buy" href="https://wa.me/5534974004799">Quero o Stories Magnéticos</a>
+        <p class="muted" style="margin:14px 0 0">Você me chama no WhatsApp com o seu resultado e eu te passo o acesso.</p>
+      </div>
+      <p style="text-align:center;margin-top:22px"><button class="btn" type="button" id="redo" style="min-height:46px;padding:10px 18px;font-size:14px">Refazer o teste</button></p>
+    </div>
+  </section>
+
+  <footer><span class="sc">Brindaremos</span><p class="muted">by Maria Clara · All Win Academy</p></footer>
+</main>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches,DPR=Math.min(devicePixelRatio||1,2);
+const ptr={x:-9999,y:-9999};addEventListener('pointermove',e=>{ptr.x=e.clientX;ptr.y=e.clientY},{passive:true});
+
+/* fundo */
+const dc=$('#dust'),dx=dc.getContext('2d');let DW,DH;
+const motes=Array.from({length:60},()=>({x:Math.random(),y:Math.random(),r:Math.random()*1.5+.3,vy:-Math.random()*.00016-.00004,p:Math.random()*6,ox:0,oy:0}));
+const ds=()=>{DW=innerWidth;DH=innerHeight;dc.width=DW*DPR;dc.height=DH*DPR;dx.setTransform(DPR,0,0,DPR,0,0)};ds();addEventListener('resize',ds);
+function dust(t){dx.clearRect(0,0,DW,DH);for(const m of motes){if(!RM){m.y+=m.vy;if(m.y<-.02){m.y=1.02;m.x=Math.random()}}const px=m.x*DW,py=m.y*DH,a=px-ptr.x,b=py-ptr.y,d=Math.hypot(a,b);if(d<130){const f=(130-d)/130*16;m.ox+=(a/d*f-m.ox)*.1;m.oy+=(b/d*f-m.oy)*.1}else{m.ox*=.94;m.oy*=.94}dx.fillStyle=`rgba(169,124,52,${Math.max(.05,.22+.3*Math.sin(t*.0012+m.p))})`;dx.beginPath();dx.arc(px+m.ox,py+m.oy,m.r,0,6.283);dx.fill()}}
+
+/* esferas */
+function orbOn(cv){const c=cv.getContext('2d');let W=0;const rings=Array.from({length:10},(_,i)=>({tilt:Math.random()*Math.PI,ph:Math.random()*6.28,sp:(Math.random()*.25+.1)*(i%2?1:-1),wob:Math.random()*.06+.02,f:2+i%3,h:i%2}));let pulse=0;
+ cv.addEventListener('pointerdown',()=>pulse=1);
+ return t=>{if(!cv.offsetParent)return;const w=cv.clientWidth;if(w!==W){W=w;cv.width=w*DPR;cv.height=w*DPR;c.setTransform(DPR,0,0,DPR,0,0)}c.clearRect(0,0,W,W);const T=t*.001,cx=W/2,R=W*.3*(1+pulse*.15);pulse*=.95;
+  const g=c.createRadialGradient(cx,cx,0,cx,cx,R*1.6);g.addColorStop(0,'rgba(242,184,194,.35)');g.addColorStop(1,'rgba(255,255,255,0)');c.fillStyle=g;c.fillRect(0,0,W,W);
+  for(const r of rings){const a=r.ph+T*r.sp,ca=Math.cos(a),sa=Math.sin(a),ct=Math.cos(r.tilt),st=Math.sin(r.tilt),col=r.h?'122,26,44':'169,124,52';const P=[];
+   for(let k=0;k<=60;k++){const th=k/60*6.283,ww=1+r.wob*Math.sin(r.f*th+T*1.5+r.ph);const x=Math.cos(th)*ww,y=Math.sin(th)*ct*ww,z=Math.sin(th)*st*ww;const x2=x*ca+z*sa,z2=-x*sa+z*ca,p=1/(1.6-z2*.35);P.push([cx+x2*R*p*1.5,cx+(y*.95-z2*.3)*R*p*1.5,z2])}
+   for(const[lw,al]of[[4,.04],[1,.6]]){c.lineWidth=lw;for(let k=0;k<60;k++){const q=P[k],q2=P[k+1];c.strokeStyle=`rgba(${col},${al*(.2+(q[2]+1)/2*.8)})`;c.beginPath();c.moveTo(q[0],q[1]);c.lineTo(q2[0],q2[1]);c.stroke()}}}
+  }}
+const o1=orbOn($('#orb')),o2=orbOn($('#orb2'));
+
+/* dados */
+const F={
+ E:{n:'Ferida da exposição',l:'Você tem muita coisa boa pra mostrar e guarda quase tudo. Aparecer parece perigoso, então você se esconde atrás do produto, do café, da arte bonita.',
+  s:['Grava o story, assiste três vezes e apaga, achando que ficou estranha.','Posta a foto do café, da maca, do produto. Do seu rosto, quase nunca.','O elogio da cliente fica guardado no print do celular, sem ninguém ver.','Some dos stories nos dias em que não se sente bem.'],
+  c:'As pessoas compram de quem elas conhecem. Enquanto você se esconde, outra mulher, que sabe menos que você, aparece todo dia e fica com a cliente que era pra ser sua.',
+  q:'Quem não aparece não é lembrada. E quem não é lembrada não é escolhida.',
+  g:'A sua timidez é uma história linda de contar. Quando você mostra a mulher que tinha medo de aparecer e apareceu mesmo assim, quem tá do outro lado com o mesmo medo se vê em você na hora.'},
+ J:{n:'Ferida do julgamento',l:'Antes de postar, você já escutou todos os comentários que ninguém fez. A tia, a vizinha, a colega de escola, todo mundo mora dentro da sua cabeça.',
+  s:['Posta e fica conferindo quem visualizou, procurando um nome específico.','Já apagou um story depois que alguém da família assistiu.','Só aparece quando tá impecável, senão alguém vai reparar.','Escreve, apaga, reescreve, e no fim posta uma coisa neutra.'],
+  c:'Você vive pra uma plateia que nem compra de você. E a cliente que compraria nunca te conhece de verdade, porque só vê a versão que passou pela censura.',
+  q:'Quem vive com medo do comentário dos outros acaba vivendo a vida que os outros aprovam.',
+  g:'Quando você conta o dia em que teve medo do que iam falar, e postou mesmo assim, você dá coragem pra centenas de mulheres. Essa história vende muito.'},
+ S:{n:'Ferida da soberba',l:'Você aprendeu cedo que mostrar o próprio valor é se exibir. Então você diminui o que faz, cobra menos e responde todo elogio com “imagina”.',
+  s:['A cliente elogia e você responde “imagina, não foi nada”.','Cobra menos do que vale com medo de parecer metida.','Fica sem graça de postar resultado e chama isso de humildade.','Acha convencida a mulher que mostra o que conquistou.'],
+  c:'Quando você esconde o seu valor, a cliente acredita em você. Se você mostra pouco, ela entende que vale pouco, e paga pouco.',
+  q:'Mostrar o seu valor é cuidar de quem precisa te encontrar.',
+  g:'A sua história de quem cobrava barato e aprendeu a se valorizar é exatamente o espelho de quem ainda tá onde você já esteve.'},
+ V:{n:'Ferida da vendedora chata',l:'Você conversa lindo, encanta, gera conexão. E na hora de vender, some. Lá no fundo existe uma menina que aprendeu a não ficar pedindo as coisas pros outros.',
+  s:['Faz o conteúdo inteiro e esquece de chamar pra comprar.','Dá desconto antes mesmo da cliente pedir.','Só fala o preço se perguntarem, e ainda pede desculpa.','Posta promoção na semana fraca, mesmo sabendo que não devia.'],
+  c:'Sem convite, ninguém entra. A cliente gosta de você, assiste tudo e compra de outra pessoa que teve coragem de chamar.',
+  q:'Quem não convida passa a vida esperando ser escolhida.',
+  g:'Com convite leve e história, ela se sente chamada pra perto. E você vende sendo exatamente quem você é.'}
+};
+const Q=[
+ ['Você gravou um story falando do seu trabalho. O que acontece logo depois?',[['E','Assisto três vezes e apago, achando que fiquei estranha.'],['J','Posto e fico vendo quem assistiu, com medo do que vão pensar.'],['S','Posto, mas fico sem graça de parecer que tô me achando.'],['V','Posto, mas sem falar o preço nem chamar ninguém.']]],
+ ['Na hora de mostrar o seu rosto nos stories, você…',[['E','Prefere mostrar o produto, o café, qualquer coisa menos você.'],['J','Só aparece se tiver muito arrumada, senão alguém vai comentar.'],['S','Aparece, mas diminui o que faz pra não parecer metida.'],['V','Aparece, conversa, e some na hora de ofertar.']]],
+ ['Uma cliente te elogiou muito. Você…',[['E','Agradece no privado e nem pensa em mostrar.'],['J','Pensa em postar, mas tem medo de acharem forçado.'],['S','Acha que postar elogio é se exibir.'],['V','Posta, mas não chama ninguém pra viver o mesmo.']]],
+ ['Quando você pensa em falar o preço…',[['E','Prefere mandar só no privado, longe de todo mundo.'],['J','Já imagina alguém comentando “nossa, que caro”.'],['S','Sente que cobrar caro é coisa de quem se acha.'],['V','Dá desconto antes mesmo da pessoa pedir.']]],
+ ['Quem mais pesa na sua cabeça na hora de postar?',[['E','Eu mesma, quando me vejo no vídeo.'],['J','A família e as pessoas da cidade que me conhecem.'],['S','As amigas que começaram junto comigo.'],['V','As clientes, porque eu não quero incomodar.']]],
+ ['O pensamento que mais aparece antes de postar é…',[['E','“Vou ficar exposta demais.”'],['J','“O que vão falar de mim?”'],['S','“Vão achar que eu tô me achando.”'],['V','“Vão achar que eu só quero vender.”']]],
+ ['Uma semana sem vendas. Você…',[['E','Some dos stories até passar.'],['J','Posta coisa neutra, pra ninguém perceber.'],['S','Começa a achar que não merece cobrar o que cobra.'],['V','Posta promoção, mesmo sabendo que não devia.']]],
+ ['Na sua infância, você ouviu mais…',[['E','“Não chama atenção, menina.”'],['J','“O que os outros vão pensar?”'],['S','“Quem se acha muito, cai.”'],['V','“Não fica pedindo as coisas pros outros.”']]],
+ ['Quando vê outra mulher vendendo muito nos stories, você pensa…',[['E','“Eu nunca teria coragem de aparecer assim.”'],['J','“Ela não tem medo de ser criticada?”'],['S','“Nossa, ela é muito convencida.”'],['V','“Ela vende demais, eu ia cansar o meu público.”']]],
+ ['Se fosse pra resumir em uma frase…',[['E','Eu me escondo.'],['J','Eu me censuro.'],['S','Eu me diminuo.'],['V','Eu me calo na hora de vender.']]]
+];
+const FW=['Você trava na hora de gravar, de se mostrar ou de ofertar','Você já sabe fazer o seu trabalho e quer que mais gente saiba disso','Você quer vender sem virar a vendedora chata','Você quer um passo a passo, pra não se perder'];
+
+/* fluxo */
+let i=0,ans=[];
+const show=id=>{$$('.scr').forEach(s=>s.hidden=s.id!==id);scrollTo(0,0)};
+function q(){
+ const [t,o]=Q[i];$('#qn').textContent=`pergunta ${i+1}`;$('#qt').textContent=t;$('#qc').textContent=`${i+1} de ${Q.length}`;$('#pb').style.width=(i/Q.length*100)+'%';$('#back').disabled=i===0;
+ const sh=[...o].sort(()=>Math.random()-.5);
+ $('#opts').innerHTML=sh.map(([k,x])=>`<button type="button" data-k="${k}" class="${ans[i]===k?'pick':''}">${x}</button>`).join('');
+}
+$('#start').addEventListener('click',()=>{i=0;ans=[];show('s-quiz');q()});
+$('#back').addEventListener('click',()=>{if(i>0){i--;q()}});
+let busy=false;
+$('#opts').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||busy)return;busy=true;b.classList.add('pick');ans[i]=b.dataset.k;setTimeout(()=>{busy=false;if(i<Q.length-1){i++;q()}else{$('#pb').style.width='100%';load()}},RM?0:320)});
+$('#opts').addEventListener('pointermove',e=>{const b=e.target.closest('button');if(!b)return;const r=b.getBoundingClientRect();b.style.setProperty('--gx',e.clientX-r.left+'px');b.style.setProperty('--gy',e.clientY-r.top+'px')});
+function load(){
+ show('s-load');const L=['Lendo as suas respostas…','Encontrando o padrão…','Preparando o seu resultado…'];let k=0;$('#lt').textContent=L[0];
+ if(RM){result();return}
+ const iv=setInterval(()=>{k++;if(k<L.length)$('#lt').textContent=L[k];else{clearInterval(iv);result()}},900);
+}
+function result(){
+ const c={E:0,J:0,S:0,V:0};ans.forEach(a=>c[a]++);
+ const ord=Object.keys(c).sort((a,b)=>c[b]-c[a]),top=ord[0],r=F[top];
+ $('#rn').textContent=r.n;$('#rl').textContent=r.l;
+ $('#bars').innerHTML=ord.map(k=>`<div class="br${k===top?' top':''}"><span class="t">${F[k].n.replace(/^Ferida d[ao] /,'').replace(/^./,m=>m.toUpperCase())}</span><i><b data-w="${c[k]/Q.length*100}"></b></i><em>${Math.round(c[k]/Q.length*100)}%</em></div>`).join('');
+ requestAnimationFrame(()=>requestAnimationFrame(()=>$$('#bars b').forEach(b=>b.style.width=b.dataset.w+'%')));
+ $('#rs').innerHTML=r.s.map(x=>`<li>${x}</li>`).join('');
+ $('#rc').textContent=r.c;$('#rq').textContent=r.q;$('#rg').textContent=r.g;
+ $('#fw').innerHTML=FW.map(x=>`<li>${x}</li>`).join('');
+ $('#fq').textContent=`A sua ${r.n.toLowerCase()} pode virar a história que mais vende no seu perfil. É isso que você vai aprender.`;
+ $('#buy').href='https://wa.me/5534974004799?text='+encodeURIComponent(`Oi, Maria Clara! Fiz o teste e o meu resultado foi ${r.n}. Quero o Stories Magnéticos.`);
+ show('s-res');
+}
+$('#redo').addEventListener('click',()=>{i=0;ans=[];show('s-quiz');q()});
+
+let last=0;function loop(t){if(!document.hidden){dust(t);o1(t);o2(t)}requestAnimationFrame(loop)}
+if(RM){requestAnimationFrame(t=>{dust(0);o1(0)})}else requestAnimationFrame(loop);
+}
+</script>
+
+</body>
+</html>
