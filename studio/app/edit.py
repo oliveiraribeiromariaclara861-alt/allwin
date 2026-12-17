@@ -168,18 +168,28 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 """
     lines = []
     hi = _ass_color(cap.highlight_color)
-    for chunk in _chunks(words, cap.words_per_caption):
-        texts = [(_up(w["w"], cap.uppercase)) for w in chunk]
+    typewriter = cap.animation == "typewriter"
+    for chunk in caption_chunks(words, cap.words_per_caption):
+        texts = [_up(w["w"], cap.uppercase).replace("{", "").replace("}", "") for w in chunk]
         for i, w in enumerate(chunk):
             start = w["start"]
             end = chunk[i + 1]["start"] if i + 1 < len(chunk) else w["end"] + 0.25
             parts = []
             for j, txt in enumerate(texts):
-                txt = txt.replace("{", "").replace("}", "")
-                parts.append(f"{{\\c{hi}}}{txt}{{\\r}}" if j == i else txt)
-            pop = "{\\fscx92\\fscy92\\t(0,80,\\fscx100\\fscy100)}" if i == 0 else ""
+                if j == i:
+                    parts.append(f"{{\\c{hi}}}{txt}{{\\r}}")
+                elif typewriter and j > i:
+                    # palavras ainda não digitadas ocupam o lugar, invisíveis, para o texto não pular
+                    parts.append(f"{{\\alpha&HFF&}}{txt}{{\\r}}")
+                else:
+                    parts.append(txt)
+            pop = "{\\fscx92\\fscy92\\t(0,80,\\fscx100\\fscy100)}" if i == 0 and not typewriter else ""
             lines.append(f"Dialogue: 0,{_ts(start)},{_ts(end)},Main,,0,0,0,,{pop}{' '.join(parts)}")
     return header + "\n".join(lines) + "\n"
+
+
+def caption_chunks(words: list[dict], n: int) -> list[list[dict]]:
+    return list(_chunks(words, n))
 
 
 def _up(s: str, upper: bool) -> str:

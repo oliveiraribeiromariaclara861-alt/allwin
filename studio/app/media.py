@@ -166,7 +166,7 @@ def extract_frames(path: Path, probe_info: Probe, out_dir: Path, count: int, pre
     return frames
 
 
-def extract_audio(path: Path, target: Path) -> Path:
+def extract_audio(path: Path, target: Path, rate: int = 16000) -> Path:
     run(["ffmpeg", "-y", "-hide_banner", "-loglevel", "error", "-i", str(path), "-vn",
-         "-ac", "1", "-ar", "16000", "-c:a", "pcm_s16le", str(target)], timeout=900)
+         "-ac", "1", "-ar", str(rate), "-c:a", "pcm_s16le", str(target)], timeout=900)
     return target

@@ -79,16 +79,25 @@ def grade_filter(plan: EditPlan) -> str:
     return ",".join(parts)
 
 
-def finalize(joined: Path, plan: EditPlan, ass_file: Path | None, out: Path) -> Path:
+def finalize(joined: Path, plan: EditPlan, ass_file: Path | None, out: Path,
+             fx_bed: Path | None = None) -> Path:
     vf = grade_filter(plan)
     if ass_file is not None:
         vf += f",ass={ass_file.name}"
-    run(["ffmpeg", "-y", "-hide_banner", "-loglevel", "error", "-i", joined.name,
-         "-vf", vf + ",format=yuv420p",
-         "-af", "highpass=f=70,loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000",
-         "-c:v", "libx264", "-preset", config.RENDER_PRESET, "-crf", config.RENDER_CRF,
-         "-profile:v", "high", "-c:a", "aac", "-b:a", "192k",
-         "-movflags", "+faststart", out.name], timeout=3600, cwd=joined.parent)
+    voice = "highpass=f=70,loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000"
+    cmd = ["ffmpeg", "-y", "-hide_banner", "-loglevel", "error", "-i", joined.name]
+    if fx_bed is not None:
+        # Os efeitos entram depois da voz nivelada, e um limitador segura os picos.
+        cmd += ["-i", fx_bed.name, "-filter_complex",
+                f"[0:v]{vf},format=yuv420p[v];[0:a]{voice}[voice];"
+                "[voice][1:a]amix=inputs=2:normalize=0:duration=first,alimiter=limit=0.94[a]",
+                "-map", "[v]", "-map", "[a]"]
+    else:
+        cmd += ["-vf", vf + ",format=yuv420p", "-af", voice]
+    cmd += ["-c:v", "libx264", "-preset", config.RENDER_PRESET, "-crf", config.RENDER_CRF,
+            "-profile:v", "high", "-c:a", "aac", "-b:a", "192k", "-ar", "48000",
+            "-movflags", "+faststart", out.name]
+    run(cmd, timeout=3600, cwd=joined.parent)
     return out
 
 

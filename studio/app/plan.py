@@ -17,6 +17,16 @@ class CaptionStyle(BaseModel):
     text_color: str = Field("#FFFFFF", description="Cor do texto em hexadecimal")
     highlight_color: str = Field("#D4AF6A", description="Cor da palavra falada no momento")
     box: bool = Field(False, description="Caixa escura atrás do texto")
+    animation: Literal["pop", "typewriter"] = Field(
+        "pop", description="pop: o bloco surge inteiro; typewriter: as palavras surgem uma a uma, como digitadas")
+
+
+class SoundPlan(BaseModel):
+    cut_whoosh: bool = Field(False, description="Vush nas trocas de cena")
+    whoosh_per_minute: float = Field(6.0, description="Quantos vushes por minuto, de 1 a 30")
+    pop_on_text: bool = Field(False, description="Pop quando um texto novo aparece na tela")
+    typing: bool = Field(False, description="Som de teclado enquanto a legenda é digitada")
+    volume: float = Field(1.0, description="Volume dos efeitos em relação à voz, de 0.3 a 1.6")
 
 
 class Grade(BaseModel):
@@ -41,6 +51,7 @@ class EditPlan(BaseModel):
     subject_y: float = Field(0.42, description="Altura do rosto no vídeo original, 0 a 1")
     captions: CaptionStyle = CaptionStyle(enabled=True)
     grade: Grade = Grade()
+    sound: SoundPlan = SoundPlan()
     notes: list[str] = Field(default_factory=list, description="Observações curtas sobre as escolhas")
 
     def clamp(self) -> "EditPlan":
@@ -55,6 +66,10 @@ class EditPlan(BaseModel):
         self.subject_x = _c(self.subject_x, 0.0, 1.0)
         self.subject_y = _c(self.subject_y, 0.0, 1.0)
         self.captions.words_per_caption = int(_c(self.captions.words_per_caption, 1, 7))
+        self.sound.whoosh_per_minute = _c(self.sound.whoosh_per_minute, 1.0, 30.0)
+        self.sound.volume = _c(self.sound.volume, 0.3, 1.6)
+        if self.sound.typing:
+            self.captions.animation = "typewriter"
         for attr in ("text_color", "highlight_color"):
             val = getattr(self.captions, attr)
             if not re.fullmatch(r"#[0-9a-fA-F]{6}", val or ""):
@@ -98,8 +113,20 @@ def heuristic_plan(ref: dict, orig: dict, has_transcript: bool) -> EditPlan:
                f"Luz {'clara' if rc['brightness'] > 0.5 else 'baixa'}, "
                f"cores {'vivas' if rc['saturation'] > 0.3 else 'contidas'} e "
                f"temperatura {'quente' if rc['warmth'] > 0.02 else 'fria' if rc['warmth'] < -0.02 else 'neutra'}.")
+    fx = ref.get("sfx") or {}
+    sound = SoundPlan(
+        cut_whoosh=fx.get("on_cuts", 0) >= 0.4 and ref.get("cuts", 0) >= 3,
+        whoosh_per_minute=max(ref.get("cuts_per_minute", 6) * fx.get("on_cuts", 0), 3),
+        pop_on_text=fx.get("isolated", 0) >= 3 and fx.get("isolated_per_minute", 0) >= 6,
+        typing=bool(fx.get("typing")),
+    )
+    heard = [n for n, on in (("vush nos cortes", sound.cut_whoosh), ("pops", sound.pop_on_text),
+                             ("teclado", sound.typing)) if on]
+    if heard:
+        summary += " No som, ouvi efeitos: " + ", ".join(heard) + "."
     plan = EditPlan(
         summary=summary,
+        sound=sound,
         aspect=aspect_from_size(ref["probe"]["width"], ref["probe"]["height"]),
         pace_seconds=pace,
         remove_silences=True,
@@ -147,6 +174,26 @@ def apply_instructions(plan: EditPlan, instructions: str) -> EditPlan:
             plan.captions.position = "center"
         if re.search(r"legenda[s]? (grande|maior)", t):
             plan.captions.size = "large"
+    snd = plan.sound
+    if re.search(r"sem (efeito|barulh|som de)", t):
+        snd.cut_whoosh = snd.pop_on_text = snd.typing = False; applied.append("sem efeitos sonoros")
+    else:
+        if re.search(r"(efeito|barulh|som|sons)[^,.]{0,25}(corte|transic|troca)|\b(v|w)u+s+h?\b|whoosh|swoosh", t):
+            snd.cut_whoosh = True; applied.append("vush nos cortes")
+        if re.search(r"\bpops?\b|(barulh|som|efeito)[^,.]{0,30}(aparece|surge|texto|tela)", t):
+            snd.pop_on_text = True; applied.append("pop quando algo aparece")
+        if re.search(r"digit|teclad|teclas|maquina de escrever", t):
+            snd.typing = True
+            plan.captions.enabled = True
+            plan.captions.animation = "typewriter"
+            applied.append("som de teclado com legenda digitada")
+        if re.search(r"(com|quero|coloca\w*|adiciona\w*) (efeitos|barulhos|sons)\b", t) and not (
+                snd.cut_whoosh or snd.pop_on_text or snd.typing):
+            snd.cut_whoosh = snd.pop_on_text = True; applied.append("efeitos sonoros")
+        if re.search(r"efeitos? (mais )?(baix|suave|discret)", t):
+            snd.volume = 0.6
+        if re.search(r"efeitos? (mais )?(alt|fort)", t):
+            snd.volume = 1.3
     if "preto e branco" in t or "p&b" in t:
         plan.grade.black_and_white = True; applied.append("preto e branco")
     if "sem zoom" in t:

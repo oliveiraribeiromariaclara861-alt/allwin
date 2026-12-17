@@ -60,8 +60,9 @@ Por que assim:
    * Com IA (Claude): ela vê os quadros da referência e do original, lê as medições, a transcrição e suas instruções, e devolve o plano refinado, inclusive onde está seu rosto para o recorte vertical não cortar a cabeça.
    * Suas instruções sempre vencem: "sem legenda", "legenda dourada", "mais dinâmico", "preto e branco", "manter pausas", "formato Reels" e outras são aplicadas por último.
 5. **Montando os cortes**: silêncios longos e hesitações ("hum", "é...") saem. A fala é fatiada no ritmo da referência e os planos alternam enquadramento aberto e fechado (o famoso *punch in*), o que dá vida a vídeos de fala.
-6. **Cor, legenda e som**: correção de cor para aproximar da referência, legendas animadas com a palavra falada em destaque, som limpo e nivelado em -14 LUFS (padrão de Instagram e TikTok). Sai um MP4 H.264 1080p pronto para postar, a capa e um arquivo .srt.
-7. **Resultado**: aparece no app com player, botão **Salvar no iPhone** (abre a folha de compartilhamento com a opção Salvar Vídeo) e download do arquivo.
+6. **Efeitos sonoros**: o estúdio escuta a referência procurando vush nas trocas de cena, pops quando algo aparece e rajadas de teclado. Se encontrar, ou se você pedir ("som de teclado", "vush nos cortes", "pop quando o texto aparece", "sem efeitos"), ele coloca os mesmos tipos de som no seu vídeo. Com som de teclado, a legenda surge palavra por palavra, como se estivesse sendo digitada. Todos os sons são criados pelo próprio estúdio, então não há direito autoral envolvido. Música de fundo fica de fora por escolha.
+7. **Cor, legenda e som**: correção de cor para aproximar da referência, legendas animadas com a palavra falada em destaque, som limpo e nivelado em -14 LUFS (padrão de Instagram e TikTok). Sai um MP4 H.264 1080p pronto para postar, a capa e um arquivo .srt.
+8. **Resultado**: aparece no app com player, botão **Salvar no iPhone** (abre a folha de compartilhamento com a opção Salvar Vídeo) e download do arquivo.
 
 Tempo esperado num servidor de 4 vCPU: um vídeo de 1 minuto fica pronto em 2 a 4 minutos.
 
@@ -140,6 +141,7 @@ studio/
 │  ├─ plan.py        o plano de edição, leitura matemática e instruções
 │  ├─ ai.py          olhar de diretora com Claude (opcional)
 │  ├─ edit.py        cortes, planos, zoom e legendas animadas
+│  ├─ sfx.py         efeitos sonoros: escuta na referência, síntese e mixagem
 │  ├─ render.py      renderização final
 │  └─ storage.py     disco local e bucket opcional
 ├─ web/              interface para iPhone

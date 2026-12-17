@@ -242,6 +242,9 @@
       if (plan) {
         facts.push([plan.aspect, "formato"]);
         facts.push([plan.captions.enabled ? "Sim" : "Não", "legendas"]);
+        const fx = plan.sound || {};
+        const fxNames = [fx.cut_whoosh && "vush", fx.pop_on_text && "pop", fx.typing && "teclado"].filter(Boolean);
+        facts.push([fxNames.length ? fxNames.join(", ") : "Nenhum", "efeitos sonoros"]);
       }
       $("#styleFacts").innerHTML = facts.map(([v, l]) => `<li><b>${v}</b>${l}</li>`).join("");
     }

@@ -7,8 +7,9 @@ import shutil
 import statistics
 import time
 
-from . import ai, config, jobs, storage, transcribe
-from .edit import build_ass, build_shots, build_srt, remap_words, slug, speech_segments
+from . import ai, config, jobs, sfx, storage, transcribe
+from .edit import (build_ass, build_shots, build_srt, caption_chunks, remap_words, slug,
+                   speech_segments)
 from .media import (MediaError, color_stats, extract_audio, extract_frames, mean_volume, probe,
                     scene_cuts, silences)
 from .plan import apply_instructions, heuristic_plan
@@ -38,11 +39,15 @@ def analyze_reference(path, info, work) -> dict:
     bounds = [0.0] + cuts + [info.duration]
     shots = [b - a for a, b in zip(bounds, bounds[1:]) if b - a > 0.2]
     vol_ratio = 0.0
+    fx = {"on_cuts": 0.0, "per_minute": 0.0, "typing": False, "onsets": 0}
     if info.has_audio:
         mv = mean_volume(path)
         sil = silences(path, max(min(mv - 14, -25), -50), 0.3)
         total = sum(min(e, info.duration) - s for s, e in sil)
         vol_ratio = total / info.duration if info.duration else 0
+        wav = extract_audio(path, work / "ref_audio.wav", rate=48000)
+        fx = sfx.analyze(wav, info.duration, cuts)
+        wav.unlink(missing_ok=True)
     return {
         "probe": info.as_dict(),
         "cuts": len(cuts),
@@ -50,6 +55,7 @@ def analyze_reference(path, info, work) -> dict:
         "avg_shot": round(statistics.mean(shots), 2) if shots else info.duration,
         "median_shot": round(statistics.median(shots), 2) if shots else info.duration,
         "silence_ratio": round(vol_ratio, 3),
+        "sfx": fx,
         "color": color_stats(path, info),
     }
 
@@ -118,18 +124,40 @@ def process(job: dict):
         ass.write_text(build_ass(words, plan, w, h), encoding="utf-8")
     if words:
         (work / "legendas.srt").write_text(build_srt(words), encoding="utf-8")
+    fx_bed = None
+    if plan.sound.cut_whoosh or plan.sound.pop_on_text or plan.sound.typing:
+        out_dur = shots[-1].out_start + shots[-1].dur
+        seg_starts = _segment_starts(shots, segments)
+        chunks = caption_chunks(words, plan.captions.words_per_caption) if plan.captions.enabled else []
+        cap_starts = [c[0]["start"] for c in chunks]
+        word_times = [(w["start"], w["w"]) for w in words] if plan.captions.enabled else []
+        events = sfx.build_events(shots, seg_starts, cap_starts, word_times, plan.sound, out_dur)
+        if events:
+            fx_bed = sfx.render_bed(events, out_dur, plan.sound.volume, work / "efeitos.wav")
+        if plan.sound.typing and not word_times:
+            plan.notes.append("Som de teclado precisa da transcrição ativa; ficou de fora desta vez.")
     name = f"allwin-{slug(heard['text'][:40]) if heard['text'] else jid}.mp4"
-    final = finalize(joined, plan, ass, work / "final.mp4")
+    final = finalize(joined, plan, ass, work / "final.mp4", fx_bed)
     joined.unlink(missing_ok=True)
+    if fx_bed:
+        fx_bed.unlink(missing_ok=True)
     finfo = probe(final)
     poster(final, work / "poster.jpg", min(1.0, finfo.duration / 3))
     storage.publish(jid, final)
 
     _stage(jid, 6, 1.0, data={
+        "plan": plan.model_dump(),
         "result": {"filename": name, "duration": round(finfo.duration, 2),
                    "width": finfo.width, "height": finfo.height,
                    "original_duration": round(oinfo.duration, 2),
                    "shots": len(shots), "has_srt": bool(words),
+                   "sound_effects": bool(fx_bed),
                    "seconds": round(time.time() - t0, 1)},
     })
     jobs.update(jid, status="done", message="")
+
+
+def _segment_starts(shots, segments) -> set[int]:
+    """Índices dos planos que abrem um novo trecho de fala (onde uma pausa foi cortada)."""
+    starts = {round(s, 3) for s, _ in segments}
+    return {i for i, sh in enumerate(shots) if round(sh.src_start, 3) in starts}
