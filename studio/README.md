@@ -85,9 +85,13 @@ Sem IA ligada, o custo é só o servidor.
 
 ## 5. Publicar
 
-### Opção gratuita: Hugging Face Spaces
+### Opção gratuita: Oracle Cloud Always Free
 
-Passo a passo pelo iPhone em [`deploy/huggingface/COMO_PUBLICAR.md`](deploy/huggingface/COMO_PUBLICAR.md). A publicação é feita por um botão no GitHub (aba Actions) e, depois da primeira vez, acontece sozinha a cada mudança.
+Passo a passo pelo iPhone em [`deploy/oracle/COMO_PUBLICAR.md`](deploy/oracle/COMO_PUBLICAR.md). A máquina é criada com o roteiro [`deploy/oracle/instalar.sh`](deploy/oracle/instalar.sh), que instala tudo sozinho, cria o endereço com HTTPS e liga a atualização automática.
+
+### Hugging Face Spaces (exige assinatura PRO)
+
+Desde 2026 o Hugging Face cobra a assinatura PRO para espaços Docker. O botão de publicação continua disponível na aba Actions, para quem assinar. Passo a passo em [`deploy/huggingface/COMO_PUBLICAR.md`](deploy/huggingface/COMO_PUBLICAR.md).
 
 ### Opção paga e mais rápida: servidor próprio com HTTPS automático
 

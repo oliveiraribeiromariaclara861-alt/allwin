@@ -1,5 +1,6 @@
-# Publicar o ALL WIN STUDIO no Hugging Face, de graça, pelo iPhone
+# Publicar o ALL WIN STUDIO no Hugging Face (exige assinatura PRO)
 
+Atenção: desde 2026 o Hugging Face cobra a assinatura PRO para rodar espaços Docker como o estúdio. Para um caminho gratuito, veja `../oracle/COMO_PUBLICAR.md`.
 Tempo total: uns 20 minutos, quase todos esperando o Hugging Face montar o estúdio.
 
 ## 1. Criar a conta no Hugging Face

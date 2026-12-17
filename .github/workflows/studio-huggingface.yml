@@ -1,5 +1,6 @@
-# Publica o ALL WIN STUDIO no Hugging Face Spaces (CPU gratuita).
-# Pelo iPhone: GitHub > aba Actions > "Publicar ALL WIN STUDIO no Hugging Face" > Run workflow.
+# Publica o ALL WIN STUDIO no Hugging Face Spaces.
+# Atenção: desde 2026 o Hugging Face exige a assinatura PRO para espaços Docker.
+# Por isso este botão só roda manualmente. Pelo iPhone: GitHub > aba Actions > "Publicar ALL WIN STUDIO no Hugging Face" > Run workflow.
 name: Publicar ALL WIN STUDIO no Hugging Face
 
 on:
@@ -13,9 +14,6 @@ on:
         description: "Espaço privado? (true exige login no Hugging Face para abrir)"
         default: "false"
         required: true
-  push:
-    branches: [main]
-    paths: ["studio/**"]
 
 permissions:
   contents: read
