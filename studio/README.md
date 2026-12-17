@@ -85,7 +85,11 @@ Sem IA ligada, o custo é só o servidor.
 
 ## 5. Publicar
 
-### Opção recomendada: servidor próprio com HTTPS automático
+### Opção gratuita: Hugging Face Spaces
+
+Passo a passo pelo iPhone em [`deploy/huggingface/COMO_PUBLICAR.md`](deploy/huggingface/COMO_PUBLICAR.md). A publicação é feita por um botão no GitHub (aba Actions) e, depois da primeira vez, acontece sozinha a cada mudança.
+
+### Opção paga e mais rápida: servidor próprio com HTTPS automático
 
 1. Contrate um servidor Ubuntu com 4 vCPU e 8 GB (Hetzner, DigitalOcean, Contabo).
 2. Aponte um subdomínio (ex.: `studio.seudominio.com`) para o IP do servidor.

@@ -1,0 +1,40 @@
+# Publica o ALL WIN STUDIO no Hugging Face Spaces (CPU gratuita).
+# Pelo iPhone: GitHub > aba Actions > "Publicar ALL WIN STUDIO no Hugging Face" > Run workflow.
+name: Publicar ALL WIN STUDIO no Hugging Face
+
+on:
+  workflow_dispatch:
+    inputs:
+      space:
+        description: "Nome do espaço no Hugging Face"
+        default: "allwin-studio"
+        required: true
+      private:
+        description: "Espaço privado? (true exige login no Hugging Face para abrir)"
+        default: "false"
+        required: true
+  push:
+    branches: [main]
+    paths: ["studio/**"]
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install "huggingface_hub>=0.30"
+      - name: Publicar
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          STUDIO_ACCESS_CODE: ${{ secrets.STUDIO_ACCESS_CODE }}
+          STUDIO_SECRET_KEY: ${{ secrets.STUDIO_SECRET_KEY }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          SPACE_NAME: ${{ github.event.inputs.space || 'allwin-studio' }}
+          SPACE_PRIVATE: ${{ github.event.inputs.private || 'false' }}
+        run: python studio/deploy/huggingface/publish.py
