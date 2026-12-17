@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0a0a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="All Win Studio">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="styles.css">
+<title>ALL WIN STUDIO</title>
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+
+<header class="top">
+  <div class="mark">
+    <span class="mark-small">ALL WIN</span>
+    <span class="mark-big">Studio</span>
+  </div>
+  <button class="ghost hidden" id="historyBtn" aria-label="Edições anteriores">Histórico</button>
+</header>
+
+<!-- Entrada -->
+<section id="login" class="screen">
+  <p class="lead">Seu estúdio particular de edição.<br>Entre com o seu código.</p>
+  <form id="loginForm" class="card">
+    <label class="label" for="code">Código de acesso</label>
+    <input id="code" type="password" autocomplete="current-password" inputmode="text" required>
+    <button class="primary" type="submit">Entrar</button>
+    <p class="error" id="loginError"></p>
+  </form>
+</section>
+
+<!-- Criação -->
+<main id="studio" class="screen hidden">
+  <p class="lead">Envie sua fala e o estilo que te inspira.<br>O estúdio cuida do resto.</p>
+
+  <article class="card drop" data-kind="original">
+    <div class="step">1</div>
+    <div class="drop-body">
+      <h2>Sua gravação</h2>
+      <p class="hint">O vídeo com a sua fala, direto do rolo da câmera.</p>
+      <label class="pick">
+        <input type="file" accept="video/*" hidden>
+        <span>Escolher vídeo</span>
+      </label>
+      <div class="file hidden">
+        <video muted playsinline preload="metadata"></video>
+        <div class="file-info">
+          <strong class="file-name"></strong>
+          <span class="file-meta"></span>
+          <div class="bar"><i></i></div>
+          <button class="link change" type="button">Trocar</button>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <article class="card drop" data-kind="reference">
+    <div class="step">2</div>
+    <div class="drop-body">
+      <h2>Referência de estilo</h2>
+      <p class="hint">Um vídeo com a edição que você quer reproduzir.</p>
+      <label class="pick">
+        <input type="file" accept="video/*" hidden>
+        <span>Escolher referência</span>
+      </label>
+      <div class="file hidden">
+        <video muted playsinline preload="metadata"></video>
+        <div class="file-info">
+          <strong class="file-name"></strong>
+          <span class="file-meta"></span>
+          <div class="bar"><i></i></div>
+          <button class="link change" type="button">Trocar</button>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <article class="card">
+    <div class="step">3</div>
+    <div class="drop-body">
+      <h2>Seu toque</h2>
+      <p class="hint">Opcional. Diga o que quer diferente da referência.</p>
+      <textarea id="instructions" rows="3" placeholder="Ex.: legenda dourada, mais dinâmico, formato Reels"></textarea>
+      <div class="chips">
+        <button type="button" class="chip">legenda dourada</button>
+        <button type="button" class="chip">mais dinâmico</button>
+        <button type="button" class="chip">sem legenda</button>
+        <button type="button" class="chip">mais quente</button>
+        <button type="button" class="chip">preto e branco</button>
+        <button type="button" class="chip">formato Reels</button>
+        <button type="button" class="chip">manter pausas</button>
+      </div>
+    </div>
+  </article>
+
+  <button class="primary big" id="startBtn" disabled>Iniciar edição</button>
+  <p class="hint center" id="startHint">Envie os dois vídeos para liberar a edição.</p>
+</main>
+
+<!-- Processamento e resultado -->
+<section id="job" class="screen hidden">
+  <button class="link back" id="newBtn" type="button">‹ Nova edição</button>
+
+  <article class="card" id="progressCard">
+    <h2 id="jobTitle">Editando com carinho</h2>
+    <p class="hint" id="jobStage">Na fila</p>
+    <div class="bar big"><i id="jobBar"></i></div>
+    <ol class="stages" id="stages"></ol>
+    <p class="hint small">Pode fechar o app. A edição continua na nuvem e fica aqui esperando por você.</p>
+  </article>
+
+  <article class="card hidden" id="resultCard">
+    <h2>Seu vídeo está pronto</h2>
+    <div class="player"><video id="resultVideo" controls playsinline preload="metadata"></video></div>
+    <p class="hint" id="resultMeta"></p>
+    <div class="actions">
+      <button class="primary" id="saveBtn" type="button">Salvar no iPhone</button>
+      <a class="secondary" id="downloadLink" href="#">Baixar arquivo</a>
+      <a class="link hidden" id="srtLink" href="#">Baixar legendas (.srt)</a>
+    </div>
+  </article>
+
+  <article class="card hidden" id="errorCard">
+    <h2>A edição parou no meio</h2>
+    <p class="error" id="errorText"></p>
+    <button class="secondary" id="retryBtn" type="button">Tentar de novo</button>
+  </article>
+
+  <article class="card hidden" id="insightCard">
+    <h2>O que o estúdio percebeu</h2>
+    <h3>Na referência</h3>
+    <p id="styleSummary"></p>
+    <ul class="facts" id="styleFacts"></ul>
+    <h3 class="transcript-title hidden">Na sua fala</h3>
+    <p class="transcript hidden" id="transcript"></p>
+    <ul class="notes" id="notes"></ul>
+  </article>
+</section>
+
+<!-- Histórico -->
+<section id="history" class="screen hidden">
+  <button class="link back" id="closeHistory" type="button">‹ Voltar</button>
+  <h2 class="section-title">Edições anteriores</h2>
+  <ul id="historyList" class="history"></ul>
+</section>
+
+<script src="app.js"></script>
+</body>
+</html>

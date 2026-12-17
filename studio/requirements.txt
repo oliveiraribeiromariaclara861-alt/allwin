@@ -1,0 +1,6 @@
+fastapi==0.115.12
+uvicorn[standard]==0.34.2
+pydantic>=2.9,<3
+anthropic>=2.22
+faster-whisper==1.2.1
+boto3>=1.35

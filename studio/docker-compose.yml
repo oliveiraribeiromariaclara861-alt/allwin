@@ -1,0 +1,18 @@
+# Para rodar num servidor próprio (Hetzner, DigitalOcean, Contabo...) com HTTPS automático.
+services:
+  studio:
+    build: .
+    env_file: .env
+    volumes:
+      - studio-data:/data
+    restart: unless-stopped
+  caddy:
+    image: caddy:2
+    ports: ["80:80", "443:443"]
+    command: caddy reverse-proxy --from ${STUDIO_DOMAIN:-studio.seudominio.com} --to studio:8080
+    volumes:
+      - caddy-data:/data
+    restart: unless-stopped
+volumes:
+  studio-data:
+  caddy-data:
