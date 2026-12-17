@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mini app da paciente · Dra. Renata</title>
+<meta name="claude:search" content="Protótipo navegável de um aplicativo para pacientes de uma clínica de estética. A paciente vê seu cashback, histórico de procedimentos com valores e parcelas, checklist de cuidados em casa que vale pontos, registro de resultado com fotos e depoimento, e um programa de indicação. Visual em vermelho cereja brilhante com uma boca animada mandando beijo na abertura.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--red:#7B1712;--deep:#4A0E0C;--red2:#A3322A;--pink:#EED6D2;--bg:#F8F5F4;--ink:#2B1B1C;--mut:#6E4D4A;--gold:#C6A15B;--line:#F1E3E0}
+*{box-sizing:border-box;min-width:0;font-variant-numeric:lining-nums}
+body{margin:0;background:#E9DEDB;color:var(--ink);font:15px/1.45 Inter,system-ui,sans-serif;min-height:100vh;display:flex;justify-content:center;align-items:center}
+.phone{width:390px;height:844px;background:var(--bg);border-radius:44px;overflow:hidden;position:relative;box-shadow:0 30px 80px rgba(74,14,12,.25);display:flex;flex-direction:column}
+@media(max-width:500px){body{display:block;background:var(--bg)}.phone{width:100%;height:100vh;height:100dvh;border-radius:0;box-shadow:none}}
+h1{margin:0;font:500 34px/1.1 'Cormorant Garamond',serif}h1 i,.it{font-style:italic;color:var(--red)}
+.serif{font-family:'Cormorant Garamond',serif;font-weight:600;line-height:1}
+.kick{font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--mut)}
+.scr{display:none;flex:1;flex-direction:column;overflow:hidden}.scr.on{display:flex}
+.body{flex:1;overflow-y:auto;padding:28px 22px 18px;display:flex;flex-direction:column;gap:16px}
+.card{background:#fff;border-radius:20px;padding:16px 18px}
+.red{background:var(--red);color:var(--bg);border-radius:22px;padding:20px}
+button{font:inherit;cursor:pointer}button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.btn{height:54px;border-radius:27px;border:0;background:var(--red);color:#fff;font-weight:600;font-size:15px;width:100%}
+.btn.out{background:transparent;border:1.5px solid var(--red);color:var(--red)}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+nav{background:#fff;border-top:1px solid var(--pink);padding:8px 10px 22px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+nav button{border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:4px;padding:6px 0;color:#8C7470;font-size:11px}nav button.on{color:var(--red);font-weight:600}
+.boca{transform-origin:50% 55%;animation:beijo 3.4s ease-in-out infinite}.flutua{animation:flutua 5s ease-in-out infinite}.brilho{animation:brilho 3.4s ease-in-out infinite}.sombra{animation:sombra 5s ease-in-out infinite}
+@keyframes beijo{0%,60%,100%{transform:scale(1,1)}70%{transform:scale(.9,1.08)}78%{transform:scale(.86,1.12)}88%{transform:scale(1.04,.97)}}
+@keyframes flutua{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-12px) rotate(2deg)}}
+@keyframes brilho{0%,100%{opacity:.85}50%{opacity:.45}}@keyframes sombra{0%,100%{transform:scale(1);opacity:.22}50%{transform:scale(.82);opacity:.12}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <radialGradient id="gS" cx="45%" cy="35%" r="75%"><stop offset="0" stop-color="#9E241B"/><stop offset=".55" stop-color="#76150F"/><stop offset="1" stop-color="#3E0A08"/></radialGradient>
+    <radialGradient id="gI" cx="50%" cy="30%" r="80%"><stop offset="0" stop-color="#A52A20"/><stop offset=".5" stop-color="#7B1712"/><stop offset="1" stop-color="#400F0F"/></radialGradient>
+    <symbol id="lips" viewBox="0 0 200 126">
+      <path d="M14 61 C40 62 70 59 100 66 C130 59 160 62 186 61 C160 74 130 78 100 78 C70 78 40 74 14 61 Z" fill="#210F11"/>
+      <path d="M8 62 C30 40 60 16 84 20 C92 21 96 30 100 30 C104 30 108 21 116 20 C140 16 170 40 192 62 C162 63 132 60 100 67 C68 60 38 63 8 62 Z" fill="url(#gS)"/>
+      <path d="M8 62 C38 70 68 68 100 74 C132 68 162 70 192 62 C178 92 142 116 100 116 C58 116 22 92 8 62 Z" fill="url(#gI)"/>
+      <g class="brilho" fill="#fff"><path d="M128 34 C138 31 150 34 156 40 C148 41 138 40 128 34 Z"/><path d="M60 88 C68 84 78 85 82 90 C74 93 66 92 60 88 Z"/><path d="M124 92 C134 88 146 90 150 96 C141 99 131 98 124 92 Z"/><path d="M156 96 L160 92 L163 100 Z" opacity=".7"/></g>
+    </symbol>
+  </defs>
+</svg>
+
+<main class="phone">
+
+<!-- ABERTURA -->
+<section class="scr on" id="abertura">
+  <div class="body" style="align-items:center;justify-content:space-between;padding:56px 28px 44px">
+    <div style="display:flex;flex-direction:column;align-items:center;gap:8px">
+      <div class="serif" style="width:44px;height:44px;border-radius:50%;border:1.5px solid var(--gold);display:flex;align-items:center;justify-content:center;font-size:26px;font-style:italic;color:var(--red)">R</div>
+      <span class="kick" style="letter-spacing:2.5px">Renata V Biolchi · Estética Avançada</span>
+    </div>
+    <div style="display:flex;flex-direction:column;align-items:center;gap:6px">
+      <div class="flutua"><svg class="boca" width="300" height="190" role="img" aria-label="Boca vermelha animada mandando um beijo"><use href="#lips"/></svg></div>
+      <div class="sombra" style="width:180px;height:14px;border-radius:50%;background:var(--deep);filter:blur(6px)"></div>
+    </div>
+    <div style="display:flex;flex-direction:column;align-items:center;gap:22px;width:100%">
+      <h1 style="font-size:38px;text-align:center">Seu cuidado<br>continua <i>em você</i></h1>
+      <p style="margin:0;color:var(--mut);text-align:center;max-width:290px">Seus tratamentos, seu cashback e seus cuidados de casa num só lugar.</p>
+      <button class="btn" data-go="inicio">Entrar</button>
+    </div>
+  </div>
+</section>
+
+<!-- INÍCIO -->
+<section class="scr" id="inicio">
+  <div class="body" style="gap:18px">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <div style="display:flex;align-items:center;gap:10px">
+        <div class="serif" style="width:40px;height:40px;border-radius:50%;border:1.5px solid var(--gold);display:flex;align-items:center;justify-content:center;font-size:24px;font-style:italic;color:var(--red)">R</div>
+        <div style="display:flex;flex-direction:column;font-size:11px;color:var(--mut)"><span class="kick">Renata V Biolchi</span><span>Estética Avançada</span></div>
+      </div>
+      <button aria-label="Notificações" style="width:44px;height:44px;border-radius:50%;border:0;background:#fff;position:relative;display:flex;align-items:center;justify-content:center">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#7B1712" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg>
+        <span style="position:absolute;top:10px;right:11px;width:8px;height:8px;border-radius:50%;background:var(--red2)"></span>
+      </button>
+    </div>
+    <div style="position:relative">
+      <h1>Olá, <i>Juliana</i><br>seu brilho continua aqui.</h1>
+      <div class="flutua" style="position:absolute;top:-6px;right:0"><svg class="boca" width="84" height="53" aria-hidden="true"><use href="#lips"/></svg></div>
+    </div>
+    <div class="red" style="display:flex;flex-direction:column;gap:10px">
+      <span class="kick" style="color:var(--pink)">Seu cashback</span>
+      <div style="display:flex;align-items:baseline;gap:8px;flex-wrap:wrap"><span class="serif" style="font-size:44px">R$ 180</span><span style="font-size:12px;color:var(--pink)">para o próximo procedimento</span></div>
+      <div style="height:6px;border-radius:3px;background:rgba(248,245,244,.25)"><div style="width:62%;height:6px;border-radius:3px;background:var(--gold)"></div></div>
+      <span style="font-size:12px">Válido por mais <b>56 dias</b> · até 11/02/2027</span>
+    </div>
+    <div class="card" style="display:flex;gap:14px;align-items:center">
+      <div style="width:48px;height:48px;border-radius:14px;background:var(--pink);display:flex;align-items:center;justify-content:center;flex-shrink:0"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#7B1712" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></div>
+      <div style="display:flex;flex-direction:column;gap:2px"><span style="font-size:12px;color:var(--mut)">Próximo cuidado na clínica</span><b>Retoque de toxina botulínica</b><span style="font-size:12px;color:var(--red2);font-weight:500">Em 12 dias · sugerido 29/12</span></div>
+    </div>
+    <button class="card" data-go="cuidados" style="border:0;text-align:left;display:flex;flex-direction:column;gap:10px">
+      <span style="display:flex;justify-content:space-between;width:100%"><b>Seus cuidados de hoje</b><span id="resumo" style="font-size:12px;color:var(--red);font-weight:600"></span></span>
+      <span id="barras" style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;width:100%"></span>
+      <span style="font-size:12px;color:var(--mut)">Complete e ganhe <b style="color:var(--red)">+20 pontos</b></span>
+    </button>
+    <div class="g2">
+      <div style="background:var(--pink);border-radius:18px;padding:14px"><span class="serif" style="font-size:30px;color:var(--red);display:block">340</span><span style="font-size:12px">pontos de cuidado</span></div>
+      <button data-go="indique" style="background:var(--red2);border:0;border-radius:18px;padding:14px;text-align:left;color:#fff"><span class="serif" style="font-size:30px;display:block">2</span><span style="font-size:12px">amigas indicadas</span></button>
+    </div>
+    <p style="margin:0;font-size:12px;color:#8C7470;text-align:center">Nomes e valores de exemplo</p>
+  </div>
+</section>
+
+<!-- TRATAMENTOS -->
+<section class="scr" id="tratamentos">
+  <div class="body">
+    <div><span class="kick">Sua jornada</span><h1>Meus <i>tratamentos</i></h1></div>
+    <div class="g3">
+      <div class="card" style="padding:12px;border-radius:16px"><span class="serif" style="font-size:26px;color:var(--red);display:block">3</span><span style="font-size:11px;color:var(--mut)">procedimentos</span></div>
+      <div class="card" style="padding:12px;border-radius:16px"><span class="serif" style="font-size:26px;color:var(--red);display:block">4/6</span><span style="font-size:11px;color:var(--mut)">parcelas pagas</span></div>
+      <div class="card" style="padding:12px;border-radius:16px"><span class="serif" style="font-size:26px;color:var(--red);display:block">R$ 180</span><span style="font-size:11px;color:var(--mut)">em cashback</span></div>
+    </div>
+    <div id="lista" style="display:flex;flex-direction:column;gap:12px"></div>
+    <div style="background:var(--pink);border-radius:18px;padding:14px 16px;font-size:12px;color:#4A3230">Você vai receber um lembrete <b>7 dias antes</b> do seu próximo retoque.</div>
+  </div>
+</section>
+
+<!-- CUIDADOS -->
+<section class="scr" id="cuidados">
+  <div class="body">
+    <div><span class="kick">Pós toxina botulínica</span><h1>Cuidados <i>em casa</i></h1></div>
+    <div id="dias" style="display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px"></div>
+    <div id="tarefas" class="card" style="padding:8px 6px;display:flex;flex-direction:column"></div>
+    <div class="red" style="display:flex;justify-content:space-between;align-items:center;padding:16px 18px;border-radius:20px">
+      <div><span style="font-size:12px;color:var(--pink)">Pontos de hoje</span><div class="serif" style="font-size:32px"><span id="pts">10</span> <span style="font-size:16px;font-weight:500">/ 20</span></div></div>
+      <span id="msg" style="font-size:12px;max-width:150px;text-align:right"></span>
+    </div>
+    <button class="btn out" data-go="resultado" style="height:52px;font-size:14px">Concluí meu protocolo · registrar resultado</button>
+  </div>
+</section>
+
+<!-- RESULTADO -->
+<section class="scr" id="resultado">
+  <div class="body" style="gap:14px;padding-top:22px">
+    <button data-go="cuidados" aria-label="Voltar" style="width:44px;height:44px;border-radius:50%;border:0;background:#fff;display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#7B1712" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <div><span class="kick">Protocolo concluído</span><h1 style="font-size:32px">Mostre o seu <i>brilho</i></h1></div>
+    <div class="g2">
+      <label style="display:flex;flex-direction:column;gap:6px;text-align:center;font-size:11px;color:var(--mut)"><span id="fa" style="aspect-ratio:3/4;border-radius:18px;background:var(--pink) center/cover;display:flex;align-items:center;justify-content:center;font-size:12px;color:#4A3230">Toque para<br>foto antes</span>29/09<input type="file" accept="image/*" data-p="fa" hidden></label>
+      <label style="display:flex;flex-direction:column;gap:6px;text-align:center;font-size:11px;color:var(--mut)"><span id="fd" style="aspect-ratio:3/4;border-radius:18px;background:#F1DDD9 center/cover;display:flex;align-items:center;justify-content:center;font-size:12px;color:#4A3230">Toque para<br>foto depois</span>Hoje<input type="file" accept="image/*" data-p="fd" hidden></label>
+    </div>
+    <div class="card" style="display:flex;flex-direction:column;gap:10px">
+      <b>Como você se sente com o resultado?</b>
+      <div id="stars" style="display:flex;gap:4px"></div>
+      <label for="dep" style="font-size:12px;color:var(--mut)">Conte em uma frase</label>
+      <textarea id="dep" rows="2" style="border:1px solid var(--pink);border-radius:12px;padding:10px;font:16px Inter,sans-serif;background:#FBF7F3;resize:none">Me olhei no espelho e me reconheci de novo.</textarea>
+      <label style="display:flex;gap:10px;font-size:12px;color:#4A3230"><input id="aut" type="checkbox" checked style="width:18px;height:18px;accent-color:var(--red);margin:0;flex-shrink:0">Autorizo a Dra. Renata a usar meu resultado e depoimento nas redes da clínica</label>
+    </div>
+    <button class="btn" id="enviar">Enviar e ganhar +50 pontos</button>
+  </div>
+</section>
+
+<!-- INDIQUE -->
+<section class="scr" id="indique">
+  <div class="body">
+    <div><span class="kick">Cuidado que se espalha</span><h1>Indique e <i>ganhe</i></h1></div>
+    <div class="red" style="display:flex;flex-direction:column;gap:12px">
+      <span style="font-size:14px;line-height:1.5">Cada amiga que você indicar e fechar um procedimento soma <b>R$ 100 de cashback</b> para você. E ela ganha <b>10% off</b> na primeira visita.</span>
+      <div style="background:rgba(248,245,244,.12);border:1px dashed var(--gold);border-radius:14px;padding:12px 14px;display:flex;justify-content:space-between;align-items:center">
+        <div><span class="kick" style="font-size:10px;color:var(--pink);display:block">Seu código</span><span style="font-size:18px;font-weight:600;letter-spacing:2px">JULI-RVB</span></div>
+        <button id="copiar" style="height:40px;padding:0 14px;border-radius:20px;border:0;background:var(--bg);color:var(--red);font-size:12px;font-weight:600">Copiar</button>
+      </div>
+    </div>
+    <div class="g2">
+      <button class="btn" style="background:var(--red2);height:52px;font-size:14px">WhatsApp</button>
+      <button class="btn out" style="height:52px;font-size:14px;border-color:var(--red2)">Compartilhar</button>
+    </div>
+    <b>Suas indicações</b>
+    <div id="amigas" style="display:flex;flex-direction:column;gap:10px;margin-top:-6px"></div>
+    <div style="background:var(--pink);border-radius:18px;padding:14px 16px;display:flex;justify-content:space-between;align-items:center"><span style="font-size:13px">Ganho com indicações</span><span class="serif" style="font-size:26px;color:var(--red)">R$ 200</span></div>
+  </div>
+</section>
+
+<nav id="nav" hidden></nav>
+
+<div id="toast" style="position:absolute;left:50%;bottom:110px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:20px;font-size:13px;opacity:0;transition:opacity .3s;pointer-events:none;white-space:nowrap"></div>
+</main>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const ic={inicio:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',tratamentos:'<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/>',cuidados:'<path d="M12 21s-8-4.5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 6.5-8 11-8 11z"/>',indique:'<rect x="3" y="8" width="18" height="13" rx="2"/><path d="M12 8v13M3 12h18M12 8c-2-4-6-4-6-1.5S9 8 12 8zm0 0c2-4 6-4 6-1.5S15 8 12 8z"/>'};
+const nomes={inicio:'Início',tratamentos:'Tratamentos',cuidados:'Cuidados',indique:'Indicar'};
+const nav=$('nav');
+nav.innerHTML=Object.keys(ic).map(k=>`<button data-go="${k}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ic[k]}</svg>${nomes[k]}</button>`).join('');
+
+const go=id=>{
+  document.querySelectorAll('.scr').forEach(s=>s.classList.toggle('on',s.id===id));
+  nav.hidden=!(id in ic);
+  nav.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.go===id));
+  const b=document.querySelector('#'+id+' .body'); if(b) b.scrollTop=0;
+};
+document.addEventListener('click',e=>{const t=e.target.closest('[data-go]');if(t)go(t.dataset.go)});
+
+const toast=t=>{const el=$('toast');el.textContent=t;el.style.opacity=1;clearTimeout(toast.h);toast.h=setTimeout(()=>el.style.opacity=0,1800)};
+
+/* Tratamentos */
+const trat=[
+  ['Toxina botulínica · terço superior','29/09/2026','R$ 1.200','6x R$ 200','R$ 120','Retoque em 12 dias',1],
+  ['Preenchimento labial','14/08/2026','R$ 1.500','À vista','R$ 60','Concluído',0],
+  ['Bioestimulador de colágeno','02/06/2026','R$ 2.400','4x R$ 600','Usado','Concluído',0]];
+const col=(l,v,c)=>`<div><span style="font-size:10px;letter-spacing:1px;text-transform:uppercase;color:#8C7470;display:block">${l}</span><b style="font-size:13px;${c?'color:#7B1712':''}">${v}</b></div>`;
+$('lista').innerHTML=trat.map(t=>`<div class="card" style="display:flex;flex-direction:column;gap:10px">
+  <div style="display:flex;justify-content:space-between;gap:10px;align-items:flex-start"><div><b>${t[0]}</b><div style="font-size:12px;color:#6E4D4A">${t[1]}</div></div>
+  <span style="font-size:11px;font-weight:600;padding:5px 10px;border-radius:20px;white-space:nowrap;background:${t[6]?'#F3E3DF':'#EAF0E6'};color:${t[6]?'#7B1712':'#3E5A35'}">${t[5]}</span></div>
+  <div style="height:1px;background:#F1E3E0"></div>
+  <div class="g3">${col('Valor',t[2])}${col('Pagamento',t[3])}${col('Cashback',t[4],1)}</div></div>`).join('');
+
+/* Cuidados */
+const tar=[['Sem deitar por 4 horas','Mantenha a cabeça elevada após a aplicação'],['Nada de massagear a região','Evite pressionar ou esfregar a pele'],['Sem academia hoje','Exercício intenso só depois de 24 horas'],['Protetor solar FPS 50','Reaplique a cada 3 horas']];
+const feito=[true,true,false,false];let dia=2;
+const check='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>';
+const drawC=()=>{
+  $('dias').innerHTML=[1,2,3,4,5,6,7].map(n=>`<button data-dia="${n}" aria-label="Dia ${n}" style="height:58px;border-radius:14px;padding:0;display:flex;flex-direction:column;align-items:center;justify-content:center;border:${n===dia?'0':'1px solid #EED6D2'};background:${n===dia?'#7B1712':n<dia?'#EED6D2':'#fff'};color:${n===dia?'#fff':'#4A3230'}"><span style="font-size:10px">Dia</span><b style="font-size:17px">${n}</b></button>`).join('');
+  $('tarefas').innerHTML=tar.map((t,i)=>`<button data-t="${i}" aria-pressed="${feito[i]}" style="display:flex;align-items:center;gap:14px;padding:12px;border:0;background:none;text-align:left;min-height:60px">
+    <span style="width:26px;height:26px;border-radius:50%;flex-shrink:0;border:1.5px solid #7B1712;background:${feito[i]?'#7B1712':'#fff'};display:flex;align-items:center;justify-content:center">${feito[i]?check:''}</span>
+    <span style="flex:1"><b style="font-size:14px;display:block">${t[0]}</b><span style="font-size:12px;color:#6E4D4A">${t[1]}</span></span>
+    <span style="font-size:11px;font-weight:600;color:#A3322A;white-space:nowrap">+5 pts</span></button>`).join('');
+  const n=feito.filter(Boolean).length;
+  $('pts').textContent=n*5;
+  $('msg').textContent=n===4?'Dia completo! Sua pele agradece.':`Faltam ${4-n} cuidados para fechar o dia`;
+  $('resumo').textContent=`${n} de 4`;
+  $('barras').innerHTML=feito.map(f=>`<span style="height:6px;border-radius:3px;background:${f?'#7B1712':'#EED6D2'}"></span>`).join('');
+};
+$('dias').addEventListener('click',e=>{const b=e.target.closest('[data-dia]');if(b){dia=+b.dataset.dia;drawC()}});
+$('tarefas').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b)return;const i=+b.dataset.t;feito[i]=!feito[i];drawC();if(feito[i])toast('+5 pontos de cuidado')});
+drawC();
+
+/* Resultado */
+let nota=5;
+const drawS=()=>{$('stars').innerHTML=[1,2,3,4,5].map(n=>`<button data-s="${n}" aria-label="${n} estrelas" style="width:44px;height:44px;border:0;background:none;padding:0"><svg width="28" height="28" viewBox="0 0 24 24" fill="${n<=nota?'#A3322A':'none'}" stroke="#A3322A" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg></button>`).join('')};
+$('stars').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(b){nota=+b.dataset.s;drawS()}});drawS();
+document.querySelectorAll('input[type=file]').forEach(inp=>inp.addEventListener('change',()=>{const f=inp.files[0];if(!f)return;const el=$(inp.dataset.p);el.style.backgroundImage=`url(${URL.createObjectURL(f)})`;el.textContent=''}));
+$('enviar').addEventListener('click',()=>{toast('Resultado enviado · +50 pontos');setTimeout(()=>go('inicio'),1200)});
+
+/* Indique */
+const am=[['Mariana','Fechou preenchimento','+R$ 100',1],['Carol','Fechou bioestimulador','+R$ 100',1],['Paula','Agendou avaliação','Aguardando',0]];
+$('amigas').innerHTML=am.map(a=>`<div class="card" style="padding:12px 14px;border-radius:18px;display:flex;align-items:center;gap:12px"><div class="serif" style="width:40px;height:40px;border-radius:50%;background:#EED6D2;display:flex;align-items:center;justify-content:center;font-size:20px;color:#7B1712;flex-shrink:0">${a[0][0]}</div><div style="flex:1"><b style="font-size:14px;display:block">${a[0]}</b><span style="font-size:12px;color:#6E4D4A">${a[1]}</span></div><b style="font-size:13px;color:${a[3]?'#3E5A35':'#8C7470'}">${a[2]}</b></div>`).join('');
+$('copiar').addEventListener('click',async()=>{try{await navigator.clipboard.writeText('JULI-RVB');toast('Código copiado')}catch(e){toast('Código: JULI-RVB')}});
+}
+</script>
+</body>
+</html>
