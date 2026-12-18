@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Produto de Essência · Maria Clara</title>
+<meta name="description" content="Descubra o produto digital que combina com o jeito que você funciona, pela leitura do seu temperamento.">
+<meta property="og:title" content="Produto de Essência">
+<meta property="og:description" content="Descubra o produto digital que combina com o seu temperamento.">
+<meta name="theme-color" content="#15294D">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Pinyon+Script&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --creme:#FAF7F2;--branco:#FFFFFF;--marinho:#15294D;--madeira:#7E4C22;--espresso:#3E2513;
+  --ouro:#C9A15A;--tinta:#1F1A18;--cinza:#6B6460;--linha:#E7E0D6;--suave:#F2ECE3;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:Manrope,system-ui,sans-serif;background:var(--creme);color:var(--tinta);line-height:1.6;min-height:100vh;overflow-x:hidden}
+.bg{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.orb{position:absolute;border-radius:50%;filter:blur(60px);opacity:.35;animation:float 18s ease-in-out infinite}
+.orb.a{width:340px;height:340px;background:#15294D;top:-120px;right:-120px}
+.orb.b{width:300px;height:300px;background:#C9A15A;bottom:-120px;left:-110px;animation-delay:-6s;opacity:.28}
+.orb.c{width:220px;height:220px;background:#7E4C22;top:40%;left:60%;animation-delay:-11s;opacity:.18}
+@keyframes float{0%,100%{transform:translate(0,0)}50%{transform:translate(-30px,40px)}}
+.wrap{position:relative;z-index:1;max-width:560px;margin:0 auto;padding:22px 20px 90px}
+header.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+.brand{font-family:'Playfair Display',serif;font-size:15px;letter-spacing:.14em;text-transform:uppercase;color:var(--marinho)}
+.brand span{font-family:'Pinyon Script',cursive;text-transform:none;letter-spacing:0;font-size:22px;color:var(--madeira);margin-left:4px}
+.link{background:none;border:none;color:var(--cinza);font:inherit;font-size:13px;text-decoration:underline;cursor:pointer}
+.screen{display:none;animation:in .45s ease}
+.screen.on{display:block}
+@keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.kicker{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--madeira);font-weight:700}
+h1{font-family:'Playfair Display',serif;font-weight:500;font-size:38px;line-height:1.12;color:var(--marinho);margin:12px 0 14px}
+h1 em,h2 em{font-style:italic;color:var(--madeira)}
+h2{font-family:'Playfair Display',serif;font-weight:500;font-size:26px;line-height:1.2;color:var(--marinho);margin:6px 0 12px}
+h3{font-family:'Playfair Display',serif;font-weight:600;font-size:19px;color:var(--marinho);margin-bottom:8px}
+p{margin-bottom:12px}
+.lead{font-size:17px;color:#3b3532}
+.muted{color:var(--cinza);font-size:14px}
+b,strong{font-weight:700;color:var(--espresso)}
+.btn{display:block;width:100%;border:none;border-radius:16px;padding:17px 20px;font:700 16px Manrope,sans-serif;cursor:pointer;text-align:center;text-decoration:none;transition:transform .15s,opacity .2s}
+.btn:active{transform:scale(.98)}
+.btn.main{background:var(--marinho);color:#fff;box-shadow:0 10px 30px -12px rgba(21,41,77,.6)}
+.btn.wood{background:var(--madeira);color:#fff}
+.btn.ghost{background:transparent;color:var(--marinho);border:1.5px solid var(--marinho)}
+.btn[disabled]{opacity:.35;pointer-events:none}
+.card{background:rgba(255,255,255,.82);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--linha);border-radius:22px;padding:22px;margin:16px 0;box-shadow:0 14px 40px -28px rgba(31,26,24,.45)}
+.card.dark{background:var(--marinho);color:#E9ECF3;border:none}
+.card.dark h2,.card.dark h3{color:#fff}
+.card.dark b{color:var(--ouro)}
+.card.wood{background:var(--espresso);color:#F1E7DC;border:none}
+.card.wood h2,.card.wood h3{color:#fff}
+.card.wood b{color:var(--ouro)}
+.steps-mini{list-style:none;margin:18px 0}
+.steps-mini li{display:flex;gap:12px;align-items:flex-start;margin-bottom:12px}
+.dot{flex:0 0 28px;height:28px;border-radius:50%;background:var(--suave);color:var(--marinho);display:grid;place-items:center;font-weight:700;font-size:13px}
+/* quiz */
+.progress{height:6px;background:var(--linha);border-radius:9px;overflow:hidden;margin:6px 0 8px}
+.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--marinho),var(--madeira));transition:width .4s}
+.stage{display:flex;justify-content:space-between;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--cinza);font-weight:600}
+.q{font-family:'Playfair Display',serif;font-size:24px;line-height:1.25;color:var(--marinho);margin:22px 0 6px}
+.hint{color:var(--cinza);font-size:14px;margin-bottom:18px}
+.opts{display:flex;flex-direction:column;gap:10px;margin-bottom:20px}
+.opt{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:#fff;border:1.5px solid var(--linha);border-radius:16px;padding:15px 16px;font:500 15px Manrope,sans-serif;color:var(--tinta);cursor:pointer;transition:all .18s}
+.opt .r{flex:0 0 20px;height:20px;border-radius:50%;border:2px solid #cfc6ba;transition:all .18s}
+.opt.sel{border-color:var(--marinho);background:#F3F5FA}
+.opt.sel .r{border-color:var(--marinho);background:radial-gradient(circle,var(--marinho) 45%,transparent 50%)}
+textarea,input[type=text]{width:100%;border:1.5px solid var(--linha);border-radius:16px;padding:15px 16px;font:500 16px Manrope,sans-serif;background:#fff;color:var(--tinta);resize:none;margin-bottom:8px}
+textarea:focus,input:focus{outline:none;border-color:var(--marinho)}
+.ex{font-size:13px;color:var(--cinza);margin-bottom:20px}
+.nav{display:flex;gap:10px}
+.nav .btn{flex:1}
+.nav .btn.back{flex:0 0 96px}
+/* loading */
+.loader{text-align:center;padding:70px 0}
+.ring{width:84px;height:84px;margin:0 auto 26px;border-radius:50%;border:3px solid var(--linha);border-top-color:var(--marinho);border-right-color:var(--madeira);animation:spin 1.1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.loadtxt{font-family:'Playfair Display',serif;font-size:20px;color:var(--marinho);min-height:60px}
+/* result */
+.star{position:relative;text-align:center;padding:30px 20px;border-radius:26px;background:linear-gradient(160deg,var(--marinho),#0d1a33);color:#fff;overflow:hidden;margin:14px 0}
+.star:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 0%,rgba(201,161,90,.35),transparent 60%)}
+.star *{position:relative}
+.star .kicker{color:var(--ouro)}
+.star .name{font-family:'Playfair Display',serif;font-size:36px;line-height:1.1;margin:10px 0 4px}
+.star .script{font-family:'Pinyon Script',cursive;font-size:30px;color:var(--ouro)}
+.star p{color:#DDE2EC;margin:12px 0 0}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:6px 12px;border-radius:99px;background:var(--suave);color:var(--madeira);margin:4px 4px 0 0}
+.bars{margin:14px 0 4px}
+.bar{margin-bottom:12px}
+.bar .lbl{display:flex;justify-content:space-between;font-size:13px;font-weight:600;margin-bottom:5px}
+.bar .t{height:9px;border-radius:9px;background:var(--suave);overflow:hidden}
+.bar .t i{display:block;height:100%;border-radius:9px;background:var(--marinho);width:0;transition:width 1.2s cubic-bezier(.2,.8,.2,1)}
+.bar.s .t i{background:#C9A15A}.bar.c .t i{background:#7E4C22}.bar.m .t i{background:#15294D}.bar.f .t i{background:#8A9BB0}
+.ideas{list-style:none;counter-reset:i}
+.ideas li{counter-increment:i;position:relative;padding:12px 0 12px 44px;border-bottom:1px solid var(--linha)}
+.ideas li:last-child{border:none}
+.ideas li:before{content:counter(i,decimal-leading-zero);position:absolute;left:0;top:12px;font-family:'Playfair Display',serif;font-size:20px;color:var(--madeira)}
+.ideas small{display:block;color:var(--cinza);font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+.promise{font-family:'Playfair Display',serif;font-size:21px;line-height:1.4;color:var(--marinho);border-left:3px solid var(--ouro);padding:4px 0 4px 16px;margin:10px 0 14px}
+.check{list-style:none}
+.check li{display:flex;gap:12px;padding:14px 0;border-bottom:1px solid var(--linha);cursor:pointer}
+.check li:last-child{border:none}
+.box{flex:0 0 24px;height:24px;border-radius:8px;border:2px solid #cfc6ba;display:grid;place-items:center;transition:all .2s;margin-top:2px}
+.check li.done .box{background:var(--marinho);border-color:var(--marinho)}
+.check li.done .box:after{content:"";width:6px;height:11px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.check li.done .ct{opacity:.55}
+.check .ct b{display:block}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;margin:18px 0 4px;scrollbar-width:none;position:sticky;top:0;z-index:5;background:linear-gradient(var(--creme) 80%,transparent);padding-top:8px}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:0 0 auto;border:1.5px solid var(--linha);background:#fff;border-radius:99px;padding:9px 15px;font:600 13px Manrope,sans-serif;color:var(--cinza);cursor:pointer}
+.tab.on{background:var(--marinho);border-color:var(--marinho);color:#fff}
+.pane{display:none}.pane.on{display:block;animation:in .35s ease}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.mini{background:var(--suave);border-radius:14px;padding:14px}
+.mini small{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--madeira);font-weight:700}
+.mini div{font-weight:600;font-size:14px;margin-top:4px;line-height:1.35}
+.next{display:flex;gap:14px;align-items:center}
+.next .n{flex:0 0 46px;height:46px;border-radius:14px;background:rgba(201,161,90,.18);color:var(--ouro);display:grid;place-items:center;font-family:'Playfair Display',serif;font-size:20px}
+.sig{text-align:center;margin-top:30px;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--cinza)}
+.sig span{font-family:'Pinyon Script',cursive;text-transform:none;letter-spacing:0;font-size:22px;color:var(--madeira)}
+.copy{background:none;border:1px solid var(--linha);border-radius:10px;padding:7px 12px;font:600 12px Manrope,sans-serif;color:var(--marinho);cursor:pointer}
+.toast{position:fixed;left:50%;bottom:24px;opacity:0;pointer-events:none;transform:translateX(-50%) translateY(80px);background:var(--tinta);color:#fff;padding:12px 18px;border-radius:12px;font-size:14px;transition:transform .3s,opacity .3s;z-index:20}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+@media print{
+  .bg,.tabs,.noprint,header.top .link,.toast{display:none!important}
+  body{background:#fff}
+  .pane{display:block!important;page-break-inside:avoid}
+  .card{box-shadow:none;break-inside:avoid}
+  .star{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .card.dark,.card.wood{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<div class="bg"><div class="orb a"></div><div class="orb b"></div><div class="orb c"></div></div>
+<div class="wrap">
+  <header class="top">
+    <div class="brand">Produto <span>de Essência</span></div>
+    <button class="link" id="restart" style="display:none">Refazer</button>
+  </header>
+
+  <!-- INTRO -->
+  <section class="screen on" id="s-intro">
+    <div class="kicker">Leitura comportamental</div>
+    <h1>O produto que você nasceu para vender já mora <em>no seu jeito de ser.</em></h1>
+    <p class="lead">O seu temperamento guarda a forma como você trabalha, decide, se cansa e se encanta. Quando o produto respeita isso, vender fica leve e entregar vira prazer.</p>
+    <div class="card">
+      <ul class="steps-mini">
+        <li><span class="dot">1</span><div><b>Responde com calma</b><span class="muted">Quatro etapas, uns 15 minutos. Responda pelo que você é, e deixe de lado o que acha que deveria ser.</span></div></li>
+        <li><span class="dot">2</span><div><b>Recebe na hora</b><span class="muted">O seu produto, o porquê dele combinar com você e o jeito de vender sem se esgotar.</span></div></li>
+        <li><span class="dot">3</span><div><b>Monta passo a passo</b><span class="muted">Com promessa escrita, oito ideias de conteúdo e o próximo degrau do seu negócio.</span></div></li>
+      </ul>
+      <button class="btn main" id="go">Quero descobrir o meu produto</button>
+    </div>
+    <p class="muted" style="text-align:center">Suas respostas ficam salvas só neste celular.</p>
+  </section>
+
+  <!-- QUIZ -->
+  <section class="screen" id="s-quiz">
+    <div class="stage"><span id="stg">Etapa 1 de 4</span><span id="stgname"></span></div>
+    <div class="progress"><i id="bar"></i></div>
+    <div id="qbox"></div>
+    <div class="nav">
+      <button class="btn ghost back" id="prev">Voltar</button>
+      <button class="btn main" id="next" disabled>Continuar</button>
+    </div>
+  </section>
+
+  <!-- LOADING -->
+  <section class="screen" id="s-load">
+    <div class="loader"><div class="ring"></div><div class="loadtxt" id="loadtxt">Lendo o seu temperamento...</div></div>
+  </section>
+
+  <!-- RESULT -->
+  <section class="screen" id="s-result"></section>
+
+  <div class="sig">Brindaremos <span>by Maria Clara</span></div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const $=s=>document.querySelector(s);
+const KEY='produto-essencia-v1';
+const STAGES=['Seu momento','Seu temperamento','Seu jeito de entregar','A sua cliente'];
+
+/* Perguntas. t: tipo (opt|text). Para opções: s,c,m,f = temperamento; fm = pontos nos formatos (g guia, k kit, a aula, mc minicurso, d desafio) */
+const Q=[
+ {st:0,id:'area',t:'text',q:'Com o que você trabalha hoje?',hint:'O conhecimento que você domina e as pessoas já te pedem.',ph:'Ex.: design de sobrancelhas, finanças para mães, confeitaria...'},
+ {st:0,id:'energia',t:'opt',q:'Entregar o que você vende hoje te deixa:',o:[
+   {l:'Com vontade de fazer mais',v:4},{l:'Satisfeita, mas no limite',v:3},{l:'Cansada',v:2},{l:'Esgotada',v:1}]},
+ {st:0,id:'tempo',t:'opt',q:'Quanto tempo por semana você tem de verdade para o digital?',o:[
+   {l:'Menos de 3 horas',v:1,fm:{g:2,k:2,a:1}},{l:'De 3 a 6 horas',v:2,fm:{a:2,k:1,mc:1}},{l:'De 6 a 10 horas',v:3,fm:{mc:2,d:1}},{l:'Mais de 10 horas',v:4,fm:{d:2,mc:1}}]},
+ {st:0,id:'digital',t:'opt',q:'Como está a sua história com produto digital?',o:[
+   {l:'Nunca criei nenhum',v:1,fm:{g:2,k:1,a:1}},{l:'Já comecei e travei no meio',v:2,fm:{k:2,a:1}},{l:'Já criei, mas vendeu pouco',v:3,fm:{a:1,d:2}},{l:'Já vendo e quero um produto que funcione melhor',v:4,fm:{mc:2,d:1}}]},
+ {st:0,id:'urgencia',t:'opt',q:'Do que o seu bolso precisa agora?',o:[
+   {l:'De um dinheiro rápido, nas próximas semanas',fm:{d:2,a:2}},{l:'De algo que venda todo dia, sem eu estar presente',fm:{g:2,k:2}},{l:'De um produto que me posicione como referência',fm:{mc:2,a:1}}]},
+
+ {st:1,id:'t1',t:'opt',q:'Quando chega numa festa onde conhece pouca gente, você:',o:[
+   {l:'Em dez minutos já está rindo com alguém',s:3},{l:'Procura quem organiza e já ajuda em alguma coisa',c:3},{l:'Observa bastante antes de se aproximar',m:3},{l:'Fica bem num cantinho, conversando com uma ou duas pessoas',f:3}]},
+ {st:1,id:'t2',t:'opt',q:'Diante de um projeto novo, o seu primeiro impulso é:',o:[
+   {l:'Contar para todo mundo, cheia de empolgação',s:3},{l:'Traçar a meta e começar ontem',c:3},{l:'Pesquisar tudo antes de dar o primeiro passo',m:3},{l:'Esperar ter certeza de que vale a pena',f:3}]},
+ {st:1,id:'t3',t:'opt',q:'O que mais te cansa numa semana de trabalho?',o:[
+   {l:'Rotina repetida, sempre igual',s:3},{l:'Gente lenta e coisa parada',c:3},{l:'Bagunça, pressa e trabalho mal feito',m:3},{l:'Pressão, conflito e cobrança',f:3}]},
+ {st:1,id:'t4',t:'opt',q:'As pessoas costumam te procurar porque você:',o:[
+   {l:'Anima e deixa tudo mais leve',s:3},{l:'Resolve e toma a frente',c:3},{l:'Enxerga detalhes que ninguém viu',m:3},{l:'Acolhe e escuta sem julgar',f:3}]},
+ {st:1,id:'t5',t:'opt',q:'Quando precisa gravar um vídeo, o mais verdadeiro é:',o:[
+   {l:'Falo sem roteiro e flui',s:3},{l:'Vou direto ao ponto, sem enrolar',c:3},{l:'Escrevo, regravo e só posto quando está perfeito',m:3},{l:'Prefiro mostrar o bastidor, de um jeito tranquilo',f:3}]},
+ {st:1,id:'t6',t:'opt',q:'A sua maior armadilha é:',o:[
+   {l:'Começar muita coisa e não terminar',s:3},{l:'Querer fazer tudo sozinha e no meu tempo',c:3},{l:'Adiar porque ainda não está bom o bastante',m:3},{l:'Deixar para depois o que me tira do conforto',f:3}]},
+ {st:1,id:'t7',t:'opt',q:'Num dia ideal de trabalho você:',o:[
+   {l:'Conversa com muita gente e cria coisas novas',s:3},{l:'Bate metas e vê resultado acontecendo',c:3},{l:'Tem silêncio para estudar e organizar',m:3},{l:'Segue um ritmo constante, sem correria',f:3}]},
+ {st:1,id:'t8',t:'opt',q:'Quando alguém te critica, por dentro você:',o:[
+   {l:'Fica chateada, mas logo passa',s:3},{l:'Rebate ou prova que consegue',c:3},{l:'Remói por dias, revendo cada palavra',m:3},{l:'Engole para evitar briga',f:3}]},
+
+ {st:2,id:'e1',t:'opt',q:'O que te dá mais prazer?',o:[
+   {l:'Criar uma vez e deixar vendendo sozinho',fm:{g:3,k:2},m:1},{l:'Ensinar ao vivo, olho no olho',fm:{a:3,d:1},s:1},{l:'Conduzir pessoas até um resultado',fm:{d:3,mc:1},c:1},{l:'Organizar um caminho completo, aula por aula',fm:{mc:3},m:1}]},
+ {st:2,id:'e2',t:'opt',q:'O seu ritmo natural de trabalho é:',o:[
+   {l:'Picos de muita energia e depois descanso',fm:{d:2,a:2},s:1,c:1},{l:'Constante, um pouquinho todo dia',fm:{mc:2,k:1},f:1},{l:'Concentrado em blocos longos de foco',fm:{g:2,mc:1},m:1},{l:'Sob demanda, quando aparece a oportunidade',fm:{a:2,k:1},s:1}]},
+ {st:2,id:'e3',t:'opt',q:'Com quem você rende mais?',o:[
+   {l:'Com um grupo animado ao meu redor',fm:{d:3,a:1}},{l:'Com uma pessoa por vez',fm:{mc:1,a:1,k:1}},{l:'Sozinha, criando no meu canto',fm:{g:3,k:2}}]},
+ {st:2,id:'e4',t:'opt',q:'Ensinar, para você, é mais:',o:[
+   {l:'Entregar o atalho pronto para a pessoa aplicar',fm:{k:3,g:1}},{l:'Explicar o porquê de cada coisa',fm:{mc:2,g:1}},{l:'Contar histórias e mostrar exemplos',fm:{a:3}},{l:'Desafiar a pessoa a fazer',fm:{d:3}}]},
+
+ {st:3,id:'publico',t:'text',q:'Quem é a pessoa que você mais gosta de ajudar?',hint:'Pensa numa cliente real e descreve ela numa frase.',ph:'Ex.: mulheres que querem sair do CLT, nail designers iniciantes...'},
+ {st:3,id:'dor',t:'text',q:'O que ela fala quando reclama do problema?',hint:'Escreve com as palavras dela, do jeito que ela te conta.',ph:'Ex.: "eu posto todo dia e ninguém compra"'},
+ {st:3,id:'transf',t:'text',q:'O que muda na vida dela depois que você ajuda?',hint:'O resultado que ela sente, no dia a dia.',ph:'Ex.: vende pelos stories sem vergonha, fecha o mês no azul...'}
+];
+
+const TEMP={
+ s:{n:'Sanguínea',arq:'a que acende',cor:'#C9A15A',
+   forca:'Você contagia. A sua energia aproxima as pessoas e a sua fala cria desejo antes mesmo da oferta.',
+   cansa:'Rotina repetida, produto longo demais para gravar e lançamentos que pedem meses de constância.',
+   vender:'Venda conversando. Stories falados, caixinhas, lives curtas e muita gente participando. A sua presença é o seu anúncio.',
+   entregar:'Entregas curtas e vivas. Grave em lotes, no dia em que a energia estiver lá em cima, e deixe o resto organizado por perto.',
+   conteudo:'Vídeo falado, stories em sequência e lives',up:'Imersão ao vivo de um dia'},
+ c:{n:'Colérica',arq:'a que conduz',cor:'#7E4C22',
+   forca:'Você resolve. Enxerga o objetivo, cria o caminho e leva as pessoas junto com firmeza.',
+   cansa:'Processo lento, cliente que não faz a parte dela e produto sem resultado claro e mensurável.',
+   vender:'Venda pelo resultado. Mostre o antes e o depois, desafie a sua audiência e abra vagas com prazo.',
+   entregar:'Entregas com começo, meio e fim, metas visíveis e prazos curtos. Você brilha quando conduz.',
+   conteudo:'Carrossel direto, provas e vídeos curtos de opinião',up:'Mentoria em grupo com metas'},
+ m:{n:'Melancólica',arq:'a que aprofunda',cor:'#15294D',
+   forca:'Você aprofunda. Organiza o que é confuso, enxerga detalhes e entrega com qualidade que se sente.',
+   cansa:'Pressa, improviso, exposição o tempo todo e a sensação de entregar algo inacabado.',
+   vender:'Venda pela profundidade. Carrosséis bem pensados, textos que ensinam e uma página de vendas caprichada vendem por você.',
+   entregar:'Crie com calma, uma vez, e deixe a entrega acontecer sozinha. Defina um prazo de lançamento para o perfeccionismo não segurar a sua estreia.',
+   conteudo:'Carrossel de ensino, textos e stories de bastidor organizado',up:'Consultoria individual'},
+ f:{n:'Fleumática',arq:'a que acolhe',cor:'#8A9BB0',
+   forca:'Você acolhe. Passa confiança, escuta de verdade e faz a pessoa se sentir segura para comprar.',
+   cansa:'Pressão, gatilhos agressivos, conflito e agendas lotadas de atendimento.',
+   vender:'Venda pela confiança. Stories de bastidor, conversas no direct e depoimentos com calma, todos os dias, sem gritar.',
+   entregar:'Entregas simples e práticas, num ritmo constante. Menos formato, mais cuidado com quem compra.',
+   conteudo:'Stories de bastidor, conversa no direct e vídeos tranquilos',up:'Sessões individuais de acompanhamento'}
+};
+
+const FMT={
+ g:{n:'Guia de Bolso',s:'consulta rápida',d:'Um material curto e bonito que a pessoa consulta sempre que precisa: um guia, um checklist, um mapa.',
+   preco:'R$ 17 a R$ 37',porque:'Você cria uma vez, com o capricho que é seu, e ele trabalha por você todos os dias.',
+   ex:(a,p,t)=>[`Guia de bolso "${cap(t)}" para ${p}`,`Checklist de 1 página com os erros que mais vejo em ${a}`,`Mapa visual do primeiro passo em ${a}`],
+   passos:[['Escolha um único problema','O guia resolve uma coisa só, a que a sua cliente mais reclama.'],['Liste o que ela precisa saber','Anote de 7 a 12 pontos. Corte tudo que for teoria demais.'],['Escreva com as suas palavras','Frases curtas, exemplos do seu dia a dia, como se falasse com ela.'],['Monte no Canva ou com o Claude','De 8 a 15 páginas, visual limpo, com a sua cara.'],['Coloque na Hubla','Cadastre o produto, defina o preço e a página de obrigado.'],['Anuncie nos stories','Use a promessa e as oito ideias abaixo para abrir a venda.']]},
+ k:{n:'Kit Pronto',s:'ferramenta de execução',d:'Modelos, roteiros, planilhas ou prompts que a pessoa pega e aplica no mesmo dia.',
+   preco:'R$ 27 a R$ 47',porque:'Você transforma o que já faz no automático em atalho para quem está começando.',
+   ex:(a,p,t)=>[`Kit com 30 roteiros prontos para ${p}`,`Pacote de prompts para ${t}`,`Planilha pronta que eu uso em ${a}`],
+   passos:[['Abra a sua caixa de ferramentas','Liste os modelos, textos e planilhas que você já usa no seu trabalho.'],['Escolha o atalho mais pedido','Aquele que a sua cliente sempre pergunta como você faz.'],['Deixe tudo editável','Modelos prontos para copiar, com um exemplo preenchido.'],['Grave um vídeo de uso','De 5 a 10 minutos mostrando como aplicar.'],['Coloque na Hubla','Cadastre, defina o preço e entregue pelo link.'],['Mostre o kit funcionando','Stories mostrando você usando o kit, em tempo real.']]},
+ a:{n:'Aula Única',s:'mini aula',d:'Uma aula de 40 a 90 minutos, gravada ou ao vivo, que resolve uma dor específica.',
+   preco:'R$ 27 a R$ 67',porque:'A sua fala é a sua força. Em uma aula você entrega transformação sem a prisão de um curso longo.',
+   ex:(a,p,t)=>[`Aula "Como ${t}" para ${p}`,`Aula ao vivo com gravação: o método que eu uso em ${a}`,`Aula de diagnóstico: onde você está travando em ${a}`],
+   passos:[['Defina a transformação da aula','No final dela, a pessoa consegue fazer o quê?'],['Divida em 3 partes','O erro comum, o caminho certo e a aplicação prática.'],['Prepare um material de apoio','Uma folha de exercícios ou checklist para acompanhar.'],['Grave ou marque a data ao vivo','Ao vivo vende mais rápido. Gravada vende todo dia.'],['Coloque na Hubla','Cadastre e entregue a aula na área de membros.'],['Abra a venda nos stories','Conte a história que te levou a criar essa aula.']]},
+ mc:{n:'Minicurso',s:'caminho curto',d:'De 3 a 5 aulas curtas, com um começo, um meio e um resultado claro no fim.',
+   preco:'R$ 47 a R$ 97',porque:'Você gosta de levar a pessoa por um caminho completo, e o minicurso cabe na sua constância.',
+   ex:(a,p,t)=>[`Minicurso em 4 aulas: ${t}`,`Trilha de 5 dias para ${p}`,`Do zero ao primeiro resultado em ${a}`],
+   passos:[['Desenhe o caminho','Onde ela está hoje e onde chega na última aula.'],['Divida em 3 a 5 aulas','Uma ideia por aula, com uma tarefa ao final de cada uma.'],['Roteirize em tópicos','Nada de texto decorado. Tópicos e exemplos seus.'],['Grave tudo em um ou dois dias','Mesmo cenário, mesma roupa, energia concentrada.'],['Coloque na Hubla','Organize as aulas em módulos na área de membros.'],['Venda pela transformação','Mostre o caminho do começo ao fim nos stories.']]},
+ d:{n:'Desafio',s:'imersão em dias',d:'De 5 a 7 dias com tarefas diárias e um grupo, levando todas juntas até um resultado.',
+   preco:'R$ 27 a R$ 47',porque:'Você acende pessoas e gosta de ver o resultado acontecer rápido. O desafio é a sua arena.',
+   ex:(a,p,t)=>[`Desafio de 7 dias: ${t}`,`5 dias para ${p} dar o primeiro passo`,`Desafio em grupo de ${a} com premiação`],
+   passos:[['Escolha o resultado de 7 dias','Algo que dá para conquistar em uma semana.'],['Crie uma tarefa por dia','Curta, prática e com entrega visível.'],['Monte o grupo','WhatsApp ou comunidade, com regras simples.'],['Defina data de início','Desafio tem turma. A data cria urgência.'],['Coloque na Hubla','Ingresso pelo checkout e link do grupo na entrega.'],['Aqueça a audiência','Três dias de stories antes de abrir as vagas.']]}
+};
+
+let st={i:0,a:{}};
+try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s)st=s}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const cap=s=>s?s.charAt(0).toUpperCase()+s.slice(1):s;
+const low=s=>s?s.charAt(0).toLowerCase()+s.slice(1):s;
+const esc=s=>String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+function show(id){document.querySelectorAll('.screen').forEach(e=>e.classList.remove('on'));$(id).classList.add('on');window.scrollTo({top:0,behavior:'smooth'});$('#restart').style.display=id==='#s-intro'?'none':'block'}
+
+function renderQ(){
+  const q=Q[st.i];
+  $('#stg').textContent=`Etapa ${q.st+1} de 4`;$('#stgname').textContent=STAGES[q.st];
+  $('#bar').style.width=((st.i)/Q.length*100)+'%';
+  let h=`<div class="q">${q.q}</div>${q.hint?`<div class="hint">${q.hint}</div>`:'<div class="hint"></div>'}`;
+  if(q.t==='opt'){
+    h+='<div class="opts">'+q.o.map((o,k)=>`<button class="opt${st.a[q.id]===k?' sel':''}" data-k="${k}"><span class="r"></span>${o.l}</button>`).join('')+'</div>';
+  }else{
+    h+=`<textarea rows="3" id="txt" placeholder="${esc(q.ph)}">${esc(st.a[q.id]||'')}</textarea><div class="ex">Quanto mais parecido com a sua realidade, mais o resultado fala com você.</div>`;
+  }
+  $('#qbox').innerHTML=h;
+  $('#prev').style.visibility=st.i===0?'hidden':'visible';
+  $('#next').textContent=st.i===Q.length-1?'Ver o meu resultado':'Continuar';
+  check();
+  if(q.t==='opt'){
+    document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+      st.a[q.id]=+b.dataset.k;save();
+      document.querySelectorAll('.opt').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');check();
+      setTimeout(()=>{if(st.i<Q.length-1)go(1)},320);
+    });
+  }else{
+    const t=$('#txt');t.oninput=()=>{st.a[q.id]=t.value.trim();save();check()};
+  }
+}
+function check(){const q=Q[st.i];const v=st.a[q.id];$('#next').disabled=q.t==='opt'?v===undefined:!(v&&v.length>=3)}
+function go(d){st.i=Math.max(0,Math.min(Q.length-1,st.i+d));save();renderQ()}
+
+function score(){
+  const T={s:0,c:0,m:0,f:0},F={g:0,k:0,a:0,mc:0,d:0};
+  Q.forEach(q=>{if(q.t!=='opt')return;const k=st.a[q.id];if(k===undefined)return;const o=q.o[k];
+    ['s','c','m','f'].forEach(x=>{if(o[x])T[x]+=o[x]});
+    if(o.fm)for(const f in o.fm)F[f]+=o.fm[f];});
+  // temperamento puxa formato
+  F.a+=T.s*.35;F.d+=T.s*.2+T.c*.4;F.mc+=T.m*.25+T.f*.2;F.g+=T.m*.3;F.k+=T.f*.3+T.c*.1;
+  // energia baixa favorece criar uma vez
+  const en=(Q.find(q=>q.id==='energia').o[st.a.energia]||{}).v||3;
+  if(en<=2){F.g+=2;F.k+=2;F.d-=1}
+  const tot=T.s+T.c+T.m+T.f||1;
+  const tr=Object.entries(T).sort((a,b)=>b[1]-a[1]);
+  const fr=Object.entries(F).sort((a,b)=>b[1]-a[1]);
+  return {T,tot,dom:tr[0][0],sec:tr[1][0],fmt:fr[0][0],alt:fr[1][0],en};
+}
+
+const LOAD=['Lendo o seu temperamento...','Cruzando com o momento do seu negócio...','Escolhendo o formato que respeita o seu ritmo...','Escrevendo a sua promessa com as palavras dela...'];
+function finish(){
+  show('#s-load');let k=0;$('#loadtxt').textContent=LOAD[0];
+  const iv=setInterval(()=>{k++;if(k<LOAD.length)$('#loadtxt').textContent=LOAD[k];else{clearInterval(iv);st.done=true;save();renderResult()}},900);
+}
+
+function renderResult(){
+  const r=score(),D=TEMP[r.dom],S=TEMP[r.sec],F=FMT[r.fmt],A=FMT[r.alt];
+  const area=st.a.area||'a sua área',pub=low(st.a.publico||'as suas clientes'),dor=(st.a.dor||'').replace(/^["“]|["”]$/g,''),tr=low(st.a.transf||'chegar no resultado');
+  const ex=F.ex(area,pub,tr);
+  const pct=x=>Math.round(r.T[x]/r.tot*100);
+  const prom=`Eu ajudo ${pub} a ${tr}, com um ${F.n.toLowerCase()} que cabe na rotina de quem já cansou de ouvir "${dor||'eu tento e não sai do lugar'}" dentro de si.`;
+  const ideas=[
+   ['Identificação',`"${cap(dor||'Eu tento e não sai do lugar')}." Se você já disse isso, esse conteúdo é para você.`],
+   ['Bastidor',`Mostre um dia seu trabalhando com ${area} e o detalhe que ninguém vê.`],
+   ['Erro comum',`Os 3 erros que fazem ${pub} demorar para ${tr}.`],
+   ['História',`O dia em que eu percebi que ${area} podia ajudar alguém além de mim.`],
+   ['Antes e depois',`Como estava uma cliente quando chegou e como ela está depois de ${tr}.`],
+   ['Quebra de crença',`Você não precisa de muitos seguidores para vender ${F.n.toLowerCase()}.`],
+   ['Prova',`Print, depoimento ou resultado real de quem aplicou o que você ensina.`],
+   ['Convite',`Abra o seu ${F.n} com a promessa e um prazo curto para garantir o preço de estreia.`]
+  ];
+  const done=st.check||{};
+  $('#s-result').innerHTML=`
+  <div class="kicker">Seu resultado</div>
+  <h2>Você é <em>${D.n.toLowerCase()}</em>, ${D.arq}, com traços de ${S.n.toLowerCase()}.</h2>
+  <div class="star">
+    <div class="kicker">O seu produto de essência</div>
+    <div class="name">${F.n}</div>
+    <div class="script">${F.s}</div>
+    <p>${F.d}</p>
+  </div>
+  <div class="tabs noprint">
+    <button class="tab on" data-p="p1">Por que você</button><button class="tab" data-p="p2">No seu negócio</button><button class="tab" data-p="p3">Passo a passo</button><button class="tab" data-p="p4">Promessa</button><button class="tab" data-p="p5">8 ideias</button><button class="tab" data-p="p6">Próximo degrau</button>
+  </div>
+
+  <div class="pane on" id="p1">
+    <div class="card">
+      <h3>O seu temperamento</h3>
+      <div class="bars">${['s','c','m','f'].map(x=>`<div class="bar ${x}"><div class="lbl"><span>${TEMP[x].n}</span><span>${pct(x)}%</span></div><div class="t"><i data-w="${pct(x)}"></i></div></div>`).join('')}</div>
+      <p class="muted">Todo mundo carrega os quatro. O que muda é a dose, e é ela que decide o produto.</p>
+    </div>
+    <div class="card"><h3>Por que o ${F.n} combina com você</h3><p>${F.porque}</p><p><b>A sua força:</b> ${D.forca}</p><p><b>O que te esgota:</b> ${D.cansa}</p>${r.en<=2?'<p><b>Um cuidado:</b> você contou que entregar hoje te cansa. Por isso o resultado puxou para um formato que você cria uma vez e deixa trabalhar.</p>':''}</div>
+    <div class="card dark"><h3>O seu jeito de executar sem se esgotar</h3><p><b>Para vender:</b> ${D.vender}</p><p><b>Para entregar:</b> ${D.entregar}</p><p style="margin:0"><b>Seu formato de conteúdo natural:</b> ${D.conteudo}.</p></div>
+  </div>
+
+  <div class="pane" id="p2">
+    <div class="card"><h3>Como ele aparece no seu negócio</h3><p class="muted">Montei com as suas respostas. Escolha um e ajuste do seu jeito.</p>
+      <ul class="ideas">${ex.map(e=>`<li>${esc(e)}</li>`).join('')}</ul></div>
+    <div class="two"><div class="mini"><small>Preço de estreia</small><div>${F.preco}</div></div><div class="mini"><small>Segunda opção</small><div>${A.n}</div></div></div>
+    <p class="muted">Um primeiro produto simples e acessível faz a cliente dizer o primeiro sim para você. Depois dele, ela confia para ir mais fundo.</p>
+  </div>
+
+  <div class="pane" id="p3">
+    <div class="card"><h3>Monte o seu ${F.n}</h3><p class="muted">Toque em cada etapa quando concluir. Seu progresso fica salvo.</p>
+      <ul class="check">${F.passos.map((p,k)=>`<li data-k="${k}" class="${done[k]?'done':''}"><span class="box"></span><div class="ct"><b>${p[0]}</b><span class="muted">${p[1]}</span></div></li>`).join('')}</ul></div>
+  </div>
+
+  <div class="pane" id="p4">
+    <div class="card"><h3>O rascunho da sua promessa</h3><div class="promise" id="prom">${esc(prom)}</div><button class="copy noprint" data-c="prom">Copiar promessa</button>
+      <p class="muted" style="margin-top:14px">Leia em voz alta. Se soar como você falaria para uma amiga, está pronta. Se travar em alguma palavra, troque.</p></div>
+  </div>
+
+  <div class="pane" id="p5">
+    <div class="card"><h3>Oito ideias que levam até o seu produto</h3><p class="muted">Formato em que você brilha: ${D.conteudo.toLowerCase()}.</p>
+      <ul class="ideas">${ideas.map(i=>`<li><small>${i[0]}</small>${esc(i[1])}</li>`).join('')}</ul></div>
+  </div>
+
+  <div class="pane" id="p6">
+    <div class="card wood">
+      <div class="kicker" style="color:var(--ouro)">O seu próximo degrau</div>
+      <h2>Produto pronto. Agora ele precisa <em style="color:var(--ouro)">ser visto.</em></h2>
+      <p>Quem tem o produto e trava na hora de oferecer nos stories fica com ele parado na gaveta. O <b>Stories Magnéticos</b> é o app que te ensina a vender com história e um convite para cada tipo de venda, sem parecer venda.</p>
+      <p>Antes, descubra em 2 minutos o que trava os seus stories.</p>
+      <a class="btn wood noprint" style="background:var(--ouro);color:var(--espresso)" href="https://oliveiraribeiromariaclara861-alt.github.io/allwin/o-que-te-trava.html">Descobrir o que me trava</a>
+    </div>
+    <div class="card">
+      <div class="next"><span class="n">↗</span><div><b>E lá na frente</b><br><span class="muted">Para o seu temperamento, o produto mais caro que fica natural depois do ${F.n} é: <b>${D.up}</b>.</span></div></div>
+    </div>
+  </div>
+
+  <div class="noprint" style="margin-top:20px;display:grid;gap:10px">
+    <button class="btn main" id="pdf">Baixar meu resultado em PDF</button>
+    <a class="btn ghost" href="https://wa.me/5534974004799?text=${encodeURIComponent('Oi, Maria Clara! Fiz o Produto de Essência e deu '+F.n+' ('+D.n+'). Quero tirar uma dúvida.')}">Falar com a Maria Clara</a>
+  </div>`;
+  show('#s-result');
+  setTimeout(()=>document.querySelectorAll('.bar i').forEach(i=>i.style.width=i.dataset.w+'%'),150);
+  document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{
+    document.querySelectorAll('.tab').forEach(x=>x.classList.remove('on'));t.classList.add('on');
+    document.querySelectorAll('.pane').forEach(p=>p.classList.remove('on'));$('#'+t.dataset.p).classList.add('on');
+    t.scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'});
+  });
+  document.querySelectorAll('.check li').forEach(li=>li.onclick=()=>{
+    st.check=st.check||{};const k=li.dataset.k;st.check[k]=!st.check[k];li.classList.toggle('done');save();
+    if(Object.values(st.check).filter(Boolean).length===F.passos.length)toast('Seu produto está montado. Brindaremos! 🥂');
+  });
+  document.querySelectorAll('.copy').forEach(b=>b.onclick=()=>{
+    const t=$('#'+b.dataset.c).textContent;
+    (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast('Promessa copiada')).catch(()=>toast('Segure o texto para copiar'));
+  });
+  $('#pdf').onclick=()=>window.print();
+}
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),2400)}
+
+$('#go').onclick=()=>{show('#s-quiz');renderQ()};
+$('#next').onclick=()=>{if(st.i===Q.length-1)finish();else go(1)};
+$('#prev').onclick=()=>go(-1);
+$('#restart').onclick=()=>{if(confirm('Quer refazer o diagnóstico do começo?')){st={i:0,a:{}};save();show('#s-intro')}};
+if(st.done)renderResult();else if(Object.keys(st.a).length){$('#go').textContent='Continuar de onde parei'}
+</script>
+</body>
+</html>
