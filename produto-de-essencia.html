@@ -124,6 +124,28 @@ textarea:focus,input:focus{outline:none;border-color:var(--marinho)}
 .copy{background:none;border:1px solid var(--linha);border-radius:10px;padding:7px 12px;font:600 12px Manrope,sans-serif;color:var(--marinho);cursor:pointer}
 .toast{position:fixed;left:50%;bottom:24px;opacity:0;pointer-events:none;transform:translateX(-50%) translateY(80px);background:var(--tinta);color:#fff;padding:12px 18px;border-radius:12px;font-size:14px;transition:transform .3s,opacity .3s;z-index:20}
 .toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+.elem{display:flex;gap:16px;align-items:center;border-radius:22px;padding:18px 20px;margin:14px 0;color:#fff}
+.elem .sym{flex:0 0 64px;height:64px;border-radius:50%;display:grid;place-items:center;font-size:30px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35)}
+.elem .kicker{color:rgba(255,255,255,.75)}
+.elem .eln{font-family:'Playfair Display',serif;font-size:30px;line-height:1.1}
+.elem .eld{font-size:14px;font-weight:600;opacity:.9}
+.el-s{background:linear-gradient(135deg,#9FB4CC,#C9A15A)}
+.el-c{background:linear-gradient(135deg,#7E4C22,#B5532A)}
+.el-m{background:linear-gradient(135deg,#3E2513,#6B5A3A)}
+.el-f{background:linear-gradient(135deg,#15294D,#4E7A9A)}
+.meters{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:18px}
+.meters div{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:10px 6px}
+.meters small{display:block;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--ouro)}
+.meters b{color:#fff;font-size:13px}
+.ladder{position:relative;margin-top:10px}
+.ladder:before{content:"";position:absolute;left:19px;top:20px;bottom:20px;width:2px;background:var(--linha)}
+.step{position:relative;display:flex;gap:14px;align-items:flex-start;padding:10px 0}
+.step .lv{flex:0 0 40px;height:40px;border-radius:50%;background:var(--marinho);color:#fff;display:grid;place-items:center;font-family:'Playfair Display',serif;font-size:18px;z-index:1}
+.step.bump .lv{background:var(--ouro);color:var(--espresso);width:40px}
+.step.top .lv{background:var(--madeira)}
+.step small{display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--madeira);font-weight:700}
+.step b{display:block;line-height:1.3}
+.step span{font-size:14px;color:var(--cinza)}
 @media print{
   .bg,.tabs,.noprint,header.top .link,.toast{display:none!important}
   body{background:#fff}
@@ -146,12 +168,12 @@ textarea:focus,input:focus{outline:none;border-color:var(--marinho)}
   <section class="screen on" id="s-intro">
     <div class="kicker">Leitura comportamental</div>
     <h1>O produto que você nasceu para vender já mora <em>no seu jeito de ser.</em></h1>
-    <p class="lead">O seu temperamento guarda a forma como você trabalha, decide, se cansa e se encanta. Quando o produto respeita isso, vender fica leve e entregar vira prazer.</p>
+    <p class="lead">O seu temperamento nasceu com você e guarda a forma como você trabalha, decide, se cansa e se encanta. Quando o produto respeita isso, vender fica leve e entregar vira prazer.</p>
     <div class="card">
       <ul class="steps-mini">
-        <li><span class="dot">1</span><div><b>Responde com calma</b><span class="muted">Quatro etapas, uns 15 minutos. Responda pelo que você é, e deixe de lado o que acha que deveria ser.</span></div></li>
-        <li><span class="dot">2</span><div><b>Recebe na hora</b><span class="muted">O seu produto, o porquê dele combinar com você e o jeito de vender sem se esgotar.</span></div></li>
-        <li><span class="dot">3</span><div><b>Monta passo a passo</b><span class="muted">Com promessa escrita, oito ideias de conteúdo e o próximo degrau do seu negócio.</span></div></li>
+        <li><span class="dot">1</span><div><b>Responde com calma</b><span class="muted">Quatro etapas, uns 15 minutos. Primeiro pela menina que você foi, depois pela mulher que você é hoje.</span></div></li>
+        <li><span class="dot">2</span><div><b>Recebe na hora</b><span class="muted">O seu elemento, a sua disciplina e o produto que cabe na sua rotina, com tempo de criação e preço.</span></div></li>
+        <li><span class="dot">3</span><div><b>Monta passo a passo</b><span class="muted">Com a sua esteira de produtos, a promessa escrita e oito ideias de conteúdo.</span></div></li>
       </ul>
       <button class="btn main" id="go">Quero descobrir o meu produto</button>
     </div>
@@ -183,100 +205,126 @@ textarea:focus,input:focus{outline:none;border-color:var(--marinho)}
 
 <script>
 const $=s=>document.querySelector(s);
-const KEY='produto-essencia-v1';
-const STAGES=['Seu momento','Seu temperamento','Seu jeito de entregar','A sua cliente'];
+const KEY='produto-essencia-v2';
+const STAGES=['A menina que você foi','A sua rotina hoje','O seu jeito de entregar','O seu negócio'];
 
-/* Perguntas. t: tipo (opt|text). Para opções: s,c,m,f = temperamento; fm = pontos nos formatos (g guia, k kit, a aula, mc minicurso, d desafio) */
+/* fm: pontos nos formatos. g guia, k kit, app mini app, a aula, mc minicurso, d desafio. peso: quanto a rotina pesa (0 a 3) */
 const Q=[
- {st:0,id:'area',t:'text',q:'Com o que você trabalha hoje?',hint:'O conhecimento que você domina e as pessoas já te pedem.',ph:'Ex.: design de sobrancelhas, finanças para mães, confeitaria...'},
- {st:0,id:'energia',t:'opt',q:'Entregar o que você vende hoje te deixa:',o:[
-   {l:'Com vontade de fazer mais',v:4},{l:'Satisfeita, mas no limite',v:3},{l:'Cansada',v:2},{l:'Esgotada',v:1}]},
- {st:0,id:'tempo',t:'opt',q:'Quanto tempo por semana você tem de verdade para o digital?',o:[
-   {l:'Menos de 3 horas',v:1,fm:{g:2,k:2,a:1}},{l:'De 3 a 6 horas',v:2,fm:{a:2,k:1,mc:1}},{l:'De 6 a 10 horas',v:3,fm:{mc:2,d:1}},{l:'Mais de 10 horas',v:4,fm:{d:2,mc:1}}]},
- {st:0,id:'digital',t:'opt',q:'Como está a sua história com produto digital?',o:[
-   {l:'Nunca criei nenhum',v:1,fm:{g:2,k:1,a:1}},{l:'Já comecei e travei no meio',v:2,fm:{k:2,a:1}},{l:'Já criei, mas vendeu pouco',v:3,fm:{a:1,d:2}},{l:'Já vendo e quero um produto que funcione melhor',v:4,fm:{mc:2,d:1}}]},
- {st:0,id:'urgencia',t:'opt',q:'Do que o seu bolso precisa agora?',o:[
-   {l:'De um dinheiro rápido, nas próximas semanas',fm:{d:2,a:2}},{l:'De algo que venda todo dia, sem eu estar presente',fm:{g:2,k:2}},{l:'De um produto que me posicione como referência',fm:{mc:2,a:1}}]},
+ {st:0,id:'t1',t:'opt',q:'Quando você era criança, numa festa de aniversário, você:',hint:'Volte lá, uns 7 ou 8 anos. Responda pela menina, sem pensar na mulher de hoje.',o:[
+   {l:'Fazia amizade com todo mundo e era a última a ir embora',s:3},{l:'Organizava as brincadeiras e queria ganhar todas',c:3},{l:'Ficava perto de quem conhecia, observando tudo',m:3},{l:'Brincava tranquila, no seu cantinho, sem confusão',f:3}]},
+ {st:0,id:'t2',t:'opt',q:'Na escola, os professores diziam que você era:',o:[
+   {l:'Falante, criativa e distraída',s:3},{l:'Mandona, rápida e competitiva',c:3},{l:'Caprichosa, sensível e caderno impecável',m:3},{l:'Calma, boazinha e um pouco devagar',f:3}]},
+ {st:0,id:'t3',t:'opt',q:'Quando ganhava um brinquedo novo, você:',o:[
+   {l:'Brincava muito no primeiro dia e logo queria outro',s:3},{l:'Descobria logo como dominar e queria o próximo nível',c:3},{l:'Cuidava tanto que guardava na caixa',m:3},{l:'Ficava com o mesmo brinquedo por anos',f:3}]},
+ {st:0,id:'t4',t:'opt',q:'Quando levava uma bronca, a menina que você foi:',o:[
+   {l:'Chorava e dez minutos depois já estava rindo',s:3},{l:'Respondia, batia o pé ou fazia birra',c:3},{l:'Ficava magoada por dias, revendo cada palavra',m:3},{l:'Ficava quietinha e obedecia para acabar logo',f:3}]},
+ {st:0,id:'t5',t:'opt',q:'Nos trabalhos em grupo da escola, você era a que:',o:[
+   {l:'Animava a turma e apresentava na frente',s:3},{l:'Dividia as tarefas e cobrava de todo mundo',c:3},{l:'Fazia a parte mais caprichada, às vezes a de todos',m:3},{l:'Fazia o que pediam, sem criar caso',f:3}]},
+ {st:0,id:'t6',t:'opt',q:'O seu quarto de criança era:',o:[
+   {l:'Colorido e bagunçado, cheio de coisas pela metade',s:3},{l:'Do seu jeito, e ai de quem mexesse',c:3},{l:'Arrumado, cada coisa no lugar',m:3},{l:'Simples e confortável, sem muita mudança',f:3}]},
+ {st:0,id:'t7',t:'opt',q:'Quando tinha um medo, você:',o:[
+   {l:'Contava para todo mundo e logo esquecia',s:3},{l:'Enfrentava para provar que não tinha medo',c:3},{l:'Imaginava tudo que podia dar errado',m:3},{l:'Fugia do assunto e ficava perto de quem te protegia',f:3}]},
+ {st:0,id:'t8',t:'opt',q:'O elogio que mais ouvia na infância era:',o:[
+   {l:'Como ela é alegre e comunicativa',s:3},{l:'Como ela é decidida e corajosa',c:3},{l:'Como ela é inteligente e caprichosa',m:3},{l:'Como ela é boazinha e tranquila',f:3}]},
 
- {st:1,id:'t1',t:'opt',q:'Quando chega numa festa onde conhece pouca gente, você:',o:[
-   {l:'Em dez minutos já está rindo com alguém',s:3},{l:'Procura quem organiza e já ajuda em alguma coisa',c:3},{l:'Observa bastante antes de se aproximar',m:3},{l:'Fica bem num cantinho, conversando com uma ou duas pessoas',f:3}]},
- {st:1,id:'t2',t:'opt',q:'Diante de um projeto novo, o seu primeiro impulso é:',o:[
-   {l:'Contar para todo mundo, cheia de empolgação',s:3},{l:'Traçar a meta e começar ontem',c:3},{l:'Pesquisar tudo antes de dar o primeiro passo',m:3},{l:'Esperar ter certeza de que vale a pena',f:3}]},
- {st:1,id:'t3',t:'opt',q:'O que mais te cansa numa semana de trabalho?',o:[
-   {l:'Rotina repetida, sempre igual',s:3},{l:'Gente lenta e coisa parada',c:3},{l:'Bagunça, pressa e trabalho mal feito',m:3},{l:'Pressão, conflito e cobrança',f:3}]},
- {st:1,id:'t4',t:'opt',q:'As pessoas costumam te procurar porque você:',o:[
-   {l:'Anima e deixa tudo mais leve',s:3},{l:'Resolve e toma a frente',c:3},{l:'Enxerga detalhes que ninguém viu',m:3},{l:'Acolhe e escuta sem julgar',f:3}]},
- {st:1,id:'t5',t:'opt',q:'Quando precisa gravar um vídeo, o mais verdadeiro é:',o:[
-   {l:'Falo sem roteiro e flui',s:3},{l:'Vou direto ao ponto, sem enrolar',c:3},{l:'Escrevo, regravo e só posto quando está perfeito',m:3},{l:'Prefiro mostrar o bastidor, de um jeito tranquilo',f:3}]},
- {st:1,id:'t6',t:'opt',q:'A sua maior armadilha é:',o:[
-   {l:'Começar muita coisa e não terminar',s:3},{l:'Querer fazer tudo sozinha e no meu tempo',c:3},{l:'Adiar porque ainda não está bom o bastante',m:3},{l:'Deixar para depois o que me tira do conforto',f:3}]},
- {st:1,id:'t7',t:'opt',q:'Num dia ideal de trabalho você:',o:[
-   {l:'Conversa com muita gente e cria coisas novas',s:3},{l:'Bate metas e vê resultado acontecendo',c:3},{l:'Tem silêncio para estudar e organizar',m:3},{l:'Segue um ritmo constante, sem correria',f:3}]},
- {st:1,id:'t8',t:'opt',q:'Quando alguém te critica, por dentro você:',o:[
-   {l:'Fica chateada, mas logo passa',s:3},{l:'Rebate ou prova que consegue',c:3},{l:'Remói por dias, revendo cada palavra',m:3},{l:'Engole para evitar briga',f:3}]},
+ {st:1,id:'pesa',t:'opt',q:'Hoje, o que mais pesa na sua rotina?',hint:'Agora volte para a mulher que você é. O produto precisa caber na vida real.',o:[
+   {l:'Filhos pequenos e casa, a agenda é deles',peso:3,fm:{app:3,k:2,g:2,d:-1}},{l:'Outro emprego ou atendimentos o dia todo',peso:3,fm:{app:3,g:2,k:1,mc:-1}},{l:'Cansaço e pouca energia no fim do dia',peso:2,fm:{g:2,app:2,k:1,d:-2}},{l:'Tenho espaço, o que falta é direção',peso:0,fm:{mc:2,d:2,a:1}}]},
+ {st:1,id:'tempo',t:'opt',q:'Quanto tempo por semana você tem de verdade para o digital?',o:[
+   {l:'Menos de 3 horas',peso:3,fm:{app:3,g:2,k:2}},{l:'De 3 a 6 horas',peso:2,fm:{k:2,a:2,app:1}},{l:'De 6 a 10 horas',peso:1,fm:{mc:2,a:1,d:1}},{l:'Mais de 10 horas',peso:0,fm:{d:2,mc:2}}]},
+ {st:1,id:'energia',t:'opt',q:'Entregar o que você vende hoje te deixa:',o:[
+   {l:'Com vontade de fazer mais',peso:0,fm:{d:1,a:1}},{l:'Satisfeita, mas no limite',peso:1,fm:{k:1,app:1}},{l:'Cansada',peso:2,fm:{g:2,app:2}},{l:'Esgotada',peso:3,fm:{app:3,g:2,d:-2,mc:-1}}]},
+ {st:1,id:'video',t:'opt',q:'Gravar aulas e aparecer em vídeo hoje é:',o:[
+   {l:'Fácil, eu gosto',fm:{a:3,mc:2,d:1}},{l:'Consigo, se tiver roteiro',fm:{mc:2,a:1,k:1}},{l:'Difícil, demoro e travo',fm:{app:3,g:2,k:2,a:-2,mc:-2}}]},
+ {st:1,id:'urgencia',t:'opt',q:'Do que o seu bolso precisa agora?',o:[
+   {l:'De um dinheiro rápido, nas próximas semanas',fm:{d:2,a:2,k:1}},{l:'De algo que venda todo dia, sem eu estar presente',fm:{app:3,g:2,k:2}},{l:'De um produto que me posicione como referência',fm:{mc:3,a:1}}]},
 
  {st:2,id:'e1',t:'opt',q:'O que te dá mais prazer?',o:[
-   {l:'Criar uma vez e deixar vendendo sozinho',fm:{g:3,k:2},m:1},{l:'Ensinar ao vivo, olho no olho',fm:{a:3,d:1},s:1},{l:'Conduzir pessoas até um resultado',fm:{d:3,mc:1},c:1},{l:'Organizar um caminho completo, aula por aula',fm:{mc:3},m:1}]},
- {st:2,id:'e2',t:'opt',q:'O seu ritmo natural de trabalho é:',o:[
-   {l:'Picos de muita energia e depois descanso',fm:{d:2,a:2},s:1,c:1},{l:'Constante, um pouquinho todo dia',fm:{mc:2,k:1},f:1},{l:'Concentrado em blocos longos de foco',fm:{g:2,mc:1},m:1},{l:'Sob demanda, quando aparece a oportunidade',fm:{a:2,k:1},s:1}]},
+   {l:'Criar uma vez e deixar vendendo sozinho',fm:{app:3,g:2,k:2}},{l:'Ensinar ao vivo, olho no olho',fm:{a:3,d:1}},{l:'Conduzir pessoas até um resultado',fm:{d:3,mc:1}},{l:'Organizar um caminho completo, aula por aula',fm:{mc:3,g:1}}]},
+ {st:2,id:'e2',t:'opt',q:'O seu jeito de manter a disciplina é:',hint:'Pense em como você realmente cumpre o que se propõe.',o:[
+   {l:'Por inspiração, em picos, quando a vontade vem',s:2,fm:{a:2,d:1,app:1}},{l:'Por meta, com número e prazo na frente',c:2,fm:{d:2,mc:1}},{l:'Por método, com passo a passo e checklist',m:2,fm:{mc:2,g:2,k:1}},{l:'Por ritmo, um pouquinho todo dia, sem susto',f:2,fm:{k:2,app:2,g:1}}]},
  {st:2,id:'e3',t:'opt',q:'Com quem você rende mais?',o:[
-   {l:'Com um grupo animado ao meu redor',fm:{d:3,a:1}},{l:'Com uma pessoa por vez',fm:{mc:1,a:1,k:1}},{l:'Sozinha, criando no meu canto',fm:{g:3,k:2}}]},
+   {l:'Com um grupo animado ao meu redor',fm:{d:3,a:1}},{l:'Com uma pessoa por vez',fm:{mc:1,a:1,k:1}},{l:'Sozinha, criando no meu canto',fm:{app:3,g:2,k:2}}]},
  {st:2,id:'e4',t:'opt',q:'Ensinar, para você, é mais:',o:[
-   {l:'Entregar o atalho pronto para a pessoa aplicar',fm:{k:3,g:1}},{l:'Explicar o porquê de cada coisa',fm:{mc:2,g:1}},{l:'Contar histórias e mostrar exemplos',fm:{a:3}},{l:'Desafiar a pessoa a fazer',fm:{d:3}}]},
+   {l:'Entregar o atalho pronto para a pessoa aplicar',fm:{app:3,k:3}},{l:'Explicar o porquê de cada coisa',fm:{mc:2,g:2}},{l:'Contar histórias e mostrar exemplos',fm:{a:3}},{l:'Desafiar a pessoa a fazer',fm:{d:3}}]},
 
- {st:3,id:'publico',t:'text',q:'Quem é a pessoa que você mais gosta de ajudar?',hint:'Pensa numa cliente real e descreve ela numa frase.',ph:'Ex.: mulheres que querem sair do CLT, nail designers iniciantes...'},
- {st:3,id:'dor',t:'text',q:'O que ela fala quando reclama do problema?',hint:'Escreve com as palavras dela, do jeito que ela te conta.',ph:'Ex.: "eu posto todo dia e ninguém compra"'},
- {st:3,id:'transf',t:'text',q:'O que muda na vida dela depois que você ajuda?',hint:'O resultado que ela sente, no dia a dia.',ph:'Ex.: vende pelos stories sem vergonha, fecha o mês no azul...'}
+ {st:3,id:'area',t:'text',q:'Com o que você trabalha hoje?',hint:'O conhecimento que você domina e as pessoas já te pedem.',ph:'Ex.: design de sobrancelhas, finanças para mães, confeitaria...'},
+ {st:3,id:'publico',t:'text',q:'Quem é a pessoa que você mais gosta de ajudar?',hint:'Pensa numa cliente real e descreve ela numa frase.',ph:'Ex.: nail designers iniciantes, mães que querem renda extra...'},
+ {st:3,id:'dor',t:'text',q:'O que ela fala quando reclama do problema?',hint:'Escreve com as palavras dela, do jeito que ela te conta.',ph:'Ex.: eu posto todo dia e ninguém compra'},
+ {st:3,id:'transf',t:'text',q:'O que muda na vida dela depois que você ajuda?',hint:'O resultado que ela sente no dia a dia.',ph:'Ex.: vender pelos stories sem vergonha'}
 ];
 
 const TEMP={
- s:{n:'Sanguínea',arq:'a que acende',cor:'#C9A15A',
+ s:{n:'Sanguínea',el:'Ar',sym:'🌬️',arq:'a que encanta',
+   voz:'Voz leve, que encanta e conversa. O seu conteúdo convida pela emoção e pela alegria, e as pessoas compram porque querem estar perto de você.',
+   disc:'Disciplina livre',discT:'Você cumpre por inspiração, em picos de energia. Rotina rígida te apaga. O seu segredo é variedade, prazos curtos e produzir em lote quando a vontade chega.',
    forca:'Você contagia. A sua energia aproxima as pessoas e a sua fala cria desejo antes mesmo da oferta.',
    cansa:'Rotina repetida, produto longo demais para gravar e lançamentos que pedem meses de constância.',
-   vender:'Venda conversando. Stories falados, caixinhas, lives curtas e muita gente participando. A sua presença é o seu anúncio.',
-   entregar:'Entregas curtas e vivas. Grave em lotes, no dia em que a energia estiver lá em cima, e deixe o resto organizado por perto.',
-   conteudo:'Vídeo falado, stories em sequência e lives',up:'Imersão ao vivo de um dia'},
- c:{n:'Colérica',arq:'a que conduz',cor:'#7E4C22',
+   vender:'Stories falados, caixinhas, lives curtas e muita gente participando. A sua presença é o seu anúncio.',
+   entregar:'Entregas curtas e vivas. Grave em lotes, no dia em que a energia estiver lá em cima.',
+   conteudo:'vídeo falado, stories em sequência e lives',up:'Imersão ao vivo de um dia'},
+ c:{n:'Colérica',el:'Fogo',sym:'🔥',arq:'a que conduz',
+   voz:'Voz firme, que convoca e move. O seu conteúdo chama para a ação, e as pessoas compram porque confiam que você leva até o resultado.',
+   disc:'Disciplina de resultado',discT:'Você cumpre quando enxerga a meta. Número, prazo e placar na frente te fazem andar. Sem um alvo claro, você perde o interesse.',
    forca:'Você resolve. Enxerga o objetivo, cria o caminho e leva as pessoas junto com firmeza.',
-   cansa:'Processo lento, cliente que não faz a parte dela e produto sem resultado claro e mensurável.',
-   vender:'Venda pelo resultado. Mostre o antes e o depois, desafie a sua audiência e abra vagas com prazo.',
-   entregar:'Entregas com começo, meio e fim, metas visíveis e prazos curtos. Você brilha quando conduz.',
-   conteudo:'Carrossel direto, provas e vídeos curtos de opinião',up:'Mentoria em grupo com metas'},
- m:{n:'Melancólica',arq:'a que aprofunda',cor:'#15294D',
-   forca:'Você aprofunda. Organiza o que é confuso, enxerga detalhes e entrega com qualidade que se sente.',
+   cansa:'Processo lento, cliente que não faz a parte dela e produto sem resultado claro.',
+   vender:'Mostre o antes e o depois, desafie a sua audiência e abra vagas com prazo.',
+   entregar:'Entregas com começo, meio e fim, metas visíveis e prazos curtos.',
+   conteudo:'carrossel direto, provas e vídeos curtos de opinião',up:'Mentoria em grupo com metas'},
+ m:{n:'Melancólica',el:'Terra',sym:'⛰️',arq:'a que aprofunda',
+   voz:'Voz profunda, que ensina e sustenta. O seu conteúdo dá chão, e as pessoas compram porque sentem qualidade em cada detalhe.',
+   disc:'Disciplina de método',discT:'Você cumpre quando tem um passo a passo. Checklist, processo e ordem te dão segurança. O seu cuidado é colocar uma data de entrega para o perfeccionismo não segurar a estreia.',
+   forca:'Você aprofunda. Organiza o que é confuso e entrega com uma qualidade que se sente.',
    cansa:'Pressa, improviso, exposição o tempo todo e a sensação de entregar algo inacabado.',
-   vender:'Venda pela profundidade. Carrosséis bem pensados, textos que ensinam e uma página de vendas caprichada vendem por você.',
-   entregar:'Crie com calma, uma vez, e deixe a entrega acontecer sozinha. Defina um prazo de lançamento para o perfeccionismo não segurar a sua estreia.',
-   conteudo:'Carrossel de ensino, textos e stories de bastidor organizado',up:'Consultoria individual'},
- f:{n:'Fleumática',arq:'a que acolhe',cor:'#8A9BB0',
+   vender:'Carrosséis bem pensados, textos que ensinam e uma página de vendas caprichada vendem por você.',
+   entregar:'Crie com calma, uma vez, e deixe a entrega acontecer sozinha.',
+   conteudo:'carrossel de ensino, textos e stories de bastidor organizado',up:'Consultoria individual'},
+ f:{n:'Fleumática',el:'Água',sym:'💧',arq:'a que acolhe',
+   voz:'Voz serena, que acolhe e flui. O seu conteúdo acalma, e as pessoas compram porque se sentem seguras com você.',
+   disc:'Disciplina de ritmo',discT:'Você cumpre pela constância. Um pouquinho todo dia, sem susto e sem pressão. Mudanças bruscas e cobrança te travam.',
    forca:'Você acolhe. Passa confiança, escuta de verdade e faz a pessoa se sentir segura para comprar.',
    cansa:'Pressão, gatilhos agressivos, conflito e agendas lotadas de atendimento.',
-   vender:'Venda pela confiança. Stories de bastidor, conversas no direct e depoimentos com calma, todos os dias, sem gritar.',
-   entregar:'Entregas simples e práticas, num ritmo constante. Menos formato, mais cuidado com quem compra.',
-   conteudo:'Stories de bastidor, conversa no direct e vídeos tranquilos',up:'Sessões individuais de acompanhamento'}
+   vender:'Stories de bastidor, conversas no direct e depoimentos, todos os dias, sem gritar.',
+   entregar:'Entregas simples e práticas, num ritmo constante.',
+   conteudo:'stories de bastidor, conversa no direct e vídeos tranquilos',up:'Sessões individuais de acompanhamento'}
 };
 
 const FMT={
  g:{n:'Guia de Bolso',s:'consulta rápida',d:'Um material curto e bonito que a pessoa consulta sempre que precisa: um guia, um checklist, um mapa.',
-   preco:'R$ 17 a R$ 37',porque:'Você cria uma vez, com o capricho que é seu, e ele trabalha por você todos os dias.',
-   ex:(a,p,t)=>[`Guia de bolso "${cap(t)}" para ${p}`,`Checklist de 1 página com os erros que mais vejo em ${a}`,`Mapa visual do primeiro passo em ${a}`],
-   passos:[['Escolha um único problema','O guia resolve uma coisa só, a que a sua cliente mais reclama.'],['Liste o que ela precisa saber','Anote de 7 a 12 pontos. Corte tudo que for teoria demais.'],['Escreva com as suas palavras','Frases curtas, exemplos do seu dia a dia, como se falasse com ela.'],['Monte no Canva ou com o Claude','De 8 a 15 páginas, visual limpo, com a sua cara.'],['Coloque na Hubla','Cadastre o produto, defina o preço e a página de obrigado.'],['Anuncie nos stories','Use a promessa e as oito ideias abaixo para abrir a venda.']]},
+   criar:'2 a 4 dias',escala:'Alta',presenca:'Baixa',preco:'R$ 17 a R$ 37',
+   porque:'Você cria uma vez, com o seu capricho, e ele trabalha por você todos os dias.',
+   bump:['Checklist extra ou modelos editáveis','R$ 9,90 a R$ 17'],meio:['Minicurso que aprofunda o guia','R$ 97 a R$ 197'],
+   ex:(a,p,t)=>[`Guia de bolso para ${p} ${t}`,`Checklist de 1 página com os erros que mais vejo em ${a}`,`Mapa visual do primeiro passo em ${a}`],
+   passos:[['Escolha um único problema','O guia resolve uma coisa só, a que a sua cliente mais reclama.'],['Liste o que ela precisa saber','De 7 a 12 pontos. Corte tudo que for teoria demais.'],['Escreva com as suas palavras','Frases curtas, exemplos do seu dia a dia.'],['Monte no Canva ou com o Claude','De 8 a 15 páginas, visual limpo, com a sua cara.'],['Coloque na Hubla','Cadastre o produto, defina o preço e a entrega.'],['Anuncie nos stories','Use a promessa e as oito ideias para abrir a venda.']]},
  k:{n:'Kit Pronto',s:'ferramenta de execução',d:'Modelos, roteiros, planilhas ou prompts que a pessoa pega e aplica no mesmo dia.',
-   preco:'R$ 27 a R$ 47',porque:'Você transforma o que já faz no automático em atalho para quem está começando.',
+   criar:'2 a 5 dias',escala:'Alta',presenca:'Baixa',preco:'R$ 27 a R$ 47',
+   porque:'Você transforma o que já faz no automático em atalho para quem está começando.',
+   bump:['Pacote extra de modelos','R$ 12 a R$ 19,90'],meio:['Mini app que faz o kit sozinho','R$ 47 a R$ 97'],
    ex:(a,p,t)=>[`Kit com 30 roteiros prontos para ${p}`,`Pacote de prompts para ${t}`,`Planilha pronta que eu uso em ${a}`],
-   passos:[['Abra a sua caixa de ferramentas','Liste os modelos, textos e planilhas que você já usa no seu trabalho.'],['Escolha o atalho mais pedido','Aquele que a sua cliente sempre pergunta como você faz.'],['Deixe tudo editável','Modelos prontos para copiar, com um exemplo preenchido.'],['Grave um vídeo de uso','De 5 a 10 minutos mostrando como aplicar.'],['Coloque na Hubla','Cadastre, defina o preço e entregue pelo link.'],['Mostre o kit funcionando','Stories mostrando você usando o kit, em tempo real.']]},
+   passos:[['Abra a sua caixa de ferramentas','Liste os modelos, textos e planilhas que você já usa.'],['Escolha o atalho mais pedido','Aquele que a cliente sempre pergunta como você faz.'],['Deixe tudo editável','Modelos prontos para copiar, com um exemplo preenchido.'],['Grave um vídeo curto de uso','De 5 a 10 minutos mostrando como aplicar.'],['Coloque na Hubla','Cadastre, defina o preço e entregue pelo link.'],['Mostre o kit funcionando','Stories mostrando você usando o kit em tempo real.']]},
+ app:{n:'Mini App',s:'escala sem gravar',d:'Um aplicativo simples no celular, que guia a pessoa, calcula, organiza ou gera algo para ela. Feito com IA, sem saber programar.',
+   criar:'1 a 3 dias com IA',escala:'Muito alta',presenca:'Quase nenhuma',preco:'R$ 27 a R$ 67',
+   porque:'Você entrega o seu conhecimento em forma de ferramenta. Cria em poucos dias, não precisa gravar aula e vende para muita gente ao mesmo tempo.',
+   bump:['Guia de bolso para usar junto com o app','R$ 9,90 a R$ 19,90'],meio:['Versão completa do app ou assinatura mensal','R$ 39,90 por mês ou R$ 97 a R$ 197'],
+   ex:(a,p,t)=>[`App que ajuda ${p} a ${t}`,`Calculadora ou diagnóstico de ${a} no celular`,`App de rotina com o passo a passo que eu uso em ${a}`],
+   passos:[['Escolha uma tarefa que se repete','O que a sua cliente faz toda semana e sempre erra ou esquece?'],['Desenhe as telas no papel','Começo, perguntas ou ferramenta, resultado. De 3 a 6 telas.'],['Construa com IA','Use o Claude ou o Lovable descrevendo cada tela com as suas palavras.'],['Teste com 3 clientes','Peça para usarem na sua frente e ajuste onde elas travarem.'],['Coloque na Hubla','O link do app vai na entrega do produto.'],['Mostre o app na tela','Grave a tela do celular usando o app. É o seu melhor anúncio.']]},
  a:{n:'Aula Única',s:'mini aula',d:'Uma aula de 40 a 90 minutos, gravada ou ao vivo, que resolve uma dor específica.',
-   preco:'R$ 27 a R$ 67',porque:'A sua fala é a sua força. Em uma aula você entrega transformação sem a prisão de um curso longo.',
-   ex:(a,p,t)=>[`Aula "Como ${t}" para ${p}`,`Aula ao vivo com gravação: o método que eu uso em ${a}`,`Aula de diagnóstico: onde você está travando em ${a}`],
-   passos:[['Defina a transformação da aula','No final dela, a pessoa consegue fazer o quê?'],['Divida em 3 partes','O erro comum, o caminho certo e a aplicação prática.'],['Prepare um material de apoio','Uma folha de exercícios ou checklist para acompanhar.'],['Grave ou marque a data ao vivo','Ao vivo vende mais rápido. Gravada vende todo dia.'],['Coloque na Hubla','Cadastre e entregue a aula na área de membros.'],['Abra a venda nos stories','Conte a história que te levou a criar essa aula.']]},
- mc:{n:'Minicurso',s:'caminho curto',d:'De 3 a 5 aulas curtas, com um começo, um meio e um resultado claro no fim.',
-   preco:'R$ 47 a R$ 97',porque:'Você gosta de levar a pessoa por um caminho completo, e o minicurso cabe na sua constância.',
-   ex:(a,p,t)=>[`Minicurso em 4 aulas: ${t}`,`Trilha de 5 dias para ${p}`,`Do zero ao primeiro resultado em ${a}`],
-   passos:[['Desenhe o caminho','Onde ela está hoje e onde chega na última aula.'],['Divida em 3 a 5 aulas','Uma ideia por aula, com uma tarefa ao final de cada uma.'],['Roteirize em tópicos','Nada de texto decorado. Tópicos e exemplos seus.'],['Grave tudo em um ou dois dias','Mesmo cenário, mesma roupa, energia concentrada.'],['Coloque na Hubla','Organize as aulas em módulos na área de membros.'],['Venda pela transformação','Mostre o caminho do começo ao fim nos stories.']]},
+   criar:'1 a 3 dias',escala:'Média',presenca:'Alta no dia',preco:'R$ 27 a R$ 67',
+   porque:'A sua fala é a sua força. Em uma aula você entrega transformação sem a prisão de um curso longo.',
+   bump:['Material de apoio ou roteiro da aula','R$ 9,90 a R$ 19,90'],meio:['Desafio ou minicurso com a turma','R$ 97 a R$ 197'],
+   ex:(a,p,t)=>[`Aula para ${p} ${t}`,`Aula ao vivo com gravação: o método que eu uso em ${a}`,`Aula de diagnóstico: onde você está travando em ${a}`],
+   passos:[['Defina a transformação da aula','No final dela, a pessoa consegue fazer o quê?'],['Divida em 3 partes','O erro comum, o caminho certo e a aplicação prática.'],['Prepare um material de apoio','Uma folha de exercícios ou checklist.'],['Grave ou marque a data ao vivo','Ao vivo vende mais rápido. Gravada vende todo dia.'],['Coloque na Hubla','Cadastre e entregue a aula na área de membros.'],['Abra a venda nos stories','Conte a história que te levou a criar essa aula.']]},
+ mc:{n:'Minicurso',s:'caminho curto',d:'De 3 a 5 aulas curtas, com começo, meio e um resultado claro no fim.',
+   criar:'1 a 2 semanas',escala:'Média',presenca:'Alta para gravar',preco:'R$ 47 a R$ 97',
+   porque:'Você gosta de levar a pessoa por um caminho completo, e o minicurso cabe na sua constância.',
+   bump:['Kit de modelos do curso','R$ 17 a R$ 27'],meio:['Curso completo ou mentoria em grupo','R$ 297 a R$ 497'],
+   ex:(a,p,t)=>[`Minicurso em 4 aulas para ${p} ${t}`,`Trilha de 5 dias para ${p}`,`Do zero ao primeiro resultado em ${a}`],
+   passos:[['Desenhe o caminho','Onde ela está hoje e onde chega na última aula.'],['Divida em 3 a 5 aulas','Uma ideia por aula, com uma tarefa no final.'],['Roteirize em tópicos','Nada de texto decorado. Tópicos e exemplos seus.'],['Grave tudo em um ou dois dias','Mesmo cenário, energia concentrada.'],['Coloque na Hubla','Organize as aulas na área de membros.'],['Venda pela transformação','Mostre o caminho do começo ao fim nos stories.']]},
  d:{n:'Desafio',s:'imersão em dias',d:'De 5 a 7 dias com tarefas diárias e um grupo, levando todas juntas até um resultado.',
-   preco:'R$ 27 a R$ 47',porque:'Você acende pessoas e gosta de ver o resultado acontecer rápido. O desafio é a sua arena.',
-   ex:(a,p,t)=>[`Desafio de 7 dias: ${t}`,`5 dias para ${p} dar o primeiro passo`,`Desafio em grupo de ${a} com premiação`],
-   passos:[['Escolha o resultado de 7 dias','Algo que dá para conquistar em uma semana.'],['Crie uma tarefa por dia','Curta, prática e com entrega visível.'],['Monte o grupo','WhatsApp ou comunidade, com regras simples.'],['Defina data de início','Desafio tem turma. A data cria urgência.'],['Coloque na Hubla','Ingresso pelo checkout e link do grupo na entrega.'],['Aqueça a audiência','Três dias de stories antes de abrir as vagas.']]}
+   criar:'3 a 5 dias',escala:'Média',presenca:'Alta durante a turma',preco:'R$ 27 a R$ 47',
+   porque:'Você acende pessoas e gosta de ver o resultado acontecer rápido. O desafio é a sua arena.',
+   bump:['Planner ou caderno do desafio','R$ 9,90 a R$ 17'],meio:['Mentoria em grupo de 30 dias','R$ 197 a R$ 497'],
+   ex:(a,p,t)=>[`Desafio de 7 dias para ${p} ${t}`,`5 dias para dar o primeiro passo em ${a}`,`Desafio em grupo de ${a} com premiação`],
+   passos:[['Escolha o resultado de 7 dias','Algo que dá para conquistar em uma semana.'],['Crie uma tarefa por dia','Curta, prática e com entrega visível.'],['Monte o grupo','WhatsApp ou comunidade, com regras simples.'],['Defina a data de início','Desafio tem turma. A data cria urgência.'],['Coloque na Hubla','Ingresso pelo checkout e link do grupo na entrega.'],['Aqueça a audiência','Três dias de stories antes de abrir as vagas.']]}
 };
 
 let st={i:0,a:{}};
@@ -285,14 +333,15 @@ const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
 const cap=s=>s?s.charAt(0).toUpperCase()+s.slice(1):s;
 const low=s=>s?s.charAt(0).toLowerCase()+s.slice(1):s;
 const esc=s=>String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const verb=t=>{t=low(t||'chegar no resultado');return /^(a |a\s|para |pra )/.test(t)?t:'a '+t};
 
 function show(id){document.querySelectorAll('.screen').forEach(e=>e.classList.remove('on'));$(id).classList.add('on');window.scrollTo({top:0,behavior:'smooth'});$('#restart').style.display=id==='#s-intro'?'none':'block'}
 
 function renderQ(){
   const q=Q[st.i];
   $('#stg').textContent=`Etapa ${q.st+1} de 4`;$('#stgname').textContent=STAGES[q.st];
-  $('#bar').style.width=((st.i)/Q.length*100)+'%';
-  let h=`<div class="q">${q.q}</div>${q.hint?`<div class="hint">${q.hint}</div>`:'<div class="hint"></div>'}`;
+  $('#bar').style.width=(st.i/Q.length*100)+'%';
+  let h=`<div class="q">${q.q}</div><div class="hint">${q.hint||''}</div>`;
   if(q.t==='opt'){
     h+='<div class="opts">'+q.o.map((o,k)=>`<button class="opt${st.a[q.id]===k?' sel':''}" data-k="${k}"><span class="r"></span>${o.l}</button>`).join('')+'</div>';
   }else{
@@ -308,119 +357,136 @@ function renderQ(){
       document.querySelectorAll('.opt').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');check();
       setTimeout(()=>{if(st.i<Q.length-1)go(1)},320);
     });
-  }else{
-    const t=$('#txt');t.oninput=()=>{st.a[q.id]=t.value.trim();save();check()};
-  }
+  }else{const t=$('#txt');t.oninput=()=>{st.a[q.id]=t.value.trim();save();check()}}
 }
 function check(){const q=Q[st.i];const v=st.a[q.id];$('#next').disabled=q.t==='opt'?v===undefined:!(v&&v.length>=3)}
 function go(d){st.i=Math.max(0,Math.min(Q.length-1,st.i+d));save();renderQ()}
 
 function score(){
-  const T={s:0,c:0,m:0,f:0},F={g:0,k:0,a:0,mc:0,d:0};
+  const T={s:0,c:0,m:0,f:0},F={g:0,k:0,app:0,a:0,mc:0,d:0};let peso=0;
   Q.forEach(q=>{if(q.t!=='opt')return;const k=st.a[q.id];if(k===undefined)return;const o=q.o[k];
     ['s','c','m','f'].forEach(x=>{if(o[x])T[x]+=o[x]});
+    if(o.peso)peso+=o.peso;
     if(o.fm)for(const f in o.fm)F[f]+=o.fm[f];});
-  // temperamento puxa formato
-  F.a+=T.s*.35;F.d+=T.s*.2+T.c*.4;F.mc+=T.m*.25+T.f*.2;F.g+=T.m*.3;F.k+=T.f*.3+T.c*.1;
-  // energia baixa favorece criar uma vez
-  const en=(Q.find(q=>q.id==='energia').o[st.a.energia]||{}).v||3;
-  if(en<=2){F.g+=2;F.k+=2;F.d-=1}
+  F.a+=T.s*.25;F.d+=T.s*.15+T.c*.3;F.mc+=T.m*.2+T.f*.1;F.g+=T.m*.25;F.k+=T.f*.25+T.c*.1;F.app+=T.m*.1+T.f*.15+T.c*.1;
   const tot=T.s+T.c+T.m+T.f||1;
   const tr=Object.entries(T).sort((a,b)=>b[1]-a[1]);
   const fr=Object.entries(F).sort((a,b)=>b[1]-a[1]);
-  return {T,tot,dom:tr[0][0],sec:tr[1][0],fmt:fr[0][0],alt:fr[1][0],en};
+  const nivel=peso>=8?'pesada':peso>=4?'cheia':'leve';
+  return {T,tot,dom:tr[0][0],sec:tr[1][0],fmt:fr[0][0],alt:fr[1][0],peso,nivel};
 }
 
-const LOAD=['Lendo o seu temperamento...','Cruzando com o momento do seu negócio...','Escolhendo o formato que respeita o seu ritmo...','Escrevendo a sua promessa com as palavras dela...'];
+const LOAD=['Lendo a menina que você foi...','Descobrindo o seu elemento...','Medindo o que pesa na sua rotina...','Escolhendo o produto que cabe na sua vida...','Escrevendo a sua promessa...'];
 function finish(){
   show('#s-load');let k=0;$('#loadtxt').textContent=LOAD[0];
-  const iv=setInterval(()=>{k++;if(k<LOAD.length)$('#loadtxt').textContent=LOAD[k];else{clearInterval(iv);st.done=true;save();renderResult()}},900);
+  const iv=setInterval(()=>{k++;if(k<LOAD.length)$('#loadtxt').textContent=LOAD[k];else{clearInterval(iv);st.done=true;save();renderResult()}},850);
 }
 
 function renderResult(){
   const r=score(),D=TEMP[r.dom],S=TEMP[r.sec],F=FMT[r.fmt],A=FMT[r.alt];
-  const area=st.a.area||'a sua área',pub=low(st.a.publico||'as suas clientes'),dor=(st.a.dor||'').replace(/^["“]|["”]$/g,''),tr=low(st.a.transf||'chegar no resultado');
+  const area=st.a.area||'a sua área',pub=low(st.a.publico||'as suas clientes'),dor=(st.a.dor||'').replace(/^["“]|["”]$/g,''),tr=verb(st.a.transf);
   const ex=F.ex(area,pub,tr);
   const pct=x=>Math.round(r.T[x]/r.tot*100);
-  const prom=`Eu ajudo ${pub} a ${tr}, com um ${F.n.toLowerCase()} que cabe na rotina de quem já cansou de ouvir "${dor||'eu tento e não sai do lugar'}" dentro de si.`;
+  const rot={pesada:'A sua rotina hoje está pesada. Por isso o resultado protegeu o seu tempo e escolheu um produto que você cria poucas vezes e vende muitas.',cheia:'A sua rotina está cheia, mas tem espaço. O produto cabe em blocos de poucas horas por semana.',leve:'Você tem espaço na rotina. Dá para escolher um produto que pede mais presença e cria mais vínculo.'}[r.nivel];
+  const prom=`Eu ajudo ${pub} ${tr}, com um ${F.n.toLowerCase()} feito para quem já cansou de dizer "${dor||'eu tento e não sai do lugar'}".`;
   const ideas=[
    ['Identificação',`"${cap(dor||'Eu tento e não sai do lugar')}." Se você já disse isso, esse conteúdo é para você.`],
    ['Bastidor',`Mostre um dia seu trabalhando com ${area} e o detalhe que ninguém vê.`],
-   ['Erro comum',`Os 3 erros que fazem ${pub} demorar para ${tr}.`],
-   ['História',`O dia em que eu percebi que ${area} podia ajudar alguém além de mim.`],
-   ['Antes e depois',`Como estava uma cliente quando chegou e como ela está depois de ${tr}.`],
-   ['Quebra de crença',`Você não precisa de muitos seguidores para vender ${F.n.toLowerCase()}.`],
+   ['Erro comum',`Os 3 erros que fazem ${pub} demorar ${tr.replace(/^a /,'para ')}.`],
+   ['História',`O dia em que eu percebi que ${area} podia mudar a vida de alguém além da minha.`],
+   ['Antes e depois',`Como estava uma cliente quando chegou e como ela está hoje.`],
+   ['Quebra de crença',`Você não precisa de muitos seguidores para vender o seu primeiro ${F.n.toLowerCase()}.`],
    ['Prova',`Print, depoimento ou resultado real de quem aplicou o que você ensina.`],
-   ['Convite',`Abra o seu ${F.n} com a promessa e um prazo curto para garantir o preço de estreia.`]
+   ['Convite',`Abra o seu ${F.n} com a promessa e um prazo curto para o preço de estreia.`]
   ];
   const done=st.check||{};
   $('#s-result').innerHTML=`
   <div class="kicker">Seu resultado</div>
   <h2>Você é <em>${D.n.toLowerCase()}</em>, ${D.arq}, com traços de ${S.n.toLowerCase()}.</h2>
+  <div class="elem el-${r.dom}">
+    <div class="sym">${D.sym}</div>
+    <div><div class="kicker">O seu elemento</div><div class="eln">${D.el}</div><div class="eld">${D.disc}</div></div>
+  </div>
   <div class="star">
     <div class="kicker">O seu produto de essência</div>
     <div class="name">${F.n}</div>
     <div class="script">${F.s}</div>
     <p>${F.d}</p>
+    <div class="meters"><div><small>Tempo para criar</small><b>${F.criar}</b></div><div><small>Escala</small><b>${F.escala}</b></div><div><small>Sua presença</small><b>${F.presenca}</b></div></div>
   </div>
   <div class="tabs noprint">
-    <button class="tab on" data-p="p1">Por que você</button><button class="tab" data-p="p2">No seu negócio</button><button class="tab" data-p="p3">Passo a passo</button><button class="tab" data-p="p4">Promessa</button><button class="tab" data-p="p5">8 ideias</button><button class="tab" data-p="p6">Próximo degrau</button>
+    <button class="tab on" data-p="p1">Sua essência</button><button class="tab" data-p="p2">Por que esse produto</button><button class="tab" data-p="p3">No seu negócio</button><button class="tab" data-p="p4">Sua esteira</button><button class="tab" data-p="p5">Passo a passo</button><button class="tab" data-p="p6">Promessa</button><button class="tab" data-p="p7">8 ideias</button><button class="tab" data-p="p8">Próximo degrau</button>
   </div>
 
   <div class="pane on" id="p1">
     <div class="card">
       <h3>O seu temperamento</h3>
-      <div class="bars">${['s','c','m','f'].map(x=>`<div class="bar ${x}"><div class="lbl"><span>${TEMP[x].n}</span><span>${pct(x)}%</span></div><div class="t"><i data-w="${pct(x)}"></i></div></div>`).join('')}</div>
-      <p class="muted">Todo mundo carrega os quatro. O que muda é a dose, e é ela que decide o produto.</p>
+      <div class="bars">${['s','c','m','f'].map(x=>`<div class="bar ${x}"><div class="lbl"><span>${TEMP[x].n} · ${TEMP[x].el}</span><span>${pct(x)}%</span></div><div class="t"><i data-w="${pct(x)}"></i></div></div>`).join('')}</div>
+      <p class="muted">Todas nós carregamos os quatro elementos. O que muda é a dose, e é ela que decide o produto.</p>
     </div>
-    <div class="card"><h3>Por que o ${F.n} combina com você</h3><p>${F.porque}</p><p><b>A sua força:</b> ${D.forca}</p><p><b>O que te esgota:</b> ${D.cansa}</p>${r.en<=2?'<p><b>Um cuidado:</b> você contou que entregar hoje te cansa. Por isso o resultado puxou para um formato que você cria uma vez e deixa trabalhar.</p>':''}</div>
-    <div class="card dark"><h3>O seu jeito de executar sem se esgotar</h3><p><b>Para vender:</b> ${D.vender}</p><p><b>Para entregar:</b> ${D.entregar}</p><p style="margin:0"><b>Seu formato de conteúdo natural:</b> ${D.conteudo}.</p></div>
+    <div class="card dark"><h3>A força da sua voz · ${D.el}</h3><p>${D.voz}</p><p style="margin:0"><b>Seu formato de conteúdo natural:</b> ${D.conteudo}.</p></div>
+    <div class="card"><h3>${D.disc}</h3><p>${D.discT}</p><p style="margin:0"><b>A sua força:</b> ${D.forca}</p></div>
   </div>
 
   <div class="pane" id="p2">
-    <div class="card"><h3>Como ele aparece no seu negócio</h3><p class="muted">Montei com as suas respostas. Escolha um e ajuste do seu jeito.</p>
-      <ul class="ideas">${ex.map(e=>`<li>${esc(e)}</li>`).join('')}</ul></div>
-    <div class="two"><div class="mini"><small>Preço de estreia</small><div>${F.preco}</div></div><div class="mini"><small>Segunda opção</small><div>${A.n}</div></div></div>
-    <p class="muted">Um primeiro produto simples e acessível faz a cliente dizer o primeiro sim para você. Depois dele, ela confia para ir mais fundo.</p>
+    <div class="card"><h3>A sua rotina hoje</h3>
+      <div class="bar"><div class="lbl"><span>Peso da rotina</span><span>${r.nivel}</span></div><div class="t"><i data-w="${Math.min(100,Math.round(r.peso/12*100))}" style="background:var(--madeira)"></i></div></div>
+      <p>${rot}</p></div>
+    <div class="card"><h3>Por que o ${F.n} combina com você</h3><p>${F.porque}</p><p><b>O que te esgota:</b> ${D.cansa}</p></div>
+    <div class="card dark"><h3>Como vender e entregar sem se esgotar</h3><p><b>Para vender:</b> ${D.vender}</p><p style="margin:0"><b>Para entregar:</b> ${D.entregar}</p></div>
   </div>
 
   <div class="pane" id="p3">
+    <div class="card"><h3>Como ele aparece no seu negócio</h3><p class="muted">Montei com as suas respostas. Escolha um e ajuste do seu jeito.</p>
+      <ul class="ideas">${ex.map(e=>`<li>${esc(cap(e))}</li>`).join('')}</ul></div>
+    <div class="two"><div class="mini"><small>Preço de estreia</small><div>${F.preco}</div></div><div class="mini"><small>Segunda opção</small><div>${A.n}</div></div></div>
+  </div>
+
+  <div class="pane" id="p4">
+    <div class="card"><h3>A sua esteira de produtos</h3><p class="muted">Um produto puxa o outro. A cliente entra pelo mais simples e, confiando em você, sobe os degraus.</p>
+      <div class="ladder">
+        <div class="step"><span class="lv">1</span><div><small>Entrada</small><b>${F.n}</b><span>${F.preco}</span></div></div>
+        <div class="step bump"><span class="lv">+</span><div><small>Order bump no checkout</small><b>${F.bump[0]}</b><span>${F.bump[1]}</span></div></div>
+        <div class="step"><span class="lv">2</span><div><small>Degrau do meio</small><b>${F.meio[0]}</b><span>${F.meio[1]}</span></div></div>
+        <div class="step top"><span class="lv">3</span><div><small>Topo, para o seu temperamento</small><b>${D.up}</b><span>R$ 497 a R$ 1.500</span></div></div>
+      </div>
+      <p class="muted" style="margin-top:14px">Comece só pela entrada. Quando as primeiras vendas chegarem, você cria o próximo degrau com o que as compradoras pedirem.</p></div>
+  </div>
+
+  <div class="pane" id="p5">
     <div class="card"><h3>Monte o seu ${F.n}</h3><p class="muted">Toque em cada etapa quando concluir. Seu progresso fica salvo.</p>
       <ul class="check">${F.passos.map((p,k)=>`<li data-k="${k}" class="${done[k]?'done':''}"><span class="box"></span><div class="ct"><b>${p[0]}</b><span class="muted">${p[1]}</span></div></li>`).join('')}</ul></div>
   </div>
 
-  <div class="pane" id="p4">
+  <div class="pane" id="p6">
     <div class="card"><h3>O rascunho da sua promessa</h3><div class="promise" id="prom">${esc(prom)}</div><button class="copy noprint" data-c="prom">Copiar promessa</button>
       <p class="muted" style="margin-top:14px">Leia em voz alta. Se soar como você falaria para uma amiga, está pronta. Se travar em alguma palavra, troque.</p></div>
   </div>
 
-  <div class="pane" id="p5">
-    <div class="card"><h3>Oito ideias que levam até o seu produto</h3><p class="muted">Formato em que você brilha: ${D.conteudo.toLowerCase()}.</p>
+  <div class="pane" id="p7">
+    <div class="card"><h3>Oito ideias que levam até o seu produto</h3><p class="muted">Formato em que a sua voz de ${D.el.toLowerCase()} brilha: ${D.conteudo}.</p>
       <ul class="ideas">${ideas.map(i=>`<li><small>${i[0]}</small>${esc(i[1])}</li>`).join('')}</ul></div>
   </div>
 
-  <div class="pane" id="p6">
+  <div class="pane" id="p8">
     <div class="card wood">
       <div class="kicker" style="color:var(--ouro)">O seu próximo degrau</div>
       <h2>Produto pronto. Agora ele precisa <em style="color:var(--ouro)">ser visto.</em></h2>
       <p>Quem tem o produto e trava na hora de oferecer nos stories fica com ele parado na gaveta. O <b>Stories Magnéticos</b> é o app que te ensina a vender com história e um convite para cada tipo de venda, sem parecer venda.</p>
       <p>Antes, descubra em 2 minutos o que trava os seus stories.</p>
-      <a class="btn wood noprint" style="background:var(--ouro);color:var(--espresso)" href="https://oliveiraribeiromariaclara861-alt.github.io/allwin/o-que-te-trava.html">Descobrir o que me trava</a>
-    </div>
-    <div class="card">
-      <div class="next"><span class="n">↗</span><div><b>E lá na frente</b><br><span class="muted">Para o seu temperamento, o produto mais caro que fica natural depois do ${F.n} é: <b>${D.up}</b>.</span></div></div>
+      <a class="btn noprint" style="background:var(--ouro);color:var(--espresso)" href="https://oliveiraribeiromariaclara861-alt.github.io/allwin/o-que-te-trava.html">Descobrir o que me trava</a>
     </div>
   </div>
 
   <div class="noprint" style="margin-top:20px;display:grid;gap:10px">
     <button class="btn main" id="pdf">Baixar meu resultado em PDF</button>
-    <a class="btn ghost" href="https://wa.me/5534974004799?text=${encodeURIComponent('Oi, Maria Clara! Fiz o Produto de Essência e deu '+F.n+' ('+D.n+'). Quero tirar uma dúvida.')}">Falar com a Maria Clara</a>
+    <a class="btn ghost" href="https://wa.me/5534974004799?text=${encodeURIComponent('Oi, Maria Clara! Fiz o Produto de Essência: sou '+D.n+' ('+D.el+') e o meu produto é '+F.n+'. Quero tirar uma dúvida.')}">Falar com a Maria Clara</a>
   </div>`;
   show('#s-result');
-  setTimeout(()=>document.querySelectorAll('.bar i').forEach(i=>i.style.width=i.dataset.w+'%'),150);
+  const anim=()=>setTimeout(()=>document.querySelectorAll('.pane.on .bar i').forEach(i=>i.style.width=i.dataset.w+'%'),150);anim();
   document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{
     document.querySelectorAll('.tab').forEach(x=>x.classList.remove('on'));t.classList.add('on');
-    document.querySelectorAll('.pane').forEach(p=>p.classList.remove('on'));$('#'+t.dataset.p).classList.add('on');
+    document.querySelectorAll('.pane').forEach(p=>p.classList.remove('on'));$('#'+t.dataset.p).classList.add('on');anim();
     t.scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'});
   });
   document.querySelectorAll('.check li').forEach(li=>li.onclick=()=>{
@@ -431,7 +497,7 @@ function renderResult(){
     const t=$('#'+b.dataset.c).textContent;
     (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast('Promessa copiada')).catch(()=>toast('Segure o texto para copiar'));
   });
-  $('#pdf').onclick=()=>window.print();
+  $('#pdf').onclick=()=>{document.querySelectorAll('.bar i').forEach(i=>i.style.width=i.dataset.w+'%');window.print()};
 }
 function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),2400)}
 
