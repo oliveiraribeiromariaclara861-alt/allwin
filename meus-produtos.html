@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Meus Produtos · Maria Clara</title>
+<meta name="description" content="Todos os seus produtos da Maria Clara em um só lugar.">
+<meta name="theme-color" content="#FAF7F2">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Meus Produtos">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Pinyon+Script&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--creme:#FAF7F2;--marinho:#15294D;--madeira:#7E4C22;--espresso:#3E2513;--ouro:#C9A15A;--tinta:#1F1A18;--cinza:#6B6460;--linha:#E7E0D6;--suave:#F2ECE3}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Manrope,system-ui,sans-serif;background:var(--creme);color:var(--tinta);line-height:1.55;min-height:100vh}
+body.noscroll{overflow:hidden}
+.wrap{max-width:560px;margin:0 auto;padding:26px 20px 90px}
+.brand{font-family:'Playfair Display',serif;font-size:14px;letter-spacing:.16em;text-transform:uppercase;color:var(--marinho)}
+.brand span{font-family:'Pinyon Script',cursive;text-transform:none;letter-spacing:0;font-size:22px;color:var(--madeira)}
+h1{font-family:'Playfair Display',serif;font-weight:500;font-size:36px;line-height:1.1;color:var(--marinho);margin:18px 0 6px}
+h1 em{color:var(--madeira)}
+.sub{color:var(--cinza);margin-bottom:8px}
+.sec{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--madeira);font-weight:700;margin:28px 0 12px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tile{position:relative;border-radius:22px;padding:16px;min-height:178px;color:#fff;overflow:hidden;cursor:pointer;display:flex;flex-direction:column;justify-content:flex-end;border:none;text-align:left;font-family:inherit;box-shadow:0 16px 40px -24px rgba(31,26,24,.6);transition:transform .15s}
+.tile:active{transform:scale(.97)}
+.tile .ic{position:absolute;top:14px;left:16px;font-size:26px}
+.tile .nm{font-family:'Playfair Display',serif;font-size:21px;line-height:1.1}
+.tile .st{font-size:12px;font-weight:700;opacity:.9;margin-top:4px}
+.tile.locked .bgx{position:absolute;inset:0;backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);background:rgba(250,247,242,.35)}
+.tile.locked .lk{position:absolute;top:12px;right:12px;width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,.9);display:grid;place-items:center;font-size:14px}
+.tile.locked .nm,.tile.locked .st{position:relative}
+.tile.locked .pr{display:inline-block;margin-top:6px;background:#fff;color:var(--tinta);font-weight:700;font-size:12px;padding:4px 10px;border-radius:99px;position:relative}
+.tile.soon{filter:grayscale(.4);opacity:.85}
+.bumps .b{display:flex;gap:14px;align-items:center;background:#fff;border:1px solid var(--linha);border-radius:20px;padding:14px;margin-bottom:10px}
+.bumps .b .bi{flex:0 0 50px;height:50px;border-radius:14px;display:grid;place-items:center;font-size:22px;color:#fff}
+.bumps .b .bt{flex:1}
+.bumps .b b{display:block;font-size:15px;color:var(--marinho)}
+.bumps .b span{font-size:13px;color:var(--cinza)}
+.bumps .b s{color:var(--cinza);font-size:12px}
+.pill{border:none;border-radius:99px;padding:10px 14px;font:700 13px Manrope,sans-serif;cursor:pointer;white-space:nowrap}
+.pill.go{background:var(--marinho);color:#fff}
+.pill.open{background:var(--suave);color:var(--marinho)}
+.help{background:var(--marinho);color:#E5E9F1;border-radius:22px;padding:20px;margin-top:26px}
+.help b{color:#fff;font-family:'Playfair Display',serif;font-size:19px;font-weight:500;display:block;margin-bottom:6px}
+.help a{display:inline-block;margin-top:12px;background:var(--ouro);color:var(--espresso);padding:11px 16px;border-radius:12px;text-decoration:none;font-weight:700;font-size:14px}
+.code{margin-top:22px;text-align:center}
+.code button{background:none;border:none;color:var(--cinza);text-decoration:underline;font:inherit;font-size:13px;cursor:pointer}
+.code form{display:none;gap:8px;margin-top:10px}
+.code input{flex:1;border:1.5px solid var(--linha);border-radius:12px;padding:12px;font:600 15px Manrope,sans-serif}
+/* sheet */
+.ov{position:fixed;inset:0;background:rgba(31,26,24,.45);opacity:0;pointer-events:none;transition:opacity .3s;z-index:30}
+.ov.on{opacity:1;pointer-events:auto}
+.sheet{position:fixed;left:0;right:0;bottom:0;max-width:560px;margin:0 auto;height:92vh;background:var(--creme);border-radius:28px 28px 0 0;transform:translateY(105%);transition:transform .38s cubic-bezier(.2,.8,.2,1);z-index:31;display:flex;flex-direction:column;overflow:hidden}
+.sheet.on{transform:none}
+.sh-top{position:relative;height:270px;flex:0 0 auto;overflow:hidden}
+.grab{position:absolute;top:10px;left:50%;width:44px;height:5px;border-radius:9px;background:rgba(255,255,255,.55);transform:translateX(-50%)}
+.x{position:absolute;top:18px;right:18px;width:44px;height:44px;border-radius:50%;border:none;background:#fff;font-size:20px;cursor:pointer;z-index:2}
+.phone{position:absolute;right:28px;top:52px;width:170px;height:300px;border-radius:28px;background:#111;padding:8px;box-shadow:0 20px 50px -10px rgba(0,0,0,.5)}
+.phone .scr{width:100%;height:100%;border-radius:21px;background:var(--creme);padding:16px 12px;overflow:hidden}
+.phone .scr .hi{font-family:'Playfair Display',serif;font-size:15px;color:var(--madeira)}
+.phone .scr .tt{font-family:'Playfair Display',serif;font-size:19px;line-height:1.1;color:var(--marinho);margin:4px 0 10px}
+.phone .scr .ln{display:flex;gap:6px;align-items:center;margin:8px 0;font-size:9px;font-weight:700;color:var(--tinta)}
+.phone .scr .ln i{flex:0 0 14px;height:14px;border-radius:50%;border:1.5px solid var(--linha)}
+.phone .scr .ln i.d{background:var(--marinho);border-color:var(--marinho)}
+.float{position:absolute;left:22px;top:112px;background:#fff;border-radius:16px;padding:12px 14px;width:190px;box-shadow:0 14px 34px -12px rgba(0,0,0,.4)}
+.float b{display:block;font-size:13px;color:var(--marinho)}
+.float span{font-size:11px;color:var(--cinza)}
+.float em{display:block;margin-top:8px;background:var(--ouro);border-radius:99px;text-align:center;font-style:normal;font-weight:700;font-size:12px;padding:6px;color:var(--espresso)}
+.sh-body{flex:1;overflow-y:auto;padding:22px 20px 120px}
+.sh-body h2{font-family:'Playfair Display',serif;font-weight:500;font-size:34px;line-height:1.08;color:var(--tinta)}
+.sh-body .tag{color:var(--cinza);font-size:16px;margin:4px 0 16px}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:20px}
+.duo div{background:#fff;border-radius:18px;padding:14px}
+.duo b{display:block;font-family:'Playfair Display',serif;font-size:22px;font-weight:500;line-height:1.1}
+.duo span{color:var(--cinza);font-size:13px}
+.sh-body h3{font-family:'Playfair Display',serif;font-weight:500;font-size:24px;line-height:1.15;margin-bottom:8px}
+.sh-body p{color:#4a4440;margin-bottom:14px}
+.rec{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--cinza);font-weight:700;margin:18px 0 8px}
+.sh-body ul{list-style:none}
+.sh-body li{position:relative;padding:6px 0 6px 22px}
+.sh-body li:before{content:"";position:absolute;left:2px;top:15px;width:9px;height:9px;border-radius:50%;background:var(--madeira)}
+.foot{position:absolute;left:0;right:0;bottom:0;background:var(--creme);border-top:1px solid var(--linha);padding:14px 20px calc(14px + env(safe-area-inset-bottom));display:flex;gap:14px;align-items:center}
+.foot .pv small{display:block;color:var(--cinza);font-size:12px}
+.foot .pv b{font-family:'Playfair Display',serif;font-size:30px;font-weight:600;line-height:1}
+.foot a{flex:1;background:var(--tinta);color:#fff;text-decoration:none;text-align:center;border-radius:99px;padding:17px;font-weight:700;font-size:16px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(80px);opacity:0;background:var(--tinta);color:#fff;padding:12px 18px;border-radius:12px;font-size:14px;transition:all .3s;z-index:40;pointer-events:none}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+.sig{text-align:center;margin-top:30px;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--cinza)}
+.sig span{font-family:'Pinyon Script',cursive;text-transform:none;letter-spacing:0;font-size:22px;color:var(--madeira)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="brand">Meus <span>Produtos</span></div>
+  <h1 id="hello">Seu <em>painel</em></h1>
+  <p class="sub">Tudo o que você comprou da Maria Clara fica aqui, num lugar só. Salve na tela de início do celular.</p>
+
+  <div class="sec">Seus produtos</div>
+  <div class="grid" id="grid"></div>
+
+  <div id="bumpsWrap" style="display:none">
+    <div class="sec">Turbine o seu Produto de Essência</div>
+    <div class="bumps" id="bumps"></div>
+  </div>
+
+  <div class="help">
+    <b>Travou em alguma etapa?</b>
+    Me chama no WhatsApp com o print da sua tela que eu te ajudo.
+    <br><a href="https://wa.me/5534974004799?text=Oi%2C%20Maria%20Clara!%20Estou%20no%20Meus%20Produtos%20e%20preciso%20de%20ajuda.">Falar com a Maria Clara</a>
+  </div>
+
+  <div class="code">
+    <button id="codeBtn">Tenho um código de liberação</button>
+    <form id="codeForm"><input id="codeIn" placeholder="Cole o seu código" autocomplete="off"><button class="pill go" type="submit">Liberar</button></form>
+  </div>
+  <div class="sig">Brindaremos <span>by Maria Clara</span></div>
+</div>
+
+<div class="ov" id="ov"></div>
+<div class="sheet" id="sheet"></div>
+<div class="toast" id="toast"></div>
+
+<script>
+const $=s=>document.querySelector(s);
+const KEY='meus-produtos-v1';
+const WA='https://wa.me/5534974004799?text=';
+/* Códigos de liberação: vão no link de pós-compra de cada produto na Hubla, assim:
+   meus-produtos.html?liberar=CODIGO */
+const CODES={'essencia-a7f3':'essencia','preco-k29d':'preco','stories-m4x8':'stories','conteudo-r5w1':'conteudo','funil-t8z6':'funil'};
+
+const P={
+ essencia:{n:'Produto de Essência',ic:'✦',bg:'linear-gradient(150deg,#15294D,#0d1a33)',tag:'O produto que você nasceu para vender.',
+   d1:['15 min','de diagnóstico'],d2:['Mesmo login','deste painel'],
+   h:'Descubra o produto que cabe no seu jeito e na sua rotina',
+   p:'Pela leitura do seu temperamento, do seu elemento e do que pesa na sua vida hoje, você descobre o formato de produto que combina com você, com preço, esteira e passo a passo.',
+   rec:['O seu elemento, a força da sua voz e a sua disciplina','O formato ideal, com tempo de criação, escala e preço','A sua esteira, a promessa escrita e oito ideias de conteúdo'],
+   preco:'R$ 47',buy:WA+encodeURIComponent('Oi, Maria Clara! Quero o Produto de Essência.'),open:'produto-de-essencia.html',
+   ph:{hi:'Oi, linda!',tt:'Seu produto de essência',l:['A menina que você foi','A sua rotina hoje','O seu jeito de entregar','O seu negócio']},fl:['Seu elemento','Descubra a força da sua voz','Começar']},
+ stories:{n:'Stories Magnéticos',ic:'◉',bg:'linear-gradient(150deg,#4E0D16,#1F0A0D)',tag:'Venda pelos stories sem parecer venda.',
+   d1:['10 etapas','no seu ritmo'],d2:['Mesmo login','deste painel'],
+   h:'Stories que vendem com história, do seu jeito',
+   p:'O app que te ensina a contar a sua história e a fazer um convite para cada tipo de venda, com o funil Blackout e a mini apostila de imagem e poder pessoal.',
+   rec:['Gerador de sequências para cada tipo de venda','Ganchos prontos para o seu nicho','O funil Blackout passo a passo e o ritual de imagem e poder pessoal'],
+   preco:'R$ 57',buy:'https://pay.hub.la/8zyW6yjnFnEZvB55PbNX',open:'stories-magneticos.html',
+   ph:{hi:'Oi, linda!',tt:'Stories Magnéticos',l:['O que te trava','Sua história','Sequência de venda','Blackout']},fl:['Sequência de venda','Escolha o tipo de venda','Montar meus stories']},
+ funil:{n:'Funil de Vendas',ic:'⟡',bg:'linear-gradient(150deg,#3F6B4E,#1E3A2A)',tag:'Página, direct e WhatsApp vendendo juntos.',soon:true,
+   d1:['Em breve','na sua vitrine'],d2:['Mesmo login','deste painel'],
+   h:'Um funil que vende enquanto você vive',
+   p:'Do anúncio ao direct automático, da página ao grupo de WhatsApp. Tudo montado para o seu produto vender sem depender da sua presença o dia todo.',
+   rec:['Página de vendas pronta para o seu produto','Automação de direct com palavra-chave','As mensagens do grupo, do convite ao fechamento'],
+   preco:'Em breve',buy:WA+encodeURIComponent('Oi, Maria Clara! Quero ser avisada quando o Funil de Vendas abrir.'),open:'#',
+   ph:{hi:'Oi, linda!',tt:'Seu funil',l:['Página de vendas','Direct automático','Grupo que vende','Fechamento']},fl:['Seu funil','Do anúncio à venda','Me avise']}
+};
+const B={
+ preco:{n:'Preço de Essência',d:'Calculadora de preço e de meta',de:'R$ 27',por:'R$ 17',ic:'＄',bg:'#7E4C22',open:'preco-de-essencia.html',buy:WA+encodeURIComponent('Oi, Maria Clara! Quero liberar o Preço de Essência.')},
+ conteudo:{n:'Conteúdo de Essência',d:'30 roteiros de Reels para o seu elemento',de:'R$ 47',por:'R$ 37',ic:'▶',bg:'#15294D',soon:true,open:'#',buy:WA+encodeURIComponent('Oi, Maria Clara! Quero o Conteúdo de Essência.')}
+};
+
+let un={};try{un=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(un))}catch(e){}};
+function liberar(code){code=(code||'').trim().toLowerCase();const id=CODES[code];if(!id)return false;un[id]=true;if(id==='stories'||id==='essencia')un.seen=true;save();return id}
+const q=new URLSearchParams(location.search);
+if(q.get('liberar')){const ids=q.get('liberar').split(',').map(liberar).filter(Boolean);
+  history.replaceState(null,'',location.pathname);
+  if(ids.length)setTimeout(()=>toast('Liberado! Bem-vinda ao seu painel 🥂'),400);}
+
+function render(){
+  const order=Object.keys(P).sort((a,b)=>(un[b]?1:0)-(un[a]?1:0));
+  $('#grid').innerHTML=order.map(id=>{const p=P[id],ok=un[id];
+    return `<button class="tile ${ok?'':'locked'} ${p.soon&&!ok?'soon':''}" data-id="${id}" style="background:${p.bg}">
+      <span class="ic">${p.ic}</span>${ok?'':'<span class="bgx"></span><span class="lk">🔒</span>'}
+      <span class="nm">${p.n}</span><span class="st">${ok?'Liberado':(p.soon?'Em breve':'')}</span>${!ok&&!p.soon?`<span class="pr">${p.preco}</span>`:''}</button>`}).join('');
+  document.querySelectorAll('.tile').forEach(t=>t.onclick=()=>{const id=t.dataset.id;if(un[id]&&P[id].open!=='#')location.href=P[id].open;else openSheet(id)});
+  $('#bumpsWrap').style.display=un.essencia?'block':'none';
+  $('#bumps').innerHTML=Object.keys(B).map(id=>{const b=B[id],ok=un[id];
+    return `<div class="b"><span class="bi" style="background:${b.bg}">${b.ic}</span><div class="bt"><b>${b.n}</b><span>${b.d}</span>${ok?'':`<br><s>${b.de}</s> <b style="display:inline;font-size:13px">${b.soon?'Em breve':b.por}</b>`}</div>
+      ${ok?`<button class="pill open" data-open="${b.open}">Abrir</button>`:`<button class="pill go" data-buy="${b.buy}">${b.soon?'Avise-me':'Liberar'}</button>`}</div>`}).join('');
+  document.querySelectorAll('[data-open]').forEach(x=>x.onclick=()=>location.href=x.dataset.open);
+  document.querySelectorAll('[data-buy]').forEach(x=>x.onclick=()=>location.href=x.dataset.buy);
+  const n=Object.keys(P).filter(k=>un[k]).length;
+  $('#hello').innerHTML=n?'Seu <em>painel</em>':'Bem-vinda ao <em>seu painel</em>';
+}
+function openSheet(id){
+  const p=P[id];
+  $('#sheet').innerHTML=`<div class="sh-top" style="background:${p.bg}"><span class="grab"></span><button class="x" id="x">✕</button>
+    <div class="phone"><div class="scr"><div class="hi">${p.ph.hi}</div><div class="tt">${p.ph.tt}</div>${p.ph.l.map((l,k)=>`<div class="ln"><i class="${k===0?'d':''}"></i>${l}</div>`).join('')}</div></div>
+    <div class="float"><b>${p.fl[0]}</b><span>${p.fl[1]}</span><em>${p.fl[2]}</em></div></div>
+  <div class="sh-body"><h2>${p.n}</h2><div class="tag">${p.tag}</div>
+    <div class="duo"><div><b>${p.d1[0]}</b><span>${p.d1[1]}</span></div><div><b>${p.d2[0]}</b><span>${p.d2[1]}</span></div></div>
+    <h3>${p.h}</h3><p>${p.p}</p><div class="rec">O que você recebe</div><ul>${p.rec.map(r=>`<li>${r}</li>`).join('')}</ul>
+    <p style="color:var(--cinza);font-size:14px;margin-top:14px">A compra cai neste mesmo painel. Depois de pagar, toque no link que chega para você e ele aparece liberado aqui.</p></div>
+  <div class="foot"><div class="pv"><small>${p.soon?'':'Por'}</small><b>${p.preco}</b></div><a href="${p.buy}">${p.soon?'Quero ser avisada':'Comprar agora'}</a></div>`;
+  $('#ov').classList.add('on');$('#sheet').classList.add('on');document.body.classList.add('noscroll');
+  $('#x').onclick=closeSheet;
+}
+function closeSheet(){$('#ov').classList.remove('on');$('#sheet').classList.remove('on');document.body.classList.remove('noscroll')}
+$('#ov').onclick=closeSheet;
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),2600)}
+$('#codeBtn').onclick=()=>{$('#codeForm').style.display='flex'};
+$('#codeForm').onsubmit=e=>{e.preventDefault();const id=liberar($('#codeIn').value);if(id){toast('Liberado! 🥂');$('#codeIn').value='';render()}else toast('Código não encontrado. Confira e tente de novo.')};
+render();
+</script>
+</body>
+</html>

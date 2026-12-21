@@ -399,6 +399,7 @@ function renderResult(){
    ['Prova',`Print, depoimento ou resultado real de quem aplicou o que você ensina.`],
    ['Convite',`Abra o seu ${F.n} com a promessa e um prazo curto para o preço de estreia.`]
   ];
+  try{localStorage.setItem('produto-essencia-fmt',r.fmt)}catch(e){}
   const done=st.check||{};
   $('#s-result').innerHTML=`
   <div class="kicker">Seu resultado</div>
@@ -478,6 +479,12 @@ function renderResult(){
     </div>
   </div>
 
+  <div class="card noprint" style="border-color:var(--madeira)">
+    <div class="kicker">Ficou em dúvida no preço?</div>
+    <h3 style="margin-top:6px">Preço de Essência</h3>
+    <p class="muted">A calculadora que mostra o preço certo para o seu ${F.n.toLowerCase()}, quantas vendas por dia você precisa e a escada de preço da sua esteira.</p>
+    <a class="btn wood" href="meus-produtos.html">Ver no meu painel</a>
+  </div>
   <div class="noprint" style="margin-top:20px;display:grid;gap:10px">
     <button class="btn main" id="pdf">Baixar meu resultado em PDF</button>
     <a class="btn ghost" href="https://wa.me/5534974004799?text=${encodeURIComponent('Oi, Maria Clara! Fiz o Produto de Essência: sou '+D.n+' ('+D.el+') e o meu produto é '+F.n+'. Quero tirar uma dúvida.')}">Falar com a Maria Clara</a>
