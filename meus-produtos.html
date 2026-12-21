@@ -58,6 +58,7 @@ h1 em{color:var(--madeira)}
 .grab{position:absolute;top:10px;left:50%;width:44px;height:5px;border-radius:9px;background:rgba(255,255,255,.55);transform:translateX(-50%)}
 .x{position:absolute;top:18px;right:18px;width:44px;height:44px;border-radius:50%;border:none;background:#fff;font-size:20px;cursor:pointer;z-index:2}
 .phone{position:absolute;right:28px;top:52px;width:170px;height:300px;border-radius:28px;background:#111;padding:8px;box-shadow:0 20px 50px -10px rgba(0,0,0,.5)}
+.phone .shot{width:100%;height:100%;object-fit:cover;object-position:top;border-radius:21px;display:block}
 .phone .scr{width:100%;height:100%;border-radius:21px;background:var(--creme);padding:16px 12px;overflow:hidden}
 .phone .scr .hi{font-family:'Playfair Display',serif;font-size:15px;color:var(--madeira)}
 .phone .scr .tt{font-family:'Playfair Display',serif;font-size:19px;line-height:1.1;color:var(--marinho);margin:4px 0 10px}
@@ -167,14 +168,14 @@ const P={
    h:'Descubra o produto que cabe no seu jeito e na sua rotina',
    p:'Pela leitura do seu temperamento, do seu elemento e do que pesa na sua vida hoje, você descobre o formato de produto que combina com você, com preço, esteira e passo a passo.',
    rec:['O seu elemento, a força da sua voz e a sua disciplina','O formato ideal, com tempo de criação, escala e preço','A sua esteira, a promessa escrita e oito ideias de conteúdo'],
-   preco:'R$ 47',buy:WA+encodeURIComponent('Oi, Maria Clara! Quero o Produto Magnético.'),open:'produto-magnetico.html',
+   preco:'R$ 47',img:'img/tela-magnetico-resultado.jpg',buy:WA+encodeURIComponent('Oi, Maria Clara! Quero o Produto Magnético.'),open:'produto-magnetico.html',
    ph:{hi:'Oi, linda!',tt:'Seu produto magnético',l:['A menina que você foi','A sua rotina hoje','O seu jeito de entregar','O seu negócio']},fl:['Seu elemento','Descubra a força da sua voz','Começar']},
  stories:{n:'Stories Magnéticos',ic:'◉',bg:'linear-gradient(150deg,#4E0D16,#1F0A0D)',tag:'Venda pelos stories sem parecer venda.',
    d1:['10 etapas','no seu ritmo'],d2:['Mesmo login','deste painel'],
    h:'Stories que vendem com história, do seu jeito',
    p:'O app que te ensina a contar a sua história e a fazer um convite para cada tipo de venda, com o funil Blackout e a mini apostila de imagem e poder pessoal.',
    rec:['Gerador de sequências para cada tipo de venda','Ganchos prontos para o seu nicho','O funil Blackout passo a passo e o ritual de imagem e poder pessoal'],
-   preco:'R$ 57',buy:'https://pay.hub.la/8zyW6yjnFnEZvB55PbNX',open:'stories-magneticos.html',
+   preco:'R$ 57',img:'img/tela-stories.jpg',buy:'https://pay.hub.la/8zyW6yjnFnEZvB55PbNX',open:'stories-magneticos.html',
    ph:{hi:'Oi, linda!',tt:'Stories Magnéticos',l:['O que te trava','Sua história','Sequência de venda','Blackout']},fl:['Sequência de venda','Escolha o tipo de venda','Montar meus stories']},
  funil:{n:'Funil de Vendas',ic:'⟡',bg:'linear-gradient(150deg,#3F6B4E,#1E3A2A)',tag:'Página, direct e WhatsApp vendendo juntos.',soon:true,
    d1:['Em breve','na sua vitrine'],d2:['Mesmo login','deste painel'],
@@ -222,7 +223,7 @@ function renderTrail(){
   let nxt=null;const n=TR.filter(t=>isDone(t.id)).length;
   $('#trail').innerHTML=TR.map((t,k)=>{const p=P[t.id],ok=un[t.id],dn=isDone(t.id);if(!dn&&!nxt)nxt=t;const now=nxt===t;
     return `<div class="trow"><div class="node"><b class="${dn?'ok':now&&ok?'now':''}">${dn?'✓':ok?k+1:'🔒'}</b></div>
-    <button class="tcard" data-t="${t.id}"><span class="th ${ok?'':'lk'}" style="background:${p.bg}">${p.ic}</span><span class="tx"><span class="act">${t.act}</span><div class="tn">${p.n}</div>
+    <button class="tcard" data-t="${t.id}"><span class="th ${ok?'':'lk'}" style="background:${p.img?`url(${p.img}) top/cover`:p.bg}">${p.img?'':p.ic}</span><span class="tx"><span class="act">${t.act}</span><div class="tn">${p.n}</div>
     <div class="row"><span class="pz">${ok?(dn?t.doneTxt:t.todo):(p.soon?'Em breve':p.preco)}</span><span class="cta ${ok&&!dn?'go':''}">${ok?(dn?'Abrir':'Começar'):(p.soon?'Avise-me':'Conhecer')}</span></div></span></button></div>`}).join('');
   document.querySelectorAll('.tcard').forEach(c=>c.onclick=()=>{const id=c.dataset.t;if(un[id]&&P[id].open!=='#')location.href=P[id].open;else openSheet(id)});
   $('#prog').innerHTML=`<small>Primeiros passos</small><h2>${n===TR.length?'Tudo em dia por aqui':nxt?'Seu próximo passo: '+P[nxt.id].n:'Tudo em dia por aqui'}</h2>
@@ -231,7 +232,7 @@ function renderTrail(){
 function openSheet(id){
   const p=P[id];
   $('#sheet').innerHTML=`<div class="sh-top" style="background:${p.bg}"><span class="grab"></span><button class="x" id="x">✕</button>
-    <div class="phone"><div class="scr"><div class="hi">${p.ph.hi}</div><div class="tt">${p.ph.tt}</div>${p.ph.l.map((l,k)=>`<div class="ln"><i class="${k===0?'d':''}"></i>${l}</div>`).join('')}</div></div>
+    <div class="phone">${p.img?`<img class="shot" src="${p.img}" alt="Tela do ${p.n}">`:`<div class="scr"><div class="hi">${p.ph.hi}</div><div class="tt">${p.ph.tt}</div>${p.ph.l.map((l,k)=>`<div class="ln"><i class="${k===0?'d':''}"></i>${l}</div>`).join('')}</div>`}</div>
     <div class="float"><b>${p.fl[0]}</b><span>${p.fl[1]}</span><em>${p.fl[2]}</em></div></div>
   <div class="sh-body"><h2>${p.n}</h2><div class="tag">${p.tag}</div>
     <div class="duo"><div><b>${p.d1[0]}</b><span>${p.d1[1]}</span></div><div><b>${p.d2[0]}</b><span>${p.d2[1]}</span></div></div>
