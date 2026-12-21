@@ -94,6 +94,7 @@ textarea:focus,input:focus{outline:none;border-color:var(--marinho)}
 .bar .t{height:9px;border-radius:9px;background:var(--suave);overflow:hidden}
 .bar .t i{display:block;height:100%;border-radius:9px;background:var(--marinho);width:0;transition:width 1.2s cubic-bezier(.2,.8,.2,1)}
 .bar.s .t i{background:#C9A15A}.bar.c .t i{background:#7E4C22}.bar.m .t i{background:#15294D}.bar.f .t i{background:#8A9BB0}
+.vida{list-style:none}.vida li{position:relative;padding:9px 0 9px 26px;border-bottom:1px solid var(--linha)}.vida li:last-child{border:none}.vida li:before{content:"✓";position:absolute;left:0;top:9px;color:var(--madeira);font-weight:700}
 .ideas{list-style:none;counter-reset:i}
 .ideas li{counter-increment:i;position:relative;padding:12px 0 12px 44px;border-bottom:1px solid var(--linha)}
 .ideas li:last-child{border:none}
@@ -205,8 +206,8 @@ textarea:focus,input:focus{outline:none;border-color:var(--marinho)}
 
 <script>
 const $=s=>document.querySelector(s);
-const KEY='produto-essencia-v2';
-const STAGES=['A menina que você foi','A sua rotina hoje','O seu jeito de entregar','O seu negócio'];
+const KEY='produto-essencia-v3';
+const STAGES=['A menina que você foi','A sua vida hoje','O seu jeito de entregar','O seu negócio'];
 
 /* fm: pontos nos formatos. g guia, k kit, app mini app, a aula, mc minicurso, d desafio. peso: quanto a rotina pesa (0 a 3) */
 const Q=[
@@ -227,17 +228,24 @@ const Q=[
  {st:0,id:'t8',t:'opt',q:'O elogio que mais ouvia na infância era:',o:[
    {l:'Como ela é alegre e comunicativa',s:3},{l:'Como ela é decidida e corajosa',c:3},{l:'Como ela é inteligente e caprichosa',m:3},{l:'Como ela é boazinha e tranquila',f:3}]},
 
- {st:1,id:'pesa',t:'opt',q:'Hoje, o que mais pesa na sua rotina?',hint:'Agora volte para a mulher que você é. O produto precisa caber na vida real.',o:[
-   {l:'Filhos pequenos e casa, a agenda é deles',peso:3,fm:{app:3,k:2,g:2,d:-1}},{l:'Outro emprego ou atendimentos o dia todo',peso:3,fm:{app:3,g:2,k:1,mc:-1}},{l:'Cansaço e pouca energia no fim do dia',peso:2,fm:{g:2,app:2,k:1,d:-2}},{l:'Tenho espaço, o que falta é direção',peso:0,fm:{mc:2,d:2,a:1}}]},
- {st:1,id:'tempo',t:'opt',q:'Quanto tempo por semana você tem de verdade para o digital?',o:[
-   {l:'Menos de 3 horas',peso:3,fm:{app:3,g:2,k:2}},{l:'De 3 a 6 horas',peso:2,fm:{k:2,a:2,app:1}},{l:'De 6 a 10 horas',peso:1,fm:{mc:2,a:1,d:1}},{l:'Mais de 10 horas',peso:0,fm:{d:2,mc:2}}]},
+ {st:1,id:'filhos',t:'opt',q:'Você tem filhos?',hint:'Agora volte para a mulher que você é hoje. O produto precisa caber na sua vida real.',o:[
+   {l:'Não tenho filhos',r:'não tem filhos',peso:0,fm:{d:1,mc:1}},{l:'Tenho, e eles já se viram sozinhos',r:'tem filhos que já se viram sozinhos',peso:1},{l:'Tenho filhos pequenos ou que dependem de mim',r:'tem filhos que dependem de você',peso:3,fm:{app:2,g:2,k:1,d:-1}}]},
+ {st:1,id:'casa',t:'opt',q:'Como é a sua casa hoje?',o:[
+   {l:'Sou solteira, a rotina é só minha',r:'a rotina da casa é só sua',peso:0},{l:'Divido a casa e as tarefas com alguém',r:'divide a casa e as tarefas',peso:1},{l:'Divido a casa, mas quase tudo fica comigo',r:'carrega quase tudo da casa',peso:2,fm:{app:1,g:1}}]},
+ {st:1,id:'trabalho',t:'opt',q:'Como está o seu trabalho hoje?',o:[
+   {l:'Vivo só do meu negócio',r:'vive do seu negócio',peso:0,fm:{a:1,d:1}},{l:'Concilio com CLT ou outro emprego',r:'concilia com CLT ou outro emprego',peso:3,fm:{app:3,g:2,k:1,mc:-1,d:-1}},{l:'Atendo clientes quase todos os dias',r:'atende clientes quase todos os dias',peso:2,fm:{app:2,k:2,g:1}}]},
+ {st:1,id:'tempo',t:'opt',q:'Quantas horas por semana sobram de verdade para o digital?',hint:'Conte só as horas livres, sem roubar do sono ou da família.',o:[
+   {l:'Menos de 3 horas',r:'tem menos de 3 horas por semana',v:1,peso:3,fm:{app:3,g:2,k:2}},{l:'De 3 a 6 horas',r:'tem de 3 a 6 horas por semana',v:2,peso:2,fm:{k:2,a:2,app:1}},{l:'De 6 a 10 horas',r:'tem de 6 a 10 horas por semana',v:3,peso:1,fm:{mc:2,a:1,d:1}},{l:'Mais de 10 horas',r:'tem mais de 10 horas por semana',v:4,peso:0,fm:{d:2,mc:2}}]},
+ {st:1,id:'agenda',t:'opt',q:'E a sua agenda, como está?',o:[
+   {l:'Apertada, cada hora já tem dono',r:'está com a agenda apertada',v:1,peso:3,fm:{app:2,g:2}},{l:'Cheia, mas consigo abrir espaço',r:'tem a agenda cheia, mas com espaço',v:2,peso:1,fm:{k:1,a:1}},{l:'Livre, tenho espaço para crescer',r:'tem a agenda livre para crescer',v:3,peso:0,fm:{mc:1,d:2}}]},
+ {st:1,id:'investir',t:'opt',q:'Quanto você pode investir por mês para o produto acontecer?',hint:'Ferramentas, tráfego, ajuda. Seja honesta com o seu bolso.',o:[
+   {l:'Quase nada agora',r:'pode investir pouco agora',v:1,fm:{g:2,k:1,d:1}},{l:'Até R$ 300 por mês',r:'pode investir até R$ 300 por mês',v:2,fm:{k:1,app:1}},{l:'Mais de R$ 300 por mês',r:'pode investir mais de R$ 300 por mês',v:3,fm:{app:1,mc:1}}]},
  {st:1,id:'energia',t:'opt',q:'Entregar o que você vende hoje te deixa:',o:[
-   {l:'Com vontade de fazer mais',peso:0,fm:{d:1,a:1}},{l:'Satisfeita, mas no limite',peso:1,fm:{k:1,app:1}},{l:'Cansada',peso:2,fm:{g:2,app:2}},{l:'Esgotada',peso:3,fm:{app:3,g:2,d:-2,mc:-1}}]},
+   {l:'Com vontade de fazer mais',r:'sai das entregas com vontade de fazer mais',peso:0,fm:{d:1,a:1}},{l:'Satisfeita, mas no limite',r:'está satisfeita, mas no limite',peso:1,fm:{k:1,app:1}},{l:'Cansada',r:'anda cansada das entregas',peso:2,fm:{g:2,app:2}},{l:'Esgotada',r:'está esgotada',peso:3,fm:{app:3,g:2,d:-2,mc:-1}}]},
  {st:1,id:'video',t:'opt',q:'Gravar aulas e aparecer em vídeo hoje é:',o:[
-   {l:'Fácil, eu gosto',fm:{a:3,mc:2,d:1}},{l:'Consigo, se tiver roteiro',fm:{mc:2,a:1,k:1}},{l:'Difícil, demoro e travo',fm:{app:3,g:2,k:2,a:-2,mc:-2}}]},
- {st:1,id:'urgencia',t:'opt',q:'Do que o seu bolso precisa agora?',o:[
-   {l:'De um dinheiro rápido, nas próximas semanas',fm:{d:2,a:2,k:1}},{l:'De algo que venda todo dia, sem eu estar presente',fm:{app:3,g:2,k:2}},{l:'De um produto que me posicione como referência',fm:{mc:3,a:1}}]},
-
+   {l:'Fácil, eu gosto',r:'grava com facilidade',fm:{a:3,mc:2,d:1}},{l:'Consigo, se tiver roteiro',r:'grava quando tem roteiro',fm:{mc:2,a:1,k:1}},{l:'Difícil, demoro e travo',r:'trava para gravar',fm:{app:3,g:2,k:2,a:-2,mc:-2}}]},
+ {st:1,id:'sonho',t:'opt',q:'Daqui a 5 anos, como você quer estar?',hint:'O produto de hoje é o primeiro tijolo dessa vida.',o:[
+   {l:'Com tempo e liberdade, mesmo ganhando um pouco menos',r:'quer tempo e liberdade daqui a 5 anos',k:'lib',fm:{app:2,g:2,k:1}},{l:'Com muito lucro, e não me importo de trabalhar bastante',r:'quer muito lucro e topa trabalhar bastante',k:'luc',fm:{d:2,mc:1,a:1}},{l:'No equilíbrio entre os dois',r:'quer equilíbrio entre tempo e lucro',k:'eq',fm:{k:1,mc:1}},{l:'Sendo referência, com o meu nome reconhecido',r:'quer ser referência no que faz',k:'ref',fm:{mc:2,a:2}}]},
  {st:2,id:'e1',t:'opt',q:'O que te dá mais prazer?',o:[
    {l:'Criar uma vez e deixar vendendo sozinho',fm:{app:3,g:2,k:2}},{l:'Ensinar ao vivo, olho no olho',fm:{a:3,d:1}},{l:'Conduzir pessoas até um resultado',fm:{d:3,mc:1}},{l:'Organizar um caminho completo, aula por aula',fm:{mc:3,g:1}}]},
  {st:2,id:'e2',t:'opt',q:'O seu jeito de manter a disciplina é:',hint:'Pense em como você realmente cumpre o que se propõe.',o:[
@@ -372,11 +380,11 @@ function score(){
   const tot=T.s+T.c+T.m+T.f||1;
   const tr=Object.entries(T).sort((a,b)=>b[1]-a[1]);
   const fr=Object.entries(F).sort((a,b)=>b[1]-a[1]);
-  const nivel=peso>=8?'pesada':peso>=4?'cheia':'leve';
+  const nivel=peso>=10?'pesada':peso>=5?'cheia':'leve';
   return {T,tot,dom:tr[0][0],sec:tr[1][0],fmt:fr[0][0],alt:fr[1][0],peso,nivel};
 }
 
-const LOAD=['Lendo a menina que você foi...','Descobrindo o seu elemento...','Medindo o que pesa na sua rotina...','Escolhendo o produto que cabe na sua vida...','Escrevendo a sua promessa...'];
+const LOAD=['Lendo a menina que você foi...','Descobrindo o seu elemento...','Olhando para a vida que você me contou...','Escolhendo o produto que cabe na sua vida...','Escrevendo a sua promessa...'];
 function finish(){
   show('#s-load');let k=0;$('#loadtxt').textContent=LOAD[0];
   const iv=setInterval(()=>{k++;if(k<LOAD.length)$('#loadtxt').textContent=LOAD[k];else{clearInterval(iv);st.done=true;save();renderResult()}},850);
@@ -400,6 +408,17 @@ function renderResult(){
    ['Convite',`Abra o seu ${F.n} com a promessa e um prazo curto para o preço de estreia.`]
   ];
   try{localStorage.setItem('produto-essencia-fmt',r.fmt)}catch(e){}
+  const ans=id=>{const q=Q.find(x=>x.id===id);const k=st.a[id];return q&&k!==undefined?q.o[k]:{}};
+  const vida=['filhos','casa','trabalho','tempo','agenda','investir','energia','video','sonho'].map(id=>ans(id).r).filter(Boolean);
+  const horas=ans('tempo').v||2,ag=ans('agenda').v||2,son=ans('sonho').k||'eq';
+  const consult=(r.peso>=7||horas<=2||ag===1)?
+    'Agora não. Uma consultoria pede horas de atendimento que a sua vida ainda não tem livres. Comece pelo produto que vende sem você e deixe a consultoria para o topo da esteira, quando a entrada estiver pagando o seu tempo.':
+    (son==='lib'?'Cabe, mas com cuidado. Você quer liberdade, e atendimento individual prende a agenda. Se fizer, que seja em poucas vagas e com preço alto.':
+    'Sim, ela cabe na sua vida, como topo da esteira. O produto de entrada leva até ela as clientes que já confiam em você.');
+  const TOPO={lib:['Assinatura ou comunidade mensal','R$ 39,90 a R$ 97 por mês','Você quer liberdade. O topo ideal é recorrente e atende muitas de uma vez.'],
+    luc:[D.up,'R$ 497 a R$ 1.500','Você quer lucro e topa trabalhar. O topo pode ser de alto valor e mais próximo.'],
+    eq:['Mentoria em grupo','R$ 297 a R$ 997','Você quer equilíbrio. Em grupo você atende várias de uma vez, com proximidade.'],
+    ref:['Imersão ou formação com o seu método','R$ 497 a R$ 2.000','Você quer ser referência. O topo leva o seu nome e o seu método.']}[son];
   const done=st.check||{};
   $('#s-result').innerHTML=`
   <div class="kicker">Seu resultado</div>
@@ -416,10 +435,17 @@ function renderResult(){
     <div class="meters"><div><small>Tempo para criar</small><b>${F.criar}</b></div><div><small>Escala</small><b>${F.escala}</b></div><div><small>Sua presença</small><b>${F.presenca}</b></div></div>
   </div>
   <div class="tabs noprint">
-    <button class="tab on" data-p="p1">Sua essência</button><button class="tab" data-p="p2">Por que esse produto</button><button class="tab" data-p="p3">No seu negócio</button><button class="tab" data-p="p4">Sua esteira</button><button class="tab" data-p="p5">Passo a passo</button><button class="tab" data-p="p6">Promessa</button><button class="tab" data-p="p7">8 ideias</button><button class="tab" data-p="p8">Próximo degrau</button>
+    <button class="tab on" data-p="p0">Seu retrato</button><button class="tab" data-p="p1">Sua essência</button><button class="tab" data-p="p2">Por que esse produto</button><button class="tab" data-p="p3">No seu negócio</button><button class="tab" data-p="p4">Sua esteira</button><button class="tab" data-p="p5">Passo a passo</button><button class="tab" data-p="p6">Promessa</button><button class="tab" data-p="p7">8 ideias</button><button class="tab" data-p="p8">Próximo degrau</button>
   </div>
 
-  <div class="pane on" id="p1">
+  <div class="pane on" id="p0">
+    <div class="card"><h3>Você me contou que</h3><ul class="vida">${vida.map(v=>`<li>${esc(cap(v))}</li>`).join('')}</ul></div>
+    <div class="card dark"><h3>Por isso o seu produto precisa</h3><p>${{pesada:'Ser criado poucas vezes e vender muitas, protegendo as poucas horas que você tem.',cheia:'Caber em blocos curtos de trabalho, sem roubar o tempo de quem você ama.',leve:'Aproveitar o espaço que você tem para criar vínculo e crescer mais rápido.'}[r.nivel]}</p><p style="margin:0"><b>Seu formato:</b> ${F.n}, com ${F.criar.toLowerCase()} para criar e presença ${F.presenca.toLowerCase()}.</p></div>
+    <div class="card"><h3>Vale a pena vender consultoria agora?</h3><p style="margin:0">${consult}</p></div>
+    <div class="card"><h3>O seu sonho para 5 anos</h3><p style="margin:0">${TOPO[2]} Por isso o topo da sua esteira é <b>${TOPO[0]}</b>.</p></div>
+  </div>
+
+  <div class="pane" id="p1">
     <div class="card">
       <h3>O seu temperamento</h3>
       <div class="bars">${['s','c','m','f'].map(x=>`<div class="bar ${x}"><div class="lbl"><span>${TEMP[x].n} · ${TEMP[x].el}</span><span>${pct(x)}%</span></div><div class="t"><i data-w="${pct(x)}"></i></div></div>`).join('')}</div>
@@ -431,7 +457,7 @@ function renderResult(){
 
   <div class="pane" id="p2">
     <div class="card"><h3>A sua rotina hoje</h3>
-      <div class="bar"><div class="lbl"><span>Peso da rotina</span><span>${r.nivel}</span></div><div class="t"><i data-w="${Math.min(100,Math.round(r.peso/12*100))}" style="background:var(--madeira)"></i></div></div>
+      <div class="bar"><div class="lbl"><span>Peso da rotina</span><span>${r.nivel}</span></div><div class="t"><i data-w="${Math.min(100,Math.round(r.peso/17*100))}" style="background:var(--madeira)"></i></div></div>
       <p>${rot}</p></div>
     <div class="card"><h3>Por que o ${F.n} combina com você</h3><p>${F.porque}</p><p><b>O que te esgota:</b> ${D.cansa}</p></div>
     <div class="card dark"><h3>Como vender e entregar sem se esgotar</h3><p><b>Para vender:</b> ${D.vender}</p><p style="margin:0"><b>Para entregar:</b> ${D.entregar}</p></div>
@@ -449,7 +475,7 @@ function renderResult(){
         <div class="step"><span class="lv">1</span><div><small>Entrada</small><b>${F.n}</b><span>${F.preco}</span></div></div>
         <div class="step bump"><span class="lv">+</span><div><small>Order bump no checkout</small><b>${F.bump[0]}</b><span>${F.bump[1]}</span></div></div>
         <div class="step"><span class="lv">2</span><div><small>Degrau do meio</small><b>${F.meio[0]}</b><span>${F.meio[1]}</span></div></div>
-        <div class="step top"><span class="lv">3</span><div><small>Topo, para o seu temperamento</small><b>${D.up}</b><span>R$ 497 a R$ 1.500</span></div></div>
+        <div class="step top"><span class="lv">3</span><div><small>Topo, para o seu sonho de 5 anos</small><b>${TOPO[0]}</b><span>${TOPO[1]}</span></div></div>
       </div>
       <p class="muted" style="margin-top:14px">Comece só pela entrada. Quando as primeiras vendas chegarem, você cria o próximo degrau com o que as compradoras pedirem.</p></div>
   </div>
@@ -482,7 +508,7 @@ function renderResult(){
   <div class="card noprint" style="border-color:var(--madeira)">
     <div class="kicker">Ficou em dúvida no preço?</div>
     <h3 style="margin-top:6px">Preço de Essência</h3>
-    <p class="muted">A calculadora que mostra o preço certo para o seu ${F.n.toLowerCase()}, quantas vendas por dia você precisa e a escada de preço da sua esteira.</p>
+    <p class="muted">A calculadora que mostra o preço certo para o seu produto, quantas vendas por dia você precisa e a escada de preço da sua esteira.</p>
     <a class="btn wood" href="meus-produtos.html">Ver no meu painel</a>
   </div>
   <div class="noprint" style="margin-top:20px;display:grid;gap:10px">
