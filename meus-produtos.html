@@ -89,6 +89,32 @@ h1 em{color:var(--madeira)}
 .toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
 .sig{text-align:center;margin-top:30px;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--cinza)}
 .sig span{font-family:'Pinyon Script',cursive;text-transform:none;letter-spacing:0;font-size:22px;color:var(--madeira)}
+.prog{background:var(--espresso);color:#fff;border-radius:26px;padding:22px;margin-top:22px}
+.prog small{color:#D9CBBE;font-size:14px}
+.prog h2{font-family:'Playfair Display',serif;font-weight:500;font-size:26px;line-height:1.15;margin:4px 0 14px}
+.prog .bars{display:flex;gap:8px;margin-bottom:12px}
+.prog .bars i{flex:1;height:6px;border-radius:9px;background:rgba(255,255,255,.18)}
+.prog .bars i.on{background:var(--ouro)}
+.prog p{color:#E6D8CA;font-size:14px}
+.trail{position:relative;margin-top:16px}
+.trow{display:flex;gap:12px;align-items:stretch;margin-bottom:12px;position:relative}
+.trow .node{flex:0 0 40px;display:flex;flex-direction:column;align-items:center}
+.trow .node b{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:#fff;border:1px solid var(--linha);font-size:14px;color:var(--cinza);z-index:1}
+.trow .node b.ok{background:#4F7A5A;border-color:#4F7A5A;color:#fff;font-size:18px}
+.trow .node b.now{background:var(--marinho);border-color:var(--marinho);color:#fff}
+.trow .node:after{content:"";flex:1;width:2px;background:var(--linha);margin-top:4px}
+.trow:last-child .node:after{display:none}
+.tcard{flex:1;display:flex;gap:12px;align-items:center;background:#fff;border-radius:22px;padding:12px;box-shadow:0 12px 30px -24px rgba(31,26,24,.5);cursor:pointer;border:none;text-align:left;font-family:inherit;color:inherit}
+.tcard .th{flex:0 0 66px;height:76px;border-radius:16px;display:grid;place-items:center;font-size:24px;color:#fff;position:relative;overflow:hidden}
+.tcard .th.lk:after{content:"🔒";position:absolute;inset:0;display:grid;place-items:center;background:rgba(255,255,255,.35);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);font-size:16px}
+.tcard .tx{flex:1;min-width:0}
+.tcard .act{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--madeira);font-weight:700}
+.tcard .tn{font-family:'Playfair Display',serif;font-size:20px;line-height:1.1;color:var(--tinta);margin:2px 0 6px}
+.tcard .row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.tcard .pz{font-size:14px;color:var(--cinza)}
+.tcard .cta{background:var(--suave);color:var(--madeira);border-radius:99px;padding:7px 12px;font-weight:700;font-size:13px;white-space:nowrap}
+.tcard .cta.go{background:var(--marinho);color:#fff}
+
 </style>
 </head>
 <body>
@@ -96,6 +122,11 @@ h1 em{color:var(--madeira)}
   <div class="brand">Meus <span>Produtos</span></div>
   <h1 id="hello">Seu <em>painel</em></h1>
   <p class="sub">Tudo o que você comprou da Maria Clara fica aqui, num lugar só. Salve na tela de início do celular.</p>
+
+  <div class="prog" id="prog"></div>
+  <div class="sec">Por onde começar</div>
+  <p class="sub" style="margin-top:-6px">Siga na ordem. Um produto prepara o outro, e o painel marca o que você já fez.</p>
+  <div class="trail" id="trail"></div>
 
   <div class="sec">Seus produtos</div>
   <div class="grid" id="grid"></div>
@@ -180,7 +211,22 @@ function render(){
   document.querySelectorAll('[data-open]').forEach(x=>x.onclick=()=>location.href=x.dataset.open);
   document.querySelectorAll('[data-buy]').forEach(x=>x.onclick=()=>location.href=x.dataset.buy);
   const n=Object.keys(P).filter(k=>un[k]).length;
+  renderTrail();
   $('#hello').innerHTML=n?'Seu <em>painel</em>':'Bem-vinda ao <em>seu painel</em>';
+}
+const TR=[{id:'essencia',act:'Descubra o que vender',doneTxt:'Seu produto descoberto',todo:'Comece pelo diagnóstico'},
+  {id:'stories',act:'Venda nos stories todo dia',doneTxt:'Seus stories em dia',todo:'Abra a primeira etapa'},
+  {id:'funil',act:'Monte o seu funil de vendas',doneTxt:'Seu funil no ar',todo:'Comece pela página'}];
+function isDone(id){if(!un[id])return false;if(id==='essencia'){try{const e=JSON.parse(localStorage.getItem('produto-essencia-v3')||'null');return !!(e&&e.done)}catch(e){return false}}if(id==='stories'){try{return !!JSON.parse(localStorage.getItem('sm-v2')||'{}').welcomed}catch(e){return false}}return !!un[id+'_done']}
+function renderTrail(){
+  let nxt=null;const n=TR.filter(t=>isDone(t.id)).length;
+  $('#trail').innerHTML=TR.map((t,k)=>{const p=P[t.id],ok=un[t.id],dn=isDone(t.id);if(!dn&&!nxt)nxt=t;const now=nxt===t;
+    return `<div class="trow"><div class="node"><b class="${dn?'ok':now&&ok?'now':''}">${dn?'✓':ok?k+1:'🔒'}</b></div>
+    <button class="tcard" data-t="${t.id}"><span class="th ${ok?'':'lk'}" style="background:${p.bg}">${p.ic}</span><span class="tx"><span class="act">${t.act}</span><div class="tn">${p.n}</div>
+    <div class="row"><span class="pz">${ok?(dn?t.doneTxt:t.todo):(p.soon?'Em breve':p.preco)}</span><span class="cta ${ok&&!dn?'go':''}">${ok?(dn?'Abrir':'Começar'):(p.soon?'Avise-me':'Conhecer')}</span></div></span></button></div>`}).join('');
+  document.querySelectorAll('.tcard').forEach(c=>c.onclick=()=>{const id=c.dataset.t;if(un[id]&&P[id].open!=='#')location.href=P[id].open;else openSheet(id)});
+  $('#prog').innerHTML=`<small>Primeiros passos</small><h2>${n===TR.length?'Tudo em dia por aqui':nxt?'Seu próximo passo: '+P[nxt.id].n:'Tudo em dia por aqui'}</h2>
+    <div class="bars">${TR.map(t=>`<i class="${isDone(t.id)?'on':''}"></i>`).join('')}</div><p>${n} de ${TR.length} produtos com os primeiros passos feitos</p>`;
 }
 function openSheet(id){
   const p=P[id];
