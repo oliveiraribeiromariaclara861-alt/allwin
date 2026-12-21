@@ -101,7 +101,7 @@ h1 em{color:var(--madeira)}
   <div class="grid" id="grid"></div>
 
   <div id="bumpsWrap" style="display:none">
-    <div class="sec">Turbine o seu Produto de Essência</div>
+    <div class="sec">Turbine o seu Produto Magnético</div>
     <div class="bumps" id="bumps"></div>
   </div>
 
@@ -128,16 +128,16 @@ const KEY='meus-produtos-v1';
 const WA='https://wa.me/5534974004799?text=';
 /* Códigos de liberação: vão no link de pós-compra de cada produto na Hubla, assim:
    meus-produtos.html?liberar=CODIGO */
-const CODES={'essencia-a7f3':'essencia','preco-k29d':'preco','stories-m4x8':'stories','conteudo-r5w1':'conteudo','funil-t8z6':'funil'};
+const CODES={'magnetico-a7f3':'essencia','essencia-a7f3':'essencia','precomag-k29d':'preco','preco-k29d':'preco','stories-m4x8':'stories','conteudo-r5w1':'conteudo','funil-t8z6':'funil'};
 
 const P={
- essencia:{n:'Produto de Essência',ic:'✦',bg:'linear-gradient(150deg,#15294D,#0d1a33)',tag:'O produto que você nasceu para vender.',
+ essencia:{n:'Produto Magnético',ic:'✦',bg:'linear-gradient(150deg,#15294D,#0d1a33)',tag:'O produto que você nasceu para vender.',
    d1:['15 min','de diagnóstico'],d2:['Mesmo login','deste painel'],
    h:'Descubra o produto que cabe no seu jeito e na sua rotina',
    p:'Pela leitura do seu temperamento, do seu elemento e do que pesa na sua vida hoje, você descobre o formato de produto que combina com você, com preço, esteira e passo a passo.',
    rec:['O seu elemento, a força da sua voz e a sua disciplina','O formato ideal, com tempo de criação, escala e preço','A sua esteira, a promessa escrita e oito ideias de conteúdo'],
-   preco:'R$ 47',buy:WA+encodeURIComponent('Oi, Maria Clara! Quero o Produto de Essência.'),open:'produto-de-essencia.html',
-   ph:{hi:'Oi, linda!',tt:'Seu produto de essência',l:['A menina que você foi','A sua rotina hoje','O seu jeito de entregar','O seu negócio']},fl:['Seu elemento','Descubra a força da sua voz','Começar']},
+   preco:'R$ 47',buy:WA+encodeURIComponent('Oi, Maria Clara! Quero o Produto Magnético.'),open:'produto-magnetico.html',
+   ph:{hi:'Oi, linda!',tt:'Seu produto magnético',l:['A menina que você foi','A sua rotina hoje','O seu jeito de entregar','O seu negócio']},fl:['Seu elemento','Descubra a força da sua voz','Começar']},
  stories:{n:'Stories Magnéticos',ic:'◉',bg:'linear-gradient(150deg,#4E0D16,#1F0A0D)',tag:'Venda pelos stories sem parecer venda.',
    d1:['10 etapas','no seu ritmo'],d2:['Mesmo login','deste painel'],
    h:'Stories que vendem com história, do seu jeito',
@@ -154,8 +154,8 @@ const P={
    ph:{hi:'Oi, linda!',tt:'Seu funil',l:['Página de vendas','Direct automático','Grupo que vende','Fechamento']},fl:['Seu funil','Do anúncio à venda','Me avise']}
 };
 const B={
- preco:{n:'Preço de Essência',d:'Calculadora de preço e de meta',de:'R$ 27',por:'R$ 17',ic:'＄',bg:'#7E4C22',open:'preco-de-essencia.html',buy:WA+encodeURIComponent('Oi, Maria Clara! Quero liberar o Preço de Essência.')},
- conteudo:{n:'Conteúdo de Essência',d:'30 roteiros de Reels para o seu elemento',de:'R$ 47',por:'R$ 37',ic:'▶',bg:'#15294D',soon:true,open:'#',buy:WA+encodeURIComponent('Oi, Maria Clara! Quero o Conteúdo de Essência.')}
+ preco:{n:'Preço Magnético',d:'Calculadora de preço e de meta',de:'R$ 27',por:'R$ 17',ic:'＄',bg:'#7E4C22',open:'preco-magnetico.html',buy:WA+encodeURIComponent('Oi, Maria Clara! Quero liberar o Preço Magnético.')},
+ conteudo:{n:'Conteúdo Magnético',d:'30 roteiros de Reels para o seu elemento',de:'R$ 47',por:'R$ 37',ic:'▶',bg:'#15294D',soon:true,open:'#',buy:WA+encodeURIComponent('Oi, Maria Clara! Quero o Conteúdo Magnético.')}
 };
 
 let un={};try{un=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
