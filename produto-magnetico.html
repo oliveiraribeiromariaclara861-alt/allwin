@@ -663,11 +663,11 @@ float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
 float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
 float fbm(vec2 p){float v=0.,a=.5;for(int i=0;i<5;i++){v+=a*n(p);p=p*2.03+17.1;a*=.5;}return v;}
 float field(vec2 d,float r){vec2 u=d/max(r,.001);
- vec2 P1=u*(13.+r*1.1-t*.22);vec2 P2=u*(31.+r*2.2-t*.33)+5.;
+ vec2 P1=u*(13.+r*1.1-t*.55)+vec2(sin(t*.3),cos(t*.27))*.6;vec2 P2=u*(31.+r*2.2-t*.8)+5.;
  return pow(fbm(P1),2.6)*1.5+pow(fbm(P2),3.4)*1.0;}
 void main(){
  vec2 d=(gl_FragCoord.xy-c)/R;float r=length(d);float a=atan(d.y,d.x);vec2 u=vec2(cos(a),sin(a));
- float wob=.06*(fbm(u*1.4+t*.12)-.5)+.022*sin(a*3.+t*.6)+.012*sin(a*5.-t*.4)+.006*sin(a*11.+t*1.6);
+ float wob=.085*(fbm(u*1.4+t*.3)-.5)+.03*sin(a*3.+t*1.3)+.016*sin(a*5.-t*.9)+.008*sin(a*11.+t*2.8)+glow*.02*sin(a*7.+t*4.);
  float rr=1.+wob;
  /* fios esfumacados */
  float fall=1.-smoothstep(rr,rr+1.45+glow*.4,r);
@@ -679,17 +679,17 @@ void main(){
  /* agua: refracao invertida */
  float inside=1.-smoothstep(rr-.035,rr,r);
  float rn=r/rr;
- vec2 ripple=vec2(fbm(d*3.+t*.25),fbm(d*3.-t*.22))-.5;
+ vec2 ripple=vec2(fbm(d*3.+t*.6),fbm(d*3.-t*.55))-.5;
  vec2 rd=-d*(1.25+.9*rn*rn)+ripple*.18;
  float rl=length(rd);
  float refr=field(rd,rl)*(1.-smoothstep(1.,2.6,rl));
  vec3 water=vec3(.62,.66,.7)*refr*.55*(1.-rn*.3);
  /* corpo escuro e fundo */
- float ct=cos(t*.1),st=sin(t*.1);vec2 q=mat2(ct,-st,st,ct)*d*1.1;
+ float ct=cos(t*.28),st=sin(t*.28);vec2 q=mat2(ct,-st,st,ct)*d*1.1;
  float sw=fbm(q*1.3+ripple*1.2+vec2(fbm(q*1.8+t*.07),fbm(q*1.8-t*.09))*1.2);
  water+=mix(vec3(.012,.013,.015),vec3(.16,.17,.19),pow(sw,2.4)*1.8);
  /* causticas */
- float cn=fbm(d*2.4+ripple*1.5+vec2(t*.08,-t*.06));
+ float cn=fbm(d*2.4+ripple*1.8+vec2(t*.22,-t*.17));
  float caus=pow(1.-abs(sin(cn*14.)),10.)*.5+pow(1.-abs(sin(cn*7.+1.3)),14.)*.4;
  vec2 cg=d-vec2(.05*sin(t*.2),-.25);caus*=.35+.9*exp(-dot(cg,cg)*1.6);
  water+=vec3(.75,.82,.88)*caus*.35;
@@ -699,13 +699,15 @@ void main(){
  /* borda de vidro */
  float w=.014+.026*fbm(u*2.2+t*.2);
  vec3 rim=vec3(exp(-pow((r-rr-.006)/w,2.)),exp(-pow((r-rr)/w,2.)),exp(-pow((r-rr+.006)/w,2.)));
- float ri=.3+1.3*pow(fbm(u*2.8+vec2(t*.17,-t*.12)),2.4);
+ float ri=.3+1.4*pow(fbm(u*2.8+vec2(t*.45,-t*.35)),2.4);
  col+=rim*vec3(.86,.93,.98)*ri*(.9+glow*.7);
- vec2 d2=d-vec2(.06*sin(t*.37),.05*cos(t*.31));float r2=length(d2);
+ vec2 d2=d-vec2(.08*sin(t*.8),.07*cos(t*.7));float r2=length(d2);
  col+=vec3(.75,.85,.9)*exp(-pow((r2-.9*rr)/.01,2.))*.25*fbm(u*4.+t*.2);
  /* reflexos de luz na superficie */
- vec2 s1=d-vec2(-.46+.04*sin(t*.5),.58+.03*cos(t*.4));col+=vec3(1.)*exp(-dot(s1*vec2(1.,1.8),s1*vec2(1.,1.8))*30.)*.45*inside;
+ vec2 s1=d-vec2(-.46+.09*sin(t*.9),.58+.06*cos(t*.75));col+=vec3(1.)*exp(-dot(s1*vec2(1.,1.8),s1*vec2(1.,1.8))*30.)*.45*inside;
  vec2 s2=d-vec2(.4,-.72);col+=vec3(.9,.96,1.)*exp(-dot(s2,s2)*55.)*.25;
+ /* ondas de energia */
+ for(int k=0;k<2;k++){float ph=fract(t*.28+float(k)*.5);float pr=rr+ph*(1.4+glow*.6);col+=vec3(.7,.76,.82)*exp(-pow((r-pr)/(.02+ph*.05),2.))*(1.-ph)*(.22+glow*.25)*(.5+fbm(u*3.+t));}
  col*=op;
  col+=vec3(.01);
  gl_FragColor=vec4(col,1.);
@@ -717,7 +719,8 @@ const lp=gl.getAttribLocation(pr,'p');gl.enableVertexAttribArray(lp);gl.vertexAt
 const U={};['res','t','c','R','op','glow'].forEach(k=>U[k]=gl.getUniformLocation(pr,k));
 let W,H,D;function rs(){D=Math.min(1.5,window.devicePixelRatio||1);W=innerWidth;H=innerHeight;c.width=Math.round(W*D);c.height=Math.round(H*D);gl.viewport(0,0,c.width,c.height)}
 rs();addEventListener('resize',rs);
-const S={y:.2,r:85,op:1,glow:0},T={y:.2,r:85,op:1,glow:0};
+const S={y:.2,r:85,op:1,glow:0},T={y:.2,r:85,op:1,glow:0};const P={px:0,py:0,tpx:0,tpy:0};
+const mv=e=>{const p=e.touches?e.touches[0]:e;P.tpx=(p.clientX/W-.5)*28;P.tpy=(p.clientY/H-.5)*20};addEventListener('pointermove',mv,{passive:true});addEventListener('touchmove',mv,{passive:true});addEventListener('deviceorientation',e=>{if(e.gamma==null)return;P.tpx=Math.max(-1,Math.min(1,e.gamma/30))*18;P.tpy=Math.max(-1,Math.min(1,(e.beta-45)/30))*14},{passive:true});
 window.orbMode=function(m){const sm=W<380;
  if(m==='intro'){T.y=150/H;T.r=sm?72:85;T.op=1;T.glow=0}
  if(m==='ritual'){T.y=Math.min(.36,(110+Math.min(H*.58,420)/2)/H);T.r=sm?100:120;T.op=1}
@@ -727,9 +730,9 @@ window.orbMode=function(m){const sm=W<380;
 window.orbGlow=v=>T.glow=v;
 const t0=performance.now();
 function fr(now){const t=(now-t0)/1000;for(const k in S)S[k]+=(T[k]-S[k])*.05;
- const fl=Math.sin(t*.9)*6*(1+S.glow),br=1+Math.sin(t*1.3)*.02+S.glow*.05;
+ const fl=Math.sin(t*1.2)*10*(1+S.glow)+Math.sin(t*2.3)*3,br=1+Math.sin(t*1.6)*.04+S.glow*.06;for(const k of ['px','py'])P[k]+=(P['t'+k]-P[k])*.06;
  gl.uniform2f(U.res,c.width,c.height);gl.uniform1f(U.t,t);
- gl.uniform2f(U.c,W*.5*D,(H-(H*S.y+fl))*D);gl.uniform1f(U.R,S.r*br*D);gl.uniform1f(U.op,S.op);gl.uniform1f(U.glow,S.glow);
+ gl.uniform2f(U.c,(W*.5+P.px)*D,(H-(H*S.y+fl+P.py))*D);gl.uniform1f(U.R,S.r*br*D);gl.uniform1f(U.op,S.op);gl.uniform1f(U.glow,S.glow);
  gl.drawArrays(gl.TRIANGLE_STRIP,0,4);requestAnimationFrame(fr)}
 requestAnimationFrame(fr);
 const on=document.querySelector('.screen.on');orbMode(on?on.id.replace('s-',''):'intro');
