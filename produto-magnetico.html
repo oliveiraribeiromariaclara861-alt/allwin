@@ -604,7 +604,7 @@ if(st.done)renderResult();else if(Object.keys(st.a).length){$('#go').textContent
 
 <script>
 /* ====== esfera magnética ====== */
-(function(){
+function legacyOrb(){
 const c=document.getElementById('orbc'),x=c.getContext('2d');let W,H,D;
 function rs(){D=Math.min(2,window.devicePixelRatio||1);W=innerWidth;H=innerHeight;c.width=W*D;c.height=H*D;x.setTransform(D,0,0,D,0,0)}
 rs();addEventListener('resize',rs);
@@ -649,6 +649,79 @@ function fr(now){const t=(now-t0)/1000;
  g=x.createRadialGradient(cx-R*.42,cy-R*.45,0,cx-R*.42,cy-R*.45,R*.45);g.addColorStop(0,'rgba(255,255,255,.35)');g.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=g;x.beginPath();x.arc(cx-R*.42,cy-R*.45,R*.45,0,7);x.fill();
  x.globalAlpha=1;x.globalCompositeOperation='source-over';
  requestAnimationFrame(fr)}
+requestAnimationFrame(fr);
+const on=document.querySelector('.screen.on');orbMode(on?on.id.replace('s-',''):'intro');
+}
+(function(){
+const c=document.getElementById('orbc');
+const gl=c.getContext('webgl',{antialias:false,alpha:false,powerPreference:'low-power'});
+if(!gl){legacyOrb();return}
+const vs='attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
+const fs=`precision highp float;
+uniform vec2 res;uniform float t;uniform vec2 c;uniform float R;uniform float op;uniform float glow;
+float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
+float fbm(vec2 p){float v=0.,a=.5;for(int i=0;i<5;i++){v+=a*n(p);p=p*2.03+17.1;a*=.5;}return v;}
+void main(){
+ vec2 d=(gl_FragCoord.xy-c)/R;float r=length(d);float a=atan(d.y,d.x);vec2 u=vec2(cos(a),sin(a));
+ float wob=.07*(fbm(u*1.4+t*.12)-.5)+.025*sin(a*3.+t*.6)+.015*sin(a*5.-t*.4);
+ float rr=1.+wob;
+ /* fios esfumacados */
+ vec2 P1=u*(13.+r*1.1-t*.22);vec2 P2=u*(31.+r*2.2-t*.33)+5.;
+ float n1=fbm(P1),n2=fbm(P2);
+ float rays=pow(n1,2.6)*1.5+pow(n2,3.4)*1.0;
+ float fall=1.-smoothstep(rr,rr+1.45+glow*.4,r);
+ float outside=smoothstep(rr-.02,rr+.05,r);
+ float redmix=smoothstep(.45,.75,fbm(u*3.+t*.05));
+ vec3 rayCol=mix(vec3(.52,.56,.6),vec3(.42,.1,.12),redmix*.8);
+ vec3 col=rayCol*rays*fall*fall*outside*(.7+glow*.7);
+ col+=vec3(.16,.03,.04)*fall*outside*.4;
+ /* interior liquido translucido */
+ float inside=1.-smoothstep(rr-.04,rr,r);
+ float ct=cos(t*.12),st=sin(t*.12);vec2 q=mat2(ct,-st,st,ct)*d*1.1;
+ float sw=fbm(q*1.3+vec2(fbm(q*1.8+t*.07),fbm(q*1.8-t*.09))*1.4);
+ vec2 cg=d-vec2(.05*sin(t*.2),.18);float core=exp(-dot(cg,cg)*2.2);
+ vec3 warm=mix(vec3(.03,.01,.015),vec3(.42,.12,.11),pow(sw,2.6)*2.2);
+ warm+=vec3(.62,.3,.25)*core*pow(sw,1.6)*.9;
+ warm*=.65+.35*smoothstep(-.9,.6,d.y);
+ col+=warm*inside*(.62+glow*.28);
+ col+=vec3(.6,.7,.78)*inside*pow(r/rr,6.)*.12;
+ float fold=smoothstep(.55,.0,abs(sin(sw*9.+t*.3)))*.08;
+ col+=vec3(.85,.88,.92)*fold*inside*core;
+ /* borda de vidro */
+ float w=.016+.03*fbm(u*2.2+t*.2);
+ vec3 rim=vec3(exp(-pow((r-rr-.007)/w,2.)),exp(-pow((r-rr)/w,2.)),exp(-pow((r-rr+.007)/w,2.)));
+ float ri=.25+1.3*pow(fbm(u*2.8+vec2(t*.17,-t*.12)),2.6);
+ col+=rim*vec3(.86,.94,.98)*ri*(.9+glow*.7);
+ vec2 d2=d-vec2(.06*sin(t*.37),.05*cos(t*.31));float r2=length(d2);
+ col+=vec3(.75,.85,.9)*exp(-pow((r2-.9*rr)/.01,2.))*.28*fbm(u*4.+t*.2);
+ vec2 s1=d-vec2(-.48,.6);col+=vec3(1.)*exp(-dot(s1,s1)*26.)*.26;
+ vec2 s2=d-vec2(.42,-.74);col+=vec3(.88,.95,1.)*exp(-dot(s2,s2)*45.)*.2;
+ col*=op;
+ col+=vec3(.012,.008,.008);
+ gl_FragColor=vec4(col,1.);
+}`;
+function sh(tp,src){const o=gl.createShader(tp);gl.shaderSource(o,src);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))throw gl.getShaderInfoLog(o);return o}
+let pr;try{pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,vs));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,fs));gl.linkProgram(pr);if(!gl.getProgramParameter(pr,gl.LINK_STATUS))throw 'link'}catch(e){legacyOrb();return}
+gl.useProgram(pr);const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
+const lp=gl.getAttribLocation(pr,'p');gl.enableVertexAttribArray(lp);gl.vertexAttribPointer(lp,2,gl.FLOAT,false,0,0);
+const U={};['res','t','c','R','op','glow'].forEach(k=>U[k]=gl.getUniformLocation(pr,k));
+let W,H,D;function rs(){D=Math.min(1.5,window.devicePixelRatio||1);W=innerWidth;H=innerHeight;c.width=Math.round(W*D);c.height=Math.round(H*D);gl.viewport(0,0,c.width,c.height)}
+rs();addEventListener('resize',rs);
+const S={y:.2,r:85,op:1,glow:0},T={y:.2,r:85,op:1,glow:0};
+window.orbMode=function(m){const sm=W<380;
+ if(m==='intro'){T.y=150/H;T.r=sm?72:85;T.op=1;T.glow=0}
+ if(m==='ritual'){T.y=Math.min(.36,(110+Math.min(H*.58,420)/2)/H);T.r=sm?100:120;T.op=1}
+ if(m==='quiz'){T.y=.5;T.r=Math.min(W,H)*.42;T.op=.14;T.glow=0}
+ if(m==='load'){T.y=.38;T.r=sm?95:115;T.op=1;T.glow=.7}
+ if(m==='result'){T.y=.5;T.r=Math.min(W,H)*.45;T.op=.15;T.glow=0}};
+window.orbGlow=v=>T.glow=v;
+const t0=performance.now();
+function fr(now){const t=(now-t0)/1000;for(const k in S)S[k]+=(T[k]-S[k])*.05;
+ const fl=Math.sin(t*.9)*6*(1+S.glow),br=1+Math.sin(t*1.3)*.02+S.glow*.05;
+ gl.uniform2f(U.res,c.width,c.height);gl.uniform1f(U.t,t);
+ gl.uniform2f(U.c,W*.5*D,(H-(H*S.y+fl))*D);gl.uniform1f(U.R,S.r*br*D);gl.uniform1f(U.op,S.op);gl.uniform1f(U.glow,S.glow);
+ gl.drawArrays(gl.TRIANGLE_STRIP,0,4);requestAnimationFrame(fr)}
 requestAnimationFrame(fr);
 const on=document.querySelector('.screen.on');orbMode(on?on.id.replace('s-',''):'intro');
 })();
