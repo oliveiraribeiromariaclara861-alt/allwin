@@ -7,7 +7,7 @@
 <meta name="description" content="Descubra o produto digital que combina com o jeito que você funciona, pela leitura do seu temperamento.">
 <meta property="og:title" content="Produto Magnético">
 <meta property="og:description" content="Descubra o produto digital que combina com o seu temperamento.">
-<meta name="theme-color" content="#15294D">
+<meta name="theme-color" content="#070606">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Pinyon+Script&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -55,7 +55,7 @@ b,strong{font-weight:700;color:var(--espresso)}
 .card.wood h2,.card.wood h3{color:#fff}
 .card.wood b{color:var(--ouro)}
 .steps-mini{list-style:none;margin:18px 0}
-.steps-mini li{display:flex;gap:12px;align-items:flex-start;margin-bottom:12px}
+.steps-mini li{display:flex;gap:12px;align-items:flex-start;margin-bottom:12px}.steps-mini b{display:block}
 .dot{flex:0 0 28px;height:28px;border-radius:50%;background:var(--suave);color:var(--marinho);display:grid;place-items:center;font-weight:700;font-size:13px}
 /* quiz */
 .progress{height:6px;background:var(--linha);border-radius:9px;overflow:hidden;margin:6px 0 8px}
@@ -155,10 +155,55 @@ textarea:focus,input:focus{outline:none;border-color:var(--marinho)}
   .star{-webkit-print-color-adjust:exact;print-color-adjust:exact}
   .card.dark,.card.wood{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
+
+/* ====== camada magnética ====== */
+:root{--noite:#070606;--vinho:#8B1E2D;--luz:#F3E9DC;--fio:rgba(255,255,255,.09)}
+body{background:var(--noite);color:#E9E1D8}
+#orbc{position:fixed;inset:0;width:100vw;height:100vh;z-index:0;pointer-events:none}
+.orb-space{height:230px}.orb-space.tall{height:min(58vh,420px);cursor:pointer;pointer-events:auto}
+.brand{color:#D9CFC4}.brand span{color:var(--ouro)}
+.link{color:#9C918A}
+.kicker{color:var(--ouro)}
+h1,h2,h3,.q,.loadtxt,.promise{color:var(--luz)!important}
+h1 em,h2 em{color:var(--ouro)!important}
+.lead,p{color:#CFC5BB}.muted,.hint,.ex,.stage{color:#9A8F88!important}
+b,strong{color:#F3E9DC}
+.card{background:rgba(255,255,255,.045);border:1px solid var(--fio);box-shadow:0 20px 60px -30px rgba(0,0,0,.9);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.card.dark{background:linear-gradient(160deg,rgba(139,30,45,.35),rgba(20,8,10,.6));border:1px solid rgba(201,161,90,.18)}
+.card.wood{background:linear-gradient(160deg,rgba(201,161,90,.16),rgba(30,18,10,.7));border:1px solid rgba(201,161,90,.22)}
+.dot{background:rgba(201,161,90,.14);color:var(--ouro)}
+.btn.main{background:linear-gradient(135deg,#C9A15A,#9C7434);color:#120C08;box-shadow:0 10px 40px -10px rgba(201,161,90,.55)}
+.btn.ghost{color:var(--luz);border-color:rgba(255,255,255,.25)}
+.btn.wood{background:var(--vinho);color:#fff}
+.opt{background:rgba(255,255,255,.04);border-color:var(--fio);color:#E9E1D8}
+.opt .r{border-color:#5d5550}
+.opt.sel{background:rgba(201,161,90,.12);border-color:var(--ouro)}
+.opt.sel .r{border-color:var(--ouro);background:radial-gradient(circle,var(--ouro) 45%,transparent 50%)}
+textarea,input[type=text]{background:rgba(255,255,255,.05);border-color:var(--fio);color:var(--luz)}
+textarea:focus{border-color:var(--ouro)}
+.progress{background:rgba(255,255,255,.08)}.progress i{background:linear-gradient(90deg,var(--vinho),var(--ouro))}
+.star{background:radial-gradient(circle at 50% 0%,rgba(201,161,90,.28),transparent 60%),linear-gradient(160deg,#2a0b11,#0b0607);border:1px solid rgba(201,161,90,.2)}
+.tabs{background:linear-gradient(var(--noite) 80%,transparent)}
+.tab{background:rgba(255,255,255,.04);border-color:var(--fio);color:#B9AEA6}
+.tab.on{background:var(--ouro);border-color:var(--ouro);color:#120C08}
+.mini{background:rgba(255,255,255,.05)}.mini div{color:var(--luz)}
+.bar .t{background:rgba(255,255,255,.07)}
+.ideas li,.check li,.vida li{border-color:var(--fio)}
+.box{border-color:#5d5550}.check li.done .box{background:var(--ouro);border-color:var(--ouro)}
+.step .lv{background:var(--vinho)}.ladder:before{background:var(--fio)}.step span{color:#A99E96}
+.copy{border-color:var(--fio);color:var(--ouro)}
+.sig{color:#7d736c}
+.rit{text-align:center;padding-top:6px}
+.rtext{font-family:'Playfair Display',serif;font-size:23px;line-height:1.4;color:var(--luz)!important;min-height:130px;transition:opacity .9s;margin:0 6px 10px}
+.rtext.fade{opacity:0}
+.rhint{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--ouro)!important;animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.35}}
+.skip{display:block;margin:18px auto 0}
+@media print{#orbc{display:none}body{background:#fff;color:#111}}
 </style>
 </head>
 <body>
-<div class="bg"><div class="orb a"></div><div class="orb b"></div><div class="orb c"></div></div>
+<canvas id="orbc" aria-hidden="true"></canvas>
 <div class="wrap">
   <header class="top">
     <div class="brand">Produto <span>Magnético</span></div>
@@ -167,6 +212,7 @@ textarea:focus,input:focus{outline:none;border-color:var(--marinho)}
 
   <!-- INTRO -->
   <section class="screen on" id="s-intro">
+    <div class="orb-space"></div>
     <div class="kicker">Leitura comportamental</div>
     <h1>O produto que você nasceu para vender já mora <em>no seu jeito de ser.</em></h1>
     <p class="lead">O seu temperamento nasceu com você e guarda a forma como você trabalha, decide, se cansa e se encanta. Quando o produto respeita isso, vender fica leve e entregar vira prazer.</p>
@@ -179,6 +225,18 @@ textarea:focus,input:focus{outline:none;border-color:var(--marinho)}
       <button class="btn main" id="go">Quero descobrir o meu produto</button>
     </div>
     <p class="muted" style="text-align:center">Suas respostas ficam salvas só neste celular.</p>
+  </section>
+
+  <!-- RITUAL -->
+  <section class="screen" id="s-ritual">
+    <div class="rit">
+      <div class="kicker" id="rk">Antes de começar</div>
+      <div class="orb-space tall" id="orbTap" role="button" aria-label="Tocar na esfera"></div>
+      <p class="rtext" id="rtext">Vá para um lugar calmo. Se puder, coloque um fone, solte os ombros e respire fundo.</p>
+      <p class="rhint" id="rhint">Quando estiver pronta, toque na esfera.</p>
+      <button class="btn main" id="ready" style="display:none">Estou pronta. Vamos começar</button>
+      <button class="link skip" id="skip">Pular o ritual</button>
+    </div>
   </section>
 
   <!-- QUIZ -->
@@ -194,7 +252,7 @@ textarea:focus,input:focus{outline:none;border-color:var(--marinho)}
 
   <!-- LOADING -->
   <section class="screen" id="s-load">
-    <div class="loader"><div class="ring"></div><div class="loadtxt" id="loadtxt">Lendo o seu temperamento...</div></div>
+    <div class="loader"><div class="orb-space tall"></div><div class="loadtxt" id="loadtxt">Lendo o seu temperamento...</div></div>
   </section>
 
   <!-- RESULT -->
@@ -343,7 +401,7 @@ const low=s=>s?s.charAt(0).toLowerCase()+s.slice(1):s;
 const esc=s=>String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const verb=t=>{t=low(t||'chegar no resultado');return /^(a |a\s|para |pra )/.test(t)?t:'a '+t};
 
-function show(id){document.querySelectorAll('.screen').forEach(e=>e.classList.remove('on'));$(id).classList.add('on');window.scrollTo({top:0,behavior:'smooth'});$('#restart').style.display=id==='#s-intro'?'none':'block'}
+function show(id){if(window.orbMode)orbMode({'#s-intro':'intro','#s-ritual':'ritual','#s-quiz':'quiz','#s-load':'load','#s-result':'result'}[id]);document.querySelectorAll('.screen').forEach(e=>e.classList.remove('on'));$(id).classList.add('on');window.scrollTo({top:0,behavior:'smooth'});$('#restart').style.display=id==='#s-intro'?'none':'block'}
 
 function renderQ(){
   const q=Q[st.i];
@@ -537,11 +595,82 @@ function renderResult(){
 }
 function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),2400)}
 
-$('#go').onclick=()=>{show('#s-quiz');renderQ()};
+$('#go').onclick=()=>{if(Object.keys(st.a).length){show('#s-quiz');renderQ()}else show('#s-ritual')};
 $('#next').onclick=()=>{if(st.i===Q.length-1)finish();else go(1)};
 $('#prev').onclick=()=>go(-1);
 $('#restart').onclick=()=>{if(confirm('Quer refazer o diagnóstico do começo?')){st={i:0,a:{}};save();show('#s-intro')}};
 if(st.done)renderResult();else if(Object.keys(st.a).length){$('#go').textContent='Continuar de onde parei'}
+</script>
+
+<script>
+/* ====== esfera magnética ====== */
+(function(){
+const c=document.getElementById('orbc'),x=c.getContext('2d');let W,H,D;
+function rs(){D=Math.min(2,window.devicePixelRatio||1);W=innerWidth;H=innerHeight;c.width=W*D;c.height=H*D;x.setTransform(D,0,0,D,0,0)}
+rs();addEventListener('resize',rs);
+const N=150,rays=[...Array(N)].map((_,i)=>({a:Math.random()*Math.PI*2,l:.25+Math.random()*.9,w:.5+Math.random()*1.6,s:(Math.random()-.5)*.25,k:Math.random(),ph:Math.random()*6}));
+const dust=[...Array(70)].map(()=>({x:Math.random(),y:Math.random(),r:Math.random()*1.4+.2,v:.05+Math.random()*.15,ph:Math.random()*6}));
+const S={x:.5,y:.2,r:85,op:1,glow:0};const T={x:.5,y:.2,r:85,op:1,glow:0};
+window.orbMode=function(m){const sm=W<380;
+ if(m==='intro'){T.y=150/H;T.r=sm?72:85;T.op=1;T.glow=0}
+ if(m==='ritual'){T.y=Math.min(.36,(110+Math.min(H*.58,420)/2)/H);T.r=sm?100:120;T.op=1}
+ if(m==='quiz'){T.y=.5;T.r=Math.min(W,H)*.42;T.op=.16;T.glow=0}
+ if(m==='load'){T.y=.38;T.r=sm?95:115;T.op=1;T.glow=.6}
+ if(m==='result'){T.y=.5;T.r=Math.min(W,H)*.45;T.op=.12;T.glow=0}};
+window.orbGlow=v=>T.glow=v;
+const col=k=>k<.45?[220,228,240]:k<.7?[201,161,90]:k<.9?[170,40,58]:[120,170,220];
+let t0=performance.now();
+function fr(now){const t=(now-t0)/1000;
+ for(const k in S)S[k]+=(T[k]-S[k])*.05;
+ x.globalCompositeOperation='source-over';x.fillStyle='#070606';x.fillRect(0,0,W,H);
+ x.globalAlpha=1;
+ // poeira
+ for(const p of dust){const yy=((p.y-t*p.v*.02)%1+1)%1;x.fillStyle=`rgba(201,161,90,${.15+.25*Math.sin(t+p.ph)**2})`;x.beginPath();x.arc(p.x*W,yy*H,p.r,0,7);x.fill()}
+ const fl=Math.sin(t*.9)*6*(1+S.glow),cx=W*S.x,cy=H*S.y+fl,br=1+Math.sin(t*1.3)*.025+S.glow*.05,R=S.r*br;
+ x.globalAlpha=S.op;
+ // halo
+ let g=x.createRadialGradient(cx,cy,R*.6,cx,cy,R*2.2);g.addColorStop(0,`rgba(139,30,45,${.22+S.glow*.2})`);g.addColorStop(.5,'rgba(201,161,90,.06)');g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.beginPath();x.arc(cx,cy,R*2.2,0,7);x.fill();
+ // raios
+ x.globalCompositeOperation='lighter';
+ for(const r of rays){const a=r.a+t*r.s*(1+S.glow*2),len=R*(.15+r.l*(.55+.25*Math.sin(t*1.7+r.ph))+S.glow*.3);const [cr,cg,cb]=col(r.k);
+  const x1=cx+Math.cos(a)*R*.93,y1=cy+Math.sin(a)*R*.93,x2=cx+Math.cos(a+.08)*(R+len),y2=cy+Math.sin(a+.08)*(R+len);
+  const lg=x.createLinearGradient(x1,y1,x2,y2);lg.addColorStop(0,`rgba(${cr},${cg},${cb},.55)`);lg.addColorStop(1,`rgba(${cr},${cg},${cb},0)`);
+  x.strokeStyle=lg;x.lineWidth=r.w;x.beginPath();x.moveTo(x1,y1);x.quadraticCurveTo(cx+Math.cos(a-.15)*(R+len*.5),cy+Math.sin(a-.15)*(R+len*.5),x2,y2);x.stroke()}
+ // corpo de vidro
+ x.globalCompositeOperation='source-over';
+ g=x.createRadialGradient(cx-R*.3,cy-R*.35,R*.1,cx,cy,R);g.addColorStop(0,'rgba(60,20,26,.55)');g.addColorStop(.7,'rgba(12,6,8,.85)');g.addColorStop(1,'rgba(30,14,18,.9)');x.fillStyle=g;x.beginPath();x.arc(cx,cy,R,0,7);x.fill();
+ x.globalCompositeOperation='lighter';
+ // redemoinho interno
+ for(let i=0;i<7;i++){const a=t*(.25+i*.05)+i*.9;x.save();x.translate(cx,cy);x.rotate(a);x.scale(1,.45+.1*Math.sin(t+i));
+  x.strokeStyle=i%3==0?'rgba(201,161,90,.22)':i%3==1?'rgba(190,60,80,.2)':'rgba(220,230,245,.16)';x.lineWidth=1.2+S.glow;x.beginPath();x.arc(0,0,R*(.45+i*.06),0,Math.PI*1.3);x.stroke();x.restore()}
+ // borda refrativa
+ for(let i=0;i<3;i++){x.strokeStyle=['rgba(230,235,245,.5)','rgba(201,161,90,.35)','rgba(170,40,58,.35)'][i];x.lineWidth=1.4;x.beginPath();x.arc(cx,cy,R*(.985-i*.025),t*.3+i*2,t*.3+i*2+Math.PI*1.2);x.stroke()}
+ // brilho
+ g=x.createRadialGradient(cx-R*.42,cy-R*.45,0,cx-R*.42,cy-R*.45,R*.45);g.addColorStop(0,'rgba(255,255,255,.35)');g.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=g;x.beginPath();x.arc(cx-R*.42,cy-R*.45,R*.45,0,7);x.fill();
+ x.globalAlpha=1;x.globalCompositeOperation='source-over';
+ requestAnimationFrame(fr)}
+requestAnimationFrame(fr);
+const on=document.querySelector('.screen.on');orbMode(on?on.id.replace('s-',''):'intro');
+})();
+/* ====== ritual da menina interior ====== */
+const RIT=['Respire fundo pelo nariz... e solte devagar pela boca. Mais uma vez.',
+ 'Agora volte no tempo. Veja a menina que você foi, com uns 7 ou 8 anos.',
+ 'Como ela era? O cabelo, a roupa preferida, o jeito de sorrir.',
+ 'Quais eram os sonhos dela? O que ela dizia que ia ser quando crescesse?',
+ 'Lembre da coragem dela. O que ela fazia sem medo nenhum?',
+ 'O que ela amava fazer, mesmo quando ninguém mandava?',
+ 'Ela continua aqui, dentro de você. Ela guarda o seu jeito de brilhar.',
+ 'Agora responda pelas duas: pela menina que você foi e pela mulher que você é.'];
+let ri=-1,rt=null,rplay=false;
+function rnext(){ri++;const el=document.getElementById('rtext');
+ if(ri>=RIT.length){rplay=false;orbGlow(0);document.getElementById('rhint').style.display='none';document.getElementById('ready').style.display='block';return}
+ el.classList.add('fade');setTimeout(()=>{el.textContent=RIT[ri];el.classList.remove('fade')},700);rt=setTimeout(rnext,ri===0?9000:7500)}
+document.getElementById('orbTap').onclick=()=>{
+ if(ri>=RIT.length)return;
+ if(!rplay){rplay=true;orbGlow(1);document.getElementById('rk').textContent='Reconexão';document.getElementById('rhint').textContent='Toque de novo para pausar';if(navigator.vibrate)navigator.vibrate(30);rnext()}
+ else{rplay=false;clearTimeout(rt);ri--;orbGlow(.25);document.getElementById('rhint').textContent='Pausado. Toque para continuar'}};
+const goQuiz=()=>{clearTimeout(rt);rplay=false;orbGlow(0);show('#s-quiz');renderQ()};
+document.getElementById('ready').onclick=goQuiz;document.getElementById('skip').onclick=goQuiz;
 </script>
 </body>
 </html>
